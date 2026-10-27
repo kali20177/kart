@@ -6,7 +6,7 @@
 
 症状：`electron:dev` 报 `Electron failed to install correctly`，`node_modules/electron/path.txt` 或 `dist/version` 缺失，macOS 只剩 49KB 的 stub。
 
-原因是 npm 11 起不再把 `.npmrc` 中的未知键注入为环境变量，`@electron/get` 读不到 `electron_mirror`，下载静默失败。
+npm 会提示 `.npmrc` 里的 `electron_mirror` 等键是未知配置。当前 11.x 仍会把它们注入为环境变量（`npm_config_electron_mirror`），但下一个大版本将停止注入。若下载失败，先确认变量是否被注入：`npm run env | grep electron_mirror`。
 
 ```sh
 npm approve-scripts electron

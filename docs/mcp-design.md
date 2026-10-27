@@ -64,12 +64,12 @@
 | 项 | 规则 |
 | --- | --- |
 | 绑定地址 | 只绑 `127.0.0.1` |
-| 鉴权 | 除 DELETE 外，每个请求校验 `Authorization: Bearer <token>`，失败返回 401 |
+| 鉴权 | 包括 DELETE 在内的每个请求都校验 `Authorization: Bearer <token>`，失败返回 401 |
 | token 生成 | 设置为空时，每次启动生成 24 字节随机值，不落盘，重启失效 |
 | 静态 token | 用户可写入设置，便于客户端长期配置；「重新生成」会清空并重启 |
 | 模式 | `off` / `read-only` / `read-write`，默认 `off` |
 | 写门禁 | `read-only` 下调用带 `write` 标记的工具直接返回权限错误 |
-| 连接确认 | `confirmConnect` 打开时，`connect_serial` 先弹确认框 |
+| 连接确认 | `confirmConnect` 打开时，`connect_serial` 与 `disconnect` 都先弹确认框 |
 
 token 走 Authorization 头，不依赖 cookie，天然避开 CSRF。只绑 loopback 仍要鉴权，因为本机其他进程也能访问 loopback。
 
@@ -109,11 +109,11 @@ mcp: {
 
 `useMcpServer()` 监听 `settings.mcp`，模式为 `off` 时停止，非 off 时确保运行；端口、模式或 token 变化时先停后起。启动失败写入 `error`，由设置面板展示，不抛未处理异常。
 
-设置面板的「AI」页包含模式、端口、运行状态、URL、token 复制与重新生成、客户端配置复制、连接前确认。MenuBar 在服务运行时显示 MCP 小徽标。
+设置面板的「AI」页包含模式、端口、运行状态、URL、token 复制与重新生成、客户端配置复制、连接前确认。App.vue 通过 MenuBar 的插槽在服务运行时显示 MCP 小徽标。
 
 ## 安全与审计
 
-- 工具调用写主进程日志，包含工具名、sessionId、耗时与结果码。
+- 每次工具调用写主进程日志，记录工具名与成功/失败结果；失败时附错误信息。
 - AI 的连接状态实时显示在 ConnectionBar，与用户手动连接没有区别。
 - 不做会话创建，不做解码器热改，不开放录制与文件下发启停。
 
@@ -122,8 +122,8 @@ mcp: {
 | 层 | 覆盖 |
 | --- | --- |
 | 契约 | `src/mcp/contract.spec.ts`：名称唯一、schema 合法、写标记 |
-| 注册表 | `src/mcp/registry.spec.ts`：mock 会话下的读写、截断、只读门禁 |
-| 主进程 | `src/main/McpServer.spec.ts`、`src/main/mcp-bridge.spec.ts`：鉴权、gate、超时、并发、过期 callId |
+| 注册表 | `src/mcp/registry.spec.ts`：mock 会话下的读写与截断 |
+| 主进程 | `src/main/McpServer.spec.ts`、`src/main/mcp-bridge.spec.ts`：鉴权、读写 gate、超时、并发、过期 callId |
 | 端到端 | `npm run verify:mcp`：`KART_MOCK=1` 下用 fetch 直连，验证 `list_sessions`、`send_string`、`get_recent_messages` |
 
 ## 未实现

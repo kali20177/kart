@@ -19,11 +19,11 @@
               messages.onDecode(info) 广播（Set 订阅者模式，仿 serial.onData）
                               ▼
           dashboard store（会话内）
-            ├─ latestFields：Map<`decoderId:fieldName:index`, FieldSnapshot>
+            ├─ latestFields：Record<`decoderId:fieldName:index`, FieldSnapshot>
             │    widget 绑定取值源；shallowRef 替换 + version 递增作刷新信号
             └─ lastFrame：最近一帧完整字段列表（字段总览表渲染源）
                               ▼
-          DashboardPane.vue → 卡片网格（watch dashboard.version 刷新）
+          DashboardPane.vue → 卡片网格（绑定 dashboard.version 触发重渲染）
 ```
 
 关键语义：
@@ -74,11 +74,11 @@ DashboardWidget = {
 
 ## 接入面
 
-- `src/stores/dashboard.ts`：会话内 store + `fieldStatus`/`fieldKey` 纯函数（单测 14 例）。
+- `src/stores/dashboard.ts`：会话内 store + `fieldStatus`/`fieldKey` 纯函数（`dashboard.spec.ts` 14 例）。
 - `src/stores/messages.ts`：`onDecode` 订阅者（DecodeBroadcast 广播）。
 - `src/session/index.ts`：创建 dashboard store、按端口持久化 watcher、挂到 session（第 8 个 store）。
 - `src/components/DashboardPane.vue`：面板（dockview 内容组件）。
-- `src/components/SessionPane.vue`：PANEL_IDS/components/panelTitle/默认布局（四面板）。
+- `src/components/SessionPane.vue`：PANEL_IDS/components/panelTitle/默认布局（默认三面板，仪表盘按需打开）。
 - `src/components/ViewTab.vue`：dashboard tab 图标 + `--accent-violet` 主题色。
 - `src/components/MessageBubble.vue`：字段 chip 右键菜单。
 - 主题：新增 `--accent-violet` token（TOKEN_KEYS + 5 套内置主题 + tokens.css 亮/暗 fallback）。仪表盘状态色复用既有 `--ok/--warn/--err`。

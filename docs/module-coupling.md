@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | `no-circular` | error | 模块循环依赖 |
 | `not-to-unresolvable` | error | 无法解析的导入，通常是路径错误或漏装依赖 |
-| `no-orphans` | warn | 没有任何模块依赖的孤儿。构建入口 `src/main`、`src/preload`、`src/renderer.ts` 与声明文件除外 |
+| `no-orphans` | warn | 没有任何模块依赖的孤儿。构建入口 `src/main`、`src/preload`、`src/renderer.ts`、`src/test` 与声明文件除外 |
 | `not-to-composables-from-stores-and-utils` | error | `stores/` 或 `utils/` 反向依赖 `composables/` |
 | `not-to-session-from-utils` | error | `utils/` 依赖 `session/` |
 
@@ -50,9 +50,9 @@
 
 几个约束：
 
-- `utils/` 与 `stores/` 是叶子，只被上层依赖。
+- `utils/` 是最底层叶子。`stores/` 只依赖 `utils/` 与同层单例，不反向依赖 `composables/`。
 - `session/index.ts` 是组合根。它调用各 store 的工厂函数完成接线，组件通过 `useSession()` 取得会话实例。
-- Electron 三进程不互相穿透：渲染层不 import `src/main` 或 `src/preload`；主进程与 preload 只复用 `utils/` 里的纯逻辑。
+- Electron 三进程不互相穿透：渲染层不 import `src/main` 或 `src/preload`；主进程与 preload 只复用 `utils/`、`types` 与 `mcp/contract` 这类纯声明层。
 
 ## 会话 store 的组装
 

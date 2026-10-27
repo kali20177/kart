@@ -69,13 +69,13 @@ settings.themeId ──▶ useTheme
                       └─ resolveTerminalPalette(theme) ──▶ xterm options.theme
 ```
 
-dockview 的外观由 `createKartDockTheme(isDark)` 生成，随主题切换重建。dockview 不消费页面 CSS 变量，外观需要由 JS 传入 theme 参数。
+dockview 的外观由两层拼成：`createKartDockTheme(isDark)` 只提供主题类名与明暗方案，具体配色由 `src/styles/dockview.css` 把 `--dv-*` 变量映射到页面 token，因此跟随主题切换。
 
 ### 首帧
 
 `index.html` 先加载 `public/splash-theme.js`，用 localStorage 里的 `themeId` 给启动页上色。`src/renderer.ts` 在 `createApp` 之前再次读取设置，调用 `applyTheme()` 与 `applyFonts()`，因此应用挂载时变量已经就位。`useTheme` 里的 `watch(..., { immediate: true })` 只做兜底。
 
-`tokens.css` 保留全部变量的默认值，取值与默认主题一致，作为最后一级 fallback。
+`tokens.css` 保留全部变量的默认值，作为最后一级 fallback。暗色层与默认主题一致；亮色层是历史遗留值，与当前亮色主题存在少量差异，实际显示以注入的 inline 变量为准。
 
 ### 用户覆盖
 
@@ -107,7 +107,7 @@ dockview 的外观由 `createKartDockTheme(isDark)` 生成，随主题切换重�
 
 | 项 | 方式 |
 | --- | --- |
-| 全部主题截图 | `npm run verify:themes-all`，脚本通过 dev 钩子自动发现 `listThemes()`，新增主题无需改脚本 |
-| 启动页配色 | `npm run verify:splash` |
+| 全部主题截图 | `node scripts/verify-themes-all.mjs`，脚本通过 dev 钩子自动发现 `listThemes()`，新增主题无需改脚本 |
+| 启动页配色 | `node scripts/verify-splash.mjs` |
 | 主题逻辑 | `src/themes/*.spec.ts`、`src/themes/splash-theme.spec.ts` |
 | 手动 | `window.__theme.setTheme('<id>')`，仅 dev 环境暴露 |

@@ -12,10 +12,11 @@
 | `npm test` | Vitest 单次运行 |
 | `npm run test:watch` | watch 模式 |
 | `npm run lint` / `lint:fix` | ESLint |
-| `npm run electron:dev` | Electron 开发模式，含 HMR 与主进程/预加载自动重启 |
-| `npm run electron:build` | 类型检查、构建、electron-builder 打包，输出 `release/` |
+| `npm run electron:dev` | Electron 开发模式，含 HMR；主进程改动重启、预加载改动触发页面重载 |
+| `npm run electron:build` | 渲染层与主进程两套类型检查、构建、electron-builder 打包，输出 `release/` |
+| `npm run preview` | Vite 预览生产构建 |
 | `npm run electron:preview` | 构建后用 Electron 直接运行，不打包 |
-| `npm run verify:terminal` | Playwright CDP 验证终端视图 |
+| `npm run verify:terminal` | Playwright 无头 Chrome 直连 5273 验证终端视图 |
 | `npm run verify:pty` | 用 node-pty 启动真实 shell，验证 vim 全屏 |
 | `npm run verify:dockview` | 验证多会话布局 |
 | `npm run verify:mcp` | 验证入站 MCP 服务器 |
@@ -37,7 +38,7 @@
 | 构建 | Vite 5、TypeScript strict、`@/` 指向 `src/` |
 | 桌面 | Electron 31、vite-plugin-electron、electron-builder |
 | 状态 | settings 与 commands 用 Pinia；会话状态用工厂函数加 `reactive()` |
-| 布局 | dockview-core 与 dockview-vue |
+| 布局 | dockview 与 dockview-vue（样式取自 dockview-core） |
 | UI | Naive UI，zhCN |
 | 国际化 | vue-i18n，预编译，CSP 下不用 `unsafe-eval` |
 | 终端 | xterm.js 与 addon-fit，本地 shell 验证用 node-pty |
@@ -67,11 +68,11 @@
 └─────────────────────────────────────────────────┘
 ```
 
-渲染进程不直接接触原生库。主进程与预加载只复用 `src/utils/` 的纯逻辑，不 import 渲染层组件或会话代码。
+渲染进程不直接接触原生库。主进程与预加载只复用 `src/utils/`、`src/types.ts` 与 `src/mcp/contract.ts` 这类无副作用模块，不 import 渲染层组件或会话代码。
 
 ### 传输接口
 
-`src/types.ts` 的 `IoTransport` 是统一契约。端点用字符串标识，接收用 `onData(cb)` 订阅并返回取消函数。信号线方法 `getSignals`、`setSignals`、`setBreak` 是可选扩展，非串口传输不实现，界面按类型隐藏。
+`src/types.ts` 的 `IoTransport` 是统一契约。端点用字符串标识，接收用 `onData(cb)` 订阅并返回取消函数。信号线方法 `getSignals`、`setSignals`、`setBreak` 是可选扩展：TCP 与 RTT 不实现，pty、mock 与 unsupported 有实现，界面只对 TCP/RTT 隐藏。
 
 | 类型 | 文件 | 环境 | 说明 |
 | --- | --- | --- | --- |
@@ -83,7 +84,7 @@
 | `pty` | `src/serial/PtyDriver.ts` | Electron | node-pty 启动本地 shell，`?pty` 或 `KART_PTY=1` 触发 |
 | `unsupported` | `src/serial/UnsupportedDriver.ts` | 不兼容浏览器 | 占位驱动，配合 `IncompatibleBrowser` 遮罩 |
 
-用户可切换的传输类型是 `serial`、`rtt`、`tcp`。`serial` 内部再按环境解析后端。`resolveDriverType` 的优先级：
+用户可切换的传输类型是 `serial`、`rtt`、`tcp`（浏览器生产环境只有 `serial`）。`serial` 内部再按环境解析后端。`resolveDriverType` 的优先级：
 
 ```
 ?pty → ?mock → Electron（serialport）→ 非安全上下文（unsupported）
@@ -104,8 +105,8 @@ pty 与 mock 是显式验证参数，打包产物同样可解析，不要求 DEV
 
 - `App.vue` 维护 `sessions` 与 `activeSessionId`，根级 dockview 承载会话面板。
 - 每个 `SessionPane` 是独立子树，用 `provideSession()` 注入自己的会话。会话面板可拖动、并排、跨组移动。
-- 内层 dockview 的四个视图按端口持久化布局，键为 `kart:view-layout:v2:<port>`。`default-renderer="always"` 保证隐藏面板不卸载，波形缓冲、终端会话与仪表盘状态都保留。
-- `createSession()` 在 detached `effectScope` 里组装 8 个会话 store：serial、messages、pause、waveform、recorder、transfer、terminal、dashboard。store 由工厂函数加依赖注入创建，用 `reactive()` 包装；`src/stores/singletons.ts` 另保留测试与兼容用的 Pinia 包装。
+- 内层 dockview 注册四个视图，默认打开消息、波形、终端，仪表盘从「＋」菜单按需打开；布局按端口持久化，键为 `kart:view-layout:v2:<port>`。`default-renderer="always"` 保证隐藏面板不卸载，波形缓冲、终端会话与仪表盘状态都保留。
+- `createSession()` 在 detached `effectScope` 里组装 8 个会话 store：serial、messages、pause、waveform、recorder、transfer、terminal、dashboard。store 由工厂函数加依赖注入创建，用 `reactive()` 包装；`src/stores/singletons.ts` 只包装 messages、pause、waveform、serial 四个测试与兼容用单例；recorder 与 transfer 的包装在各自模块，dashboard 与 terminal 没有单例。
 - settings 是全局共享的同一个 proxy；commands 是全局 Pinia。
 - 全局区组件（MenuBar、快速命令面板）用 `useActiveSession()` 跟随活动会话；根层对话框记录打开时的 `openerSession`。
 - 被其他会话占用的端口由 `provideOccupiedPorts()` 下发，ConnectionBar 禁用并标注。
@@ -166,28 +167,30 @@ src/preload/             预加载桥
 
 | 组件 | 主要依赖 |
 | --- | --- |
-| `App.vue` | 根 dockview、全部 store、useTheme、useMcpServer |
-| `SessionTab`、`SessionAddAction` | useSessions、useNewSessionHandler |
-| `SessionPane` | useSession、内层 dockview、ViewTab、ViewAddAction、ViewEmptyState |
+| `App.vue` | 根 dockview、settings 与 commands 全局 store、useTheme、useMcpServer |
+| `SessionTab` | useSessions、useConnbarCollapse、useConnectFailure |
+| `SessionAddAction` | useNewSessionHandler |
+| `SessionPane` | useSession、内层 dockview、ViewTab、ViewAddAction |
 | `ConnectionBar` | serial、recorder、解码与校验弹窗 |
-| `MessagePanel`、`MessageList`、`MessageBubble`、`FileTransferBubble` | messages、transfer、codec 与 session 工具 |
-| `TerminalPane`、`TerminalInput` | terminal、serial、settings、useTheme |
-| `DashboardPane` | dashboard |
+| `MessagePanel`、`MessageList`、`MessageBubble`、`FileTransferBubble` | messages、transfer、dashboard（字段加为 widget）、codec 与 session 工具 |
+| `TerminalPane` | terminal、serial、settings、useTheme |
+| `TerminalInput` | serial、terminal、useSendHistory |
+| `DashboardPane` | dashboard、session.decoder |
 | `InputComposer`、`SendHistoryPopover` | serial、settings、useSendHistory |
-| `QuickCommandsPanel` | commands、useActiveSession |
+| `QuickCommandsPanel` | commands、serial（经 useActiveSession） |
 | `SettingsModal` | settings、serial、mcp 状态 |
 | `DecoderSettingsModal` | 解码器注册表、session.decoder |
 | `ChecksumSettingsModal` | session.checksum、解码器完整性能力位 |
-| `StatusBar` | serial、messages、transfer |
-| `WaveformChart` | waveform、messages、settings、useTheme |
-| `ExportDialog` | messages、settings |
-| `FileTransferDialog` | transfer、settings |
+| `StatusBar` | serial、messages、transfer、settings、recorder |
+| `WaveformChart` | waveform、settings、pause、serial、useTheme、ViewEmptyState |
+| `ExportDialog` | messages、settings、serial |
+| `FileTransferDialog` | serial、transfer |
 | `AsciiTable` | ascii-table |
 | `KnowledgeBaseModal` | knowledge-base |
 | `MenuBar` | settings、commands、useUpdater、useActiveSession、menu 桥 |
-| `UpdateDialog` | useUpdater |
+| `UpdateDialog` | useUpdater、useSessions（重启前的录制/下发检查） |
 | `IncompatibleBrowser` | 驱动判定结果 |
-| `ViewTab`、`ViewAddAction`、`ViewEmptyState` | 内层 dockview 结构 |
+| `ViewTab`、`ViewAddAction` | 内层 dockview 结构 |
 
 允许组件直连全局单例 store 与 store 模块导出的纯函数、常量、类型。会话级 store 实例必须经 `useSession()`。
 
@@ -203,12 +206,12 @@ src/preload/             预加载桥
 - **视图**：每会话内消息、波形、终端、仪表盘四个面板可拖拽分栏；共享空态组件按场景给出下一步提示。
 - **收发**：RX/TX 分色气泡，毫秒时间戳、帧间 Δt、校验失败标记；复制、HEX 复制、重发、标注、分隔线；超长帧折叠。
 - **ASCII 与 HEX**：原始字节只存一份，切换视图即时重排。
-- **搜索**：文本与 HEX 双模式，命中高亮，上下导航，按当日时间筛选，不支持正则。
+- **搜索**：文本与 HEX 双模式，命中高亮（跨模式只过滤与导航，不内联高亮），上下导航，按当日时间筛选，不支持正则。
 - **帧解码**：内置字段布局与 Modbus RTU；异常响应、byteCount 一致性、FC08/22/23/43 等结构化字段；配置按端口持久化。
 - **仪表盘**：解码字段驱动，数字表、状态灯、字段总览表；阈值判定是纯函数；暂停时冻结。
-- **发送**：行尾、循环、Enter、历史翻阅、HEX 容错解析、按会话默认算法计算校验和。
+- **发送**：行尾、循环、Ctrl/Cmd+Enter 发送、历史翻阅、HEX 容错解析、按会话默认算法计算校验和。
 - **校验和**：发送与接收独立配置，按端口持久化；解码器可声明自带完整性校验，避免重复校验误报。
-- **信号控制**：DTR、RTS、Break；断开时禁用，重连后重放。
+- **信号控制**：DTR、RTS、Break；断开时禁用，重连后重放 DTR/RTS（Break 是 250ms 一次性脉冲，不重放）。
 - **自动重连**：物理掉线后固定 2 秒重试，重连前刷新端口；主动断开不重连。
 - **TCP 与 RTT**：主进程 TCP 客户端，IPv6 校验，同端点并发用 connId；RTT 复用 TCP 通路，只做客户端。
 - **终端**：xterm 渲染，char 直通与 line 本地编辑两种模式，主题配色随全局主题切换。
@@ -216,7 +219,7 @@ src/preload/             预加载桥
 - **快速命令**：增删改、排序、JSON 导入导出、点击发送；每条可覆盖校验和。
 - **录制**：原始字节流写入 txt 或 csv，按端口命名，断线自动停止。
 - **导出**：TXT、CSV、JSON、Binary；波形 CSV；快速命令 JSON。
-- **波形**：uPlot 实时图，多通道自动检测，游标读值与 Δ，时基与触发线，暂停回看。
+- **波形**：uPlot 实时图，多通道自动检测，单游标读值，滚轮缩放与拖拽平移，暂停回看与 CSV 导出。
 - **主题**：5 套内置主题，支持用户字体与聊天空背景覆盖。
 - **应用自升级**：electron-updater，检查、下载、取消、重启安装；macOS 未签名时走手动下载。
 - **入站 MCP**：15 个工具，Bearer token，`off`/`read-only`/`read-write` 三档。
@@ -239,7 +242,7 @@ src/preload/             预加载桥
 | `menu` | macOS 原生菜单模板与 IPC |
 | `logger` | 按日轮转文件日志 |
 
-IPC 通道覆盖 `serial:*`、`tcp:*`、`pty:*`、`recorder:*`、`updater:*`、`mcp:*`、`menu:*`、`log:*`、`persist:*`。预加载暴露 `platform`、`versions`、`toggleDevTools`、`serial`、`pty`、`tcp`、`recorder`、`log`、`persist`、`updater`、`menu`、`mcp`。
+IPC 通道覆盖 `serial:*`、`tcp:*`、`pty:*`、`recorder:*`、`updater:*`、`mcp:*`、`menu:*`、`log:*`、`persist:*`，另有不带前缀的 `toggle-devtools`。预加载暴露 `platform`、`versions`、`toggleDevTools`、`serial`、`pty`、`tcp`、`recorder`、`log`、`persist`、`updater`、`menu`、`mcp`。
 
 - `vite.config.ts` 在 Electron 目标下把 `base` 设为 `'./'`，浏览器下为 `'/'`。
 - 主进程与预加载强制输出 CommonJS（`.cjs`）。`package.json` 是 `type: module`，用 ESM 导入 CJS 的 electron 模块会触发互操作错误。
@@ -257,7 +260,7 @@ Electron 二进制下载、node-pty 编译、terser 压缩、`ELECTRON_RUN_AS_NO
 ## 性能与实现注意事项
 
 - **消息列表 bufferLimit**：调大上限不会硬冻结，但每次刷入仍对全部条目做 O(n) 重算。条目达到 5 万到 10 万时会渐进卡顿。要支撑超大缓冲，需要换成固定高度虚拟化或给条目数封顶。
-- **gap-timeout 帧率**：默认 20ms，约 20 帧/秒。压测灌满缓冲时要选分隔符策略，否则看不出来。
+- **gap-timeout 是静默阈值不是帧周期**：默认 20ms，连续流里每次收到字节都会重置计时，必须出现 20ms 空档才切帧，理论帧率上限约 50 帧/秒。压测灌满缓冲时要选分隔符策略。
 - **巨型帧**：超过 4096B 折叠为 512B 预览。批量全量渲染前先评估截断策略。
 - **波形时钟**：串口域按波特率位时间合成线缆时刻，批内均摊并保留批间空档；TCP 与 RTT 用到达时间。解析器构造时注入 `clock`，未来接二进制协议可复用。
 - **页面重载**：reload 后主进程仍持有串口句柄，同端口再开会报占用。原生菜单因此不提供 reload。

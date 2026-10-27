@@ -55,7 +55,7 @@ idle ──check──▶ checking ──▶ not-available
 - 门槛：`app.isPackaged` 为 false 时不可用；Linux 只有存在 `APPIMAGE` 环境变量时才允许自动更新。
 - `autoDownload = false`，下载必须由用户确认。
 - `autoInstallOnAppQuit`：Windows 与 Linux 为 true；macOS 取决于 `MAC_APP_SIGNED`，当前为 false，因此「稍后」就是字面意义的稍后，退出时不会执行注定失败的 Squirrel 安装。
-- 启动后延迟约 5 秒做一次静默检查，有更新才推状态；手动检查与自动检查共用同一通道，进行中直接返回当前状态。
+- 启动后延迟约 5 秒做一次静默检查；状态快照全量推送，渲染端只在发现更新或下载完成时弹窗。手动检查与自动检查共用同一通道，进行中直接返回当前状态。
 - 事件统一映射为渲染端状态快照，经 `updater:event` 推送。渲染端挂载时先 `getState()` 同步一次，防止事件早于订阅。
 - 日志写入主进程日志，包含检查、下载与错误信息。
 
@@ -84,7 +84,7 @@ idle ──check──▶ checking ──▶ not-available
 | --- | --- |
 | 打包配置 | `electron-builder.json` 配 GitHub provider（`kali20177/kart`） |
 | 构建脚本 | `electron:build` 带 `--publish never`，只生成元数据，不主动上传 |
-| CI 触发 | tag `v*` |
+| CI 触发 | 构建在 push 与 PR 上跑；发布 job 只认 `v*` tag |
 | 产物 | 三平台安装包加 `latest*.yml`，由 release job 一并上传 |
 | 依赖 | `electron-updater` 在 dependencies，vite 主进程构建里 external |
 
@@ -94,7 +94,7 @@ idle ──check──▶ checking ──▶ not-available
 - `artifactName` 已经定形为 `KART-${version}-${arch}.${ext}`，不要改。改名会让下一次差分更新找不到旧 blockmap，退化成全量下载。
 - 预发布版本必须标成 GitHub prerelease，否则稳定版用户会收到提示。
 
-差分更新只影响 Windows NSIS。旧 blockmap 缺失、本机没有 `installer.exe`、版本不匹配或服务端不支持 Range 时，electron-updater 会静默回退全量下载，日志里能看到回退原因。
+差分下载在 NSIS、AppImage 与 macOS zip 上都有实现，deb 不参与。取不到旧 blockmap、本机没有旧安装包、解析失败或服务端不支持 Range 等任何异常，都会静默回退全量下载，日志里能看到回退原因。
 
 ## 平台差异
 

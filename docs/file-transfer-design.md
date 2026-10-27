@@ -79,7 +79,7 @@ interface FileTransferConfig {
 }
 ```
 
-`Message` 增加 `kind?: 'frame' | 'file'` 与 `transferId`。文件气泡本身不存进度，进度从 transfer store 读取，避免每帧修改不可变的消息快照。
+`Message` 增加 `kind?: 'frame' | 'file' | 'divider'` 与 `transferId`。文件气泡本身不存进度，进度从 transfer store 读取，避免每帧修改不可变的消息快照。
 
 ## 调度
 
@@ -136,7 +136,7 @@ bytesPerSecond 限制这里
 | `byte` | 收到 `ackByte`（默认 0x06）成功，收到 NACK（0x15）立即重试 |
 | `echo-crc` | 设备回吐两字节小端 CRC，与期望值比对 |
 
-`byte` 与 `echo-crc` 模式对 NACK 设了宽限窗口：`min(ackTimeout/2, 50ms)`。原因是 CRC 低字节可能恰好等于 0x15，立即判失败会误伤正常应答。窗口内收到后续匹配字节仍算成功，窗口结束才判定 NACK。
+`echo-crc` 模式对首字节 0x15 设了宽限窗口 `min(ackTimeout/2, 50ms)`：CRC 低字节可能恰好等于 0x15，立即判失败会误伤正常应答。窗口内收到第二字节则按 CRC 比对，窗口结束才判定 NACK。`byte` 模式收到 0x15 立即判失败重试，没有宽限。
 
 失败时按 `retries` 重发同一包，seq 不变，设备可以按 seq 去重。重试耗尽后状态置 `error` 并记录 `failedChunk`。ACK 订阅只在下发期间存在，结束即退订。
 
@@ -153,7 +153,7 @@ bytesPerSecond 限制这里
 
 - `watch(serial.connected)`：断线时中止活跃下发，状态置 `error`，气泡标注连接断开。
 - 同一时刻只允许一个活跃下发，串口是独占资源。
-- 历史记录保留最近若干条，支持重发。
+- 历史记录保留最近 20 条，支持重发。
 - 进度字段用普通变量累积，每帧最多 `triggerRef` 一次；速率用指数移动平均平滑。
 
 ## 接入点
@@ -183,4 +183,4 @@ bytesPerSecond 限制这里
 
 ## 测试
 
-纯逻辑与 store 各有 spec：`chunk-framer.spec.ts`、`rate-limit.spec.ts`、`ack.spec.ts`、`chunk-source.spec.ts`、`transfer.spec.ts`。覆盖三种封装的字节布局、末包、偏移与 seq 对齐、限速差额、三种 ACK 判定、NACK 宽限窗口、重试耗尽、循环、断线中止与双路径字节一致。
+纯逻辑与 store 各有 spec：`chunk-framer.spec.ts`、`rate-limit.spec.ts`、`ack.spec.ts`、`chunk-source.spec.ts`、`transfer.spec.ts`。覆盖三种封装的字节布局、末包、限速差额、`byte` 与 `echo-crc` 两种 ACK 判定、NACK 与 CRC 0x15 碰撞、重试耗尽、错误注入、异常兜底，以及文件源与内存源的字节一致。

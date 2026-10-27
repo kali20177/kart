@@ -34,7 +34,8 @@ SerialPortDriver                      SerialPortDriver
 | `open(path, options)` | `_ports` 中已有该 path 时 reject「串口已被占用: path」；成功后在 `open` 事件里写入 entry 并挂接数据转发 |
 | `close(path)` | 先删除 entry 再触发 close，避免把主动关闭误报成掉线 |
 | `write(path, data)` | entry 未打开时 reject「串口未打开」 |
-| `getSignals(path)` / `setSignals(path, s)` / `setBreak(path, active)` | 按 path 定位，entry 不存在时返回安全默认值 |
+| `getSignals(path)` | entry 不存在或未打开时返回全 false |
+| `setSignals(path, s)` / `setBreak(path, active)` | entry 不存在时 reject「串口未打开」 |
 | 数据与错误 | `webContents.send('serial:data', { path, data })`、`serial:error` 同形 |
 | `destroy()` | 遍历并关闭全部端口 |
 
@@ -64,4 +65,4 @@ SerialPortDriver                      SerialPortDriver
 
 ## 测试
 
-`src/main/SerialPortManager.spec.ts` 用 mock 的 `serialport` 覆盖多端口并存、同端口拒绝、跨进程占用探测与带 path 的事件载荷。渲染端仍由现有 spec 覆盖驱动工厂与注册表。真实链路验证可选用 `socat` 造虚拟串口对，再在 `electron:dev` 里手测两个会话互发。
+`src/main/SerialPortManager.spec.ts`（28 例）用 mock 的 `serialport` 覆盖多端口并存、同端口拒绝、跨进程占用探测与带 path 的事件载荷。渲染端仍由现有 spec 覆盖驱动工厂与注册表。真实链路验证可选用 `socat` 造虚拟串口对，再在 `electron:dev` 里手测两个会话互发。
