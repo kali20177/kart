@@ -1,10 +1,10 @@
 # 仪表盘（Dashboard）设计文档
 
-> 实施状态：已完成（2026-08-15）。本文件记录数据流、绑定模型、widget 契约与后续扩展位。
+> 现状文档：已实现。本文记录数据流、绑定模型、widget 契约与后续扩展位。
 
 ## 定位
 
-仪表盘把「帧解码器产出的结构化字段」实时呈现为 widget 卡片网格——数字表（大数字 + 阈值着色）、状态灯（阈值布尔）、字段总览表（最近一帧全部字段）。它与消息流互补：消息流看"历史与细节"，仪表盘看"此刻与状态"。典型场景是 Modbus 寄存器组轮询监控：设备周期性回寄存器，仪表盘一屏显示转速/电流/温度的当前值，越界自动变色。
+仪表盘把「帧解码器产出的结构化字段」实时呈现为 widget 卡片网格，包括数字表（大数字 + 阈值着色）、状态灯（阈值布尔）与字段总览表（最近一帧全部字段）。它与消息流互补：消息流看「历史与细节」，仪表盘看「此刻与状态」。典型场景是设备周期性上报 Modbus 寄存器，仪表盘一屏显示转速/电流/温度的当前值，越界自动变色。轮询由设备或外部主站发起，Kart 只展示收到的数据。
 
 数据源主线是**解码器字段驱动**（与波形视图的文本行数值管线互不耦合）：Modbus RTU 解码器输出 `registers` 多值字段 → widget 绑定第 N 个寄存器。文本行数值（Arduino `label:value` 风格）作为扩展位记录在文末，不在本期。
 
@@ -70,18 +70,18 @@ DashboardWidget = {
 ## 持久化
 
 - widget 配置按端口持久化，键 `dashboard-config:${port}`（localStorage，`kart:` 前缀），与 `decoder-config:${port}` 同构：切端口载入该端口配置，变更（deep watch, flush:'sync'）写回；首端口且无已存配置时沿用内存配置并落盘（连接前添加的 widget 不被端口切换清掉）。
-- 数据快照（latestFields/lastFrame）不持久化——断开/重连即从新数据重建。
+- 数据快照（latestFields/lastFrame）不持久化，断开或重连后从新数据重建。
 
 ## 接入面
 
-- `src/stores/dashboard.ts`：会话内 store + `fieldStatus`/`fieldKey` 纯函数（单测 13 例）。
+- `src/stores/dashboard.ts`：会话内 store + `fieldStatus`/`fieldKey` 纯函数（单测 14 例）。
 - `src/stores/messages.ts`：`onDecode` 订阅者（DecodeBroadcast 广播）。
 - `src/session/index.ts`：创建 dashboard store、按端口持久化 watcher、挂到 session（第 8 个 store）。
 - `src/components/DashboardPane.vue`：面板（dockview 内容组件）。
 - `src/components/SessionPane.vue`：PANEL_IDS/components/panelTitle/默认布局（四面板）。
 - `src/components/ViewTab.vue`：dashboard tab 图标 + `--accent-violet` 主题色。
 - `src/components/MessageBubble.vue`：字段 chip 右键菜单。
-- 主题：新增 `--accent-violet` token（TOKEN_KEYS + 3 内置主题 + tokens.css 亮/暗 fallback）。仪表盘状态色复用既有 `--ok/--warn/--err`。
+- 主题：新增 `--accent-violet` token（TOKEN_KEYS + 5 套内置主题 + tokens.css 亮/暗 fallback）。仪表盘状态色复用既有 `--ok/--warn/--err`。
 
 ## 已知限制
 
@@ -93,7 +93,7 @@ DashboardWidget = {
 ## 后续扩展位（不在本期）
 
 1. **gauge 弧线仪表**：SVG 弧形 + 指针 + 阈值色区；数据源与数字表相同（bind 模型不变），新增 `type: 'gauge'` 即可。
-2. **文本行数值数据源**：widget 绑定波形管线（`parseTextSamples` 的 label:value），绑定模型扩展一个 `source: 'text-line'` 分支——需要 waveform 侧暴露按标签的最新值。
+2. **文本行数值数据源**：widget 绑定波形管线（`parseTextSamples` 的 label:value），绑定模型扩展一个 `source: 'text-line'` 分支，需要 waveform 侧暴露按标签的最新值。
 3. **告警联动**：LED 跟随另一 widget 的状态（如"温度超限"红灯），绑定模型加 `followsWidgetId`。
 4. **sparkline 迷你趋势**：数字表下方画最近 N 个采样的小折线（复用 dashboard store 或订阅波形数据）。
 5. **自由布局**：卡片可拖拽改变宽高（布局引擎 + 持久化复杂度上升，首期采用固定网格）。
