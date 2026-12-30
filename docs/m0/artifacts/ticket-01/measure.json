@@ -1,0 +1,178 @@
+{
+  "measured_at": "2026-12-31T00:20:15+0800",
+  "binary": "/Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t01/native/build/kart",
+  "binary_bytes": 6940066,
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "mac_version": "27.3.1",
+  "go_version": "go version go1.27.5 darwin/arm64",
+  "trials_per_mode": 5,
+  "idle_seconds_before_sampling": 3.0,
+  "notes": [
+    "launch_to_first_paint_ms: parent perf_counter around Popen until the first-paint line is read.",
+    "first_paint_internal_ms: app-side time.Since(package init) at the first Config.Paint callback.",
+    "Neither is the instant the window becomes visible on screen; that is not certified.",
+    "ps_rss_kb includes shared pages; footprint_mb / vmmap_footprint_mb are the macOS physical-footprint figures.",
+    "gpu mode: default renderer selection (Metal on this Mac); cpu mode: VIVA_SOFTWARE_RENDERING=1."
+  ],
+  "modes": {
+    "gpu": {
+      "samples": [
+        {
+          "mode": "gpu",
+          "trial": 1,
+          "launch_to_first_paint_ms": 262.3,
+          "first_paint_internal_ms": 6.607,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88464,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 27.0,
+          "footprint_peak_mb": 30.0,
+          "vmmap_footprint_mb": 26.8,
+          "vmmap_peak_mb": 30.5
+        },
+        {
+          "mode": "gpu",
+          "trial": 2,
+          "launch_to_first_paint_ms": 15.03,
+          "first_paint_internal_ms": 6.671,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 77808,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 27.0,
+          "footprint_peak_mb": 31.0,
+          "vmmap_footprint_mb": 26.8,
+          "vmmap_peak_mb": 30.7
+        },
+        {
+          "mode": "gpu",
+          "trial": 3,
+          "launch_to_first_paint_ms": 12.29,
+          "first_paint_internal_ms": 5.007,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88752,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 27.0,
+          "footprint_peak_mb": 31.0,
+          "vmmap_footprint_mb": 27.0,
+          "vmmap_peak_mb": 30.8
+        },
+        {
+          "mode": "gpu",
+          "trial": 4,
+          "launch_to_first_paint_ms": 10.61,
+          "first_paint_internal_ms": 3.324,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88464,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 27.0,
+          "footprint_peak_mb": 31.0,
+          "vmmap_footprint_mb": 26.6,
+          "vmmap_peak_mb": 30.5
+        },
+        {
+          "mode": "gpu",
+          "trial": 5,
+          "launch_to_first_paint_ms": 10.35,
+          "first_paint_internal_ms": 3.209,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88672,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 27.0,
+          "footprint_peak_mb": 31.0,
+          "vmmap_footprint_mb": 27.1,
+          "vmmap_peak_mb": 30.7
+        }
+      ],
+      "median": {
+        "launch_to_first_paint_ms": 12.29,
+        "first_paint_internal_ms": 5.007,
+        "ps_rss_mb": 86.4,
+        "ps_cpu_pct": 0.0,
+        "footprint_mb": 27.0,
+        "footprint_peak_mb": 31.0,
+        "vmmap_footprint_mb": 26.8,
+        "vmmap_peak_mb": 30.7
+      }
+    },
+    "cpu": {
+      "samples": [
+        {
+          "mode": "cpu",
+          "trial": 1,
+          "launch_to_first_paint_ms": 10.87,
+          "first_paint_internal_ms": 3.336,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88656,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 26.0,
+          "footprint_peak_mb": 27.0,
+          "vmmap_footprint_mb": 26.4,
+          "vmmap_peak_mb": 26.5
+        },
+        {
+          "mode": "cpu",
+          "trial": 2,
+          "launch_to_first_paint_ms": 10.19,
+          "first_paint_internal_ms": 3.061,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88624,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 26.0,
+          "footprint_peak_mb": 26.0,
+          "vmmap_footprint_mb": 25.8,
+          "vmmap_peak_mb": 26.4
+        },
+        {
+          "mode": "cpu",
+          "trial": 3,
+          "launch_to_first_paint_ms": 10.81,
+          "first_paint_internal_ms": 3.174,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88544,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 26.0,
+          "footprint_peak_mb": 26.0,
+          "vmmap_footprint_mb": 25.8,
+          "vmmap_peak_mb": 26.5
+        },
+        {
+          "mode": "cpu",
+          "trial": 4,
+          "launch_to_first_paint_ms": 10.96,
+          "first_paint_internal_ms": 3.204,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88656,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 26.0,
+          "footprint_peak_mb": 26.0,
+          "vmmap_footprint_mb": 26.4,
+          "vmmap_peak_mb": 26.4
+        },
+        {
+          "mode": "cpu",
+          "trial": 5,
+          "launch_to_first_paint_ms": 10.51,
+          "first_paint_internal_ms": 3.035,
+          "idle_seconds": 3.0,
+          "ps_rss_kb": 88608,
+          "ps_cpu_pct": 0.0,
+          "footprint_mb": 26.0,
+          "footprint_peak_mb": 26.0,
+          "vmmap_footprint_mb": 26.3,
+          "vmmap_peak_mb": 26.3
+        }
+      ],
+      "median": {
+        "launch_to_first_paint_ms": 10.81,
+        "first_paint_internal_ms": 3.174,
+        "ps_rss_mb": 86.5,
+        "ps_cpu_pct": 0.0,
+        "footprint_mb": 26.0,
+        "footprint_peak_mb": 26.0,
+        "vmmap_footprint_mb": 26.3,
+        "vmmap_peak_mb": 26.4
+      }
+    }
+  }
+}

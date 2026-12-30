@@ -1,0 +1,10 @@
+size
+tree
+click "输入消息"
+type CPU 光栅回退
+click "发送"
+waitfor "已发送 1 次：CPU 光栅回退" 3000
+texts
+layout
+shot "@OUT@/vivahead-cpu-raster.png"
+quit
