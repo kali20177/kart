@@ -1,0 +1,55 @@
+{"kind": "cold", "trial": 1, "launch_to_window_ms": 3971.56, "error": null}
+{"kind": "hot", "trial": 101, "launch_to_window_ms": 1407.63, "error": null}
+{"kind": "cold", "trial": 2, "launch_to_window_ms": 2333.19, "error": null}
+{"kind": "hot", "trial": 201, "launch_to_window_ms": 925.85, "error": null}
+{"kind": "cold", "trial": 3, "launch_to_window_ms": 2619.42, "error": null}
+{"kind": "hot", "trial": 301, "launch_to_window_ms": 1080.5, "error": null}
+{"kind": "cold", "trial": 4, "launch_to_window_ms": 3379.49, "error": null}
+{"kind": "hot", "trial": 401, "launch_to_window_ms": 860.94, "error": null}
+{"kind": "cold", "trial": 5, "launch_to_window_ms": 2225.41, "error": null}
+{"kind": "hot", "trial": 501, "launch_to_window_ms": 787.06, "error": null}
+{
+  "cold": {
+    "samples": 5,
+    "ok": 5,
+    "launch_to_window_ms_median": 2619.42,
+    "launch_to_window_ms_min": null,
+    "launch_to_window_ms_max": null,
+    "main_footprint_mb_median": 51.0,
+    "main_footprint_peak_mb_median": 54.0,
+    "main_vmmap_footprint_mb_median": 50.9,
+    "main_vmmap_peak_mb_median": 54.5,
+    "main_rss_mb_median": 59.5,
+    "main_ps_cpu_pct_median": 0.1,
+    "main_cpu_instant_pct_median": 0.0,
+    "tree_footprint_mb_median": 251.0,
+    "tree_footprint_peak_mb_median": 329.0,
+    "tree_rss_mb_median": 180.0,
+    "tree_ps_cpu_pct_median": 0.1,
+    "tree_cpu_instant_pct_median": 0.0,
+    "processes_median": 4,
+    "window_size": "1100.0x760.0"
+  },
+  "hot": {
+    "samples": 5,
+    "ok": 5,
+    "launch_to_window_ms_median": 925.85,
+    "launch_to_window_ms_min": null,
+    "launch_to_window_ms_max": null,
+    "main_footprint_mb_median": 52.0,
+    "main_footprint_peak_mb_median": 52.0,
+    "main_vmmap_footprint_mb_median": 51.5,
+    "main_vmmap_peak_mb_median": 51.5,
+    "main_rss_mb_median": 88.5,
+    "main_ps_cpu_pct_median": 0.0,
+    "main_cpu_instant_pct_median": 0.0,
+    "tree_footprint_mb_median": 252.0,
+    "tree_footprint_peak_mb_median": 324.0,
+    "tree_rss_mb_median": 272.5,
+    "tree_ps_cpu_pct_median": 0.0,
+    "tree_cpu_instant_pct_median": 0.0,
+    "processes_median": 4,
+    "window_size": "1100.0x760.0"
+  }
+}
+exit=0

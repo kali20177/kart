@@ -1,0 +1,5 @@
+== open -n quarantined KART.app at 2026-12-31 21:13:47 CST ==
+open exit=0
+== process table ==
+10502 /System/Library/ /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+24614 /private/var/fol /private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/AppTranslocation/95727DB6-4124-4108-8927-30608E8EA553/d/KART.app/Contents/MacOS/kart

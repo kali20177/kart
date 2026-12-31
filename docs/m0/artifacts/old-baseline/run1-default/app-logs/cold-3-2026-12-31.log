@@ -1,0 +1,187 @@
+[2026-12-31T13:56:12.154Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:56:12.801Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:56:13.002Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:56:17.363Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:56:17.365Z] [INFO] [updater] Checking for update
+[2026-12-31T13:56:17.371Z] [INFO] [updater] Generated new staging user ID: 106e3bae-5621-5448-bbac-48b42a058648
+[2026-12-31T13:56:33.231Z] [ERROR] [updater] Error: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T13:56:33.231Z] [ERROR] [updater] autoUpdater error: net::ERR_FAILED
+[2026-12-31T13:56:33.232Z] [ERROR] [updater] check failed: net::ERR_FAILED
+[2026-12-31T13:56:33.270Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:56:33.728Z] [INFO] [main] 应用退出
+[2026-12-31T13:56:42.631Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:56:43.388Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:56:43.647Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:56:47.880Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:56:47.880Z] [INFO] [updater] Checking for update
+[2026-12-31T13:57:03.868Z] [ERROR] [updater] Error: Error: Cannot parse releases feed: Error: Unable to find latest version on GitHub (https://github.com/kali20177/kart/releases/latest), please ensure a production release exists: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+    at newError (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/node_modules/builder-util-runtime/out/error.js:5:19)
+    at GitHubProvider.getLatestTagName (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:173:55)
+    at async GitHubProvider.getLatestVersion (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:93:23)
+    at async MacUpdater.getUpdateInfoAndProvider (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:389:19)
+    at async MacUpdater.doCheckForUpdates (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:402:24)
+    at async de.check (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist-electron/main/index.cjs:6:9480),
+XML:
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/kali20177/kart/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/kali20177/kart/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/kali20177/kart/releases.atom"/>
+  <title>Release notes from kart</title>
+  <updated>2026-09-12T12:16:37Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.2</id>
+    <updated>2026-09-12T12:28:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.2"/>
+    <title>KART v0.1.2</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.1...v0.1.2&quot;&gt;&lt;tt&gt;v0.1.1...v0.1.2&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.1</id>
+    <updated>2026-09-12T12:00:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.1"/>
+    <title>更新测试</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.0-alpha</id>
+    <updated>2026-08-16T10:23:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.0-alpha"/>
+    <title>v0.1.0-alpha</title>
+    <content type="html">&lt;p&gt;发布测试&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/kali20177/kart/commits/v0.1.0-alpha&quot;&gt;https://github.com/kali20177/kart/commits/v0.1.0-alpha&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+</feed>
+
+    at newError (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/node_modules/builder-util-runtime/out/error.js:5:19)
+    at GitHubProvider.getLatestVersion (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:108:55)
+    at async MacUpdater.getUpdateInfoAndProvider (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:389:19)
+    at async MacUpdater.doCheckForUpdates (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:402:24)
+    at async de.check (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist-electron/main/index.cjs:6:9480)
+[2026-12-31T13:57:03.869Z] [ERROR] [updater] autoUpdater error: Cannot parse releases feed: Error: Unable to find latest version on GitHub (https://github.com/kali20177/kart/releases/latest), please ensure a production release exists: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+    at newError (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/node_modules/builder-util-runtime/out/error.js:5:19)
+    at GitHubProvider.getLatestTagName (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:173:55)
+    at async GitHubProvider.getLatestVersion (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:93:23)
+    at async MacUpdater.getUpdateInfoAndProvider (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:389:19)
+    at async MacUpdater.doCheckForUpdates (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:402:24)
+    at async de.check (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist-electron/main/index.cjs:6:9480),
+XML:
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/kali20177/kart/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/kali20177/kart/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/kali20177/kart/releases.atom"/>
+  <title>Release notes from kart</title>
+  <updated>2026-09-12T12:16:37Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.2</id>
+    <updated>2026-09-12T12:28:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.2"/>
+    <title>KART v0.1.2</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.1...v0.1.2&quot;&gt;&lt;tt&gt;v0.1.1...v0.1.2&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.1</id>
+    <updated>2026-09-12T12:00:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.1"/>
+    <title>更新测试</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.0-alpha</id>
+    <updated>2026-08-16T10:23:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.0-alpha"/>
+    <title>v0.1.0-alpha</title>
+    <content type="html">&lt;p&gt;发布测试&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/kali20177/kart/commits/v0.1.0-alpha&quot;&gt;https://github.com/kali20177/kart/commits/v0.1.0-alpha&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+</feed>
+
+[2026-12-31T13:57:03.869Z] [ERROR] [updater] check failed: Cannot parse releases feed: Error: Unable to find latest version on GitHub (https://github.com/kali20177/kart/releases/latest), please ensure a production release exists: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+    at newError (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/node_modules/builder-util-runtime/out/error.js:5:19)
+    at GitHubProvider.getLatestTagName (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:173:55)
+    at async GitHubProvider.getLatestVersion (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/providers/GitHubProvider.js:93:23)
+    at async MacUpdater.getUpdateInfoAndProvider (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:389:19)
+    at async MacUpdater.doCheckForUpdates (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppUpdater.js:402:24)
+    at async de.check (/private/tmp/kart-old-baseline/run1-work/cold-3/KART.app/Contents/Resources/app.asar/dist-electron/main/index.cjs:6:9480),
+XML:
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/kali20177/kart/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/kali20177/kart/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/kali20177/kart/releases.atom"/>
+  <title>Release notes from kart</title>
+  <updated>2026-09-12T12:16:37Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.2</id>
+    <updated>2026-09-12T12:28:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.2"/>
+    <title>KART v0.1.2</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.1...v0.1.2&quot;&gt;&lt;tt&gt;v0.1.1...v0.1.2&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.1</id>
+    <updated>2026-09-12T12:00:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.1"/>
+    <title>更新测试</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/kali20177/kart/compare/v0.1.0-alpha...v0.1.1&quot;&gt;&lt;tt&gt;v0.1.0-alpha...v0.1.1&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/1335761293/v0.1.0-alpha</id>
+    <updated>2026-08-16T10:23:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/kali20177/kart/releases/tag/v0.1.0-alpha"/>
+    <title>v0.1.0-alpha</title>
+    <content type="html">&lt;p&gt;发布测试&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/kali20177/kart/commits/v0.1.0-alpha&quot;&gt;https://github.com/kali20177/kart/commits/v0.1.0-alpha&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kali20177</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/39610949?s=60&amp;v=4"/>
+  </entry>
+</feed>
+
+[2026-12-31T13:57:03.879Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:57:04.355Z] [INFO] [main] 应用退出

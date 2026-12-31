@@ -1,0 +1,19 @@
+[2026-12-31T13:58:21.866Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:58:22.428Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-5/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:58:22.637Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-5/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:58:27.019Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:58:27.020Z] [INFO] [updater] Checking for update
+[2026-12-31T13:58:27.025Z] [INFO] [updater] Generated new staging user ID: 506c0b4e-74cf-54cc-ae03-4c58c0ba2b49
+[2026-12-31T13:58:32.556Z] [INFO] [updater] Found version 0.1.2 (url: KART-0.1.2-arm64.zip, KART-0.1.2-arm64.dmg)
+[2026-12-31T13:58:32.557Z] [INFO] [updater] update available: v0.1.2
+[2026-12-31T13:58:42.845Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:58:43.325Z] [INFO] [main] 应用退出
+[2026-12-31T13:58:52.063Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:58:52.639Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-5/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:58:52.840Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-5/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:58:57.224Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:58:57.225Z] [INFO] [updater] Checking for update
+[2026-12-31T13:58:59.897Z] [INFO] [updater] Found version 0.1.2 (url: KART-0.1.2-arm64.zip, KART-0.1.2-arm64.dmg)
+[2026-12-31T13:58:59.897Z] [INFO] [updater] update available: v0.1.2
+[2026-12-31T13:59:13.351Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:59:13.799Z] [INFO] [main] 应用退出

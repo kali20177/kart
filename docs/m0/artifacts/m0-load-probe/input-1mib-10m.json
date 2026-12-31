@@ -1,0 +1,2828 @@
+{
+  "probe": "input_1mib_s",
+  "env": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_version": "go1.27.5",
+    "num_cpu": 8,
+    "gomaxprocs": 8,
+    "started_at": "2026-12-31T20:46:08.524543+08:00"
+  },
+  "configuration": {
+    "batch_interval_ms": 20,
+    "generator": "newline-delimited ASCII frames cycling 32/48/64/80/96/112/128 B; batches split frames arbitrarily",
+    "max_frame_bytes": 65536,
+    "sample_every_ms": 5000,
+    "store_limit_messages": 5000,
+    "stream_seed": 1,
+    "target_bytes_per_second": 1048576,
+    "target_mib_per_second": 1
+  },
+  "duration": {
+    "actual_seconds": 600.006237,
+    "actual_vs_requested_ratio": 1.000010395,
+    "fed_bytes": 629145600,
+    "planned_bytes": 629145600,
+    "planned_seconds": 600,
+    "requested_seconds": 600,
+    "scheduled_ticks": 30000
+  },
+  "throughput": {
+    "actual_bytes_per_second": 1048565.1001657837,
+    "actual_mib_per_second": 0.9999896051080548,
+    "frames_per_second": 13107.065418721639,
+    "target_mib_per_second": 1
+  },
+  "framing": {
+    "evicted_bytes": 628745632,
+    "evicted_frames": 7859321,
+    "framed_bytes": 629145584,
+    "frames": 7864321,
+    "overlong_drop_bytes": 0,
+    "overlong_drops": 0,
+    "pending_bytes": 16,
+    "policy_dropped_bytes": 628745632,
+    "retained_bytes": 399952,
+    "retained_frames": 5000
+  },
+  "latency_ms": {
+    "feed_lateness_vs_schedule": {
+      "trials": 30000,
+      "min_ms": 0.014875,
+      "median_ms": 1.023375,
+      "p95_ms": 1.045041,
+      "p99_ms": 1.086333,
+      "max_ms": 86.2115,
+      "mean_ms": 0.988232,
+      "total_ms": 29646.975459
+    },
+    "handler_block_approximation": {
+      "trials": 30000,
+      "min_ms": 0.047709,
+      "median_ms": 0.089958,
+      "p95_ms": 0.141958,
+      "p99_ms": 0.226792,
+      "max_ms": 28.874875,
+      "mean_ms": 0.102449,
+      "total_ms": 3073.477814
+    }
+  },
+  "exceedances": {
+    "feed_lateness_vs_schedule": {
+      "over_0.5ms": 27145,
+      "over_16ms": 43,
+      "over_1ms": 23586,
+      "over_2ms": 143,
+      "over_4ms": 105,
+      "over_8ms": 82
+    },
+    "handler_block_approximation": {
+      "over_0.5ms": 50,
+      "over_16ms": 3,
+      "over_1ms": 28,
+      "over_2ms": 19,
+      "over_4ms": 16,
+      "over_8ms": 5
+    }
+  },
+  "slow_ticks": [
+    {
+      "tick": 554,
+      "scheduled_s": 11.08,
+      "lateness_ms": 2.810541,
+      "handler_ms": 4.947083,
+      "gc_cycles_before": 11,
+      "gc_cycles_after": 11,
+      "heap_alloc_bytes": 1866592
+    },
+    {
+      "tick": 556,
+      "scheduled_s": 11.12,
+      "lateness_ms": 10.491166,
+      "handler_ms": 1.060791,
+      "gc_cycles_before": 11,
+      "gc_cycles_after": 11,
+      "heap_alloc_bytes": 1963328
+    },
+    {
+      "tick": 1142,
+      "scheduled_s": 22.84,
+      "lateness_ms": 9.38725,
+      "handler_ms": 0.403458,
+      "gc_cycles_before": 23,
+      "gc_cycles_after": 23,
+      "heap_alloc_bytes": 1520640
+    },
+    {
+      "tick": 1143,
+      "scheduled_s": 22.86,
+      "lateness_ms": 63.296041,
+      "handler_ms": 1.071959,
+      "gc_cycles_before": 23,
+      "gc_cycles_after": 23,
+      "heap_alloc_bytes": 1568992
+    },
+    {
+      "tick": 1144,
+      "scheduled_s": 22.88,
+      "lateness_ms": 44.812333,
+      "handler_ms": 0.103791,
+      "gc_cycles_before": 23,
+      "gc_cycles_after": 23,
+      "heap_alloc_bytes": 1617440
+    },
+    {
+      "tick": 1145,
+      "scheduled_s": 22.9,
+      "lateness_ms": 25.133333,
+      "handler_ms": 0.055708,
+      "gc_cycles_before": 23,
+      "gc_cycles_after": 23,
+      "heap_alloc_bytes": 1665792
+    },
+    {
+      "tick": 1146,
+      "scheduled_s": 22.92,
+      "lateness_ms": 5.29675,
+      "handler_ms": 0.055667,
+      "gc_cycles_before": 23,
+      "gc_cycles_after": 23,
+      "heap_alloc_bytes": 1713984
+    },
+    {
+      "tick": 1576,
+      "scheduled_s": 31.52,
+      "lateness_ms": 5.052458,
+      "handler_ms": 0.237292,
+      "gc_cycles_before": 31,
+      "gc_cycles_after": 31,
+      "heap_alloc_bytes": 2793552
+    },
+    {
+      "tick": 2404,
+      "scheduled_s": 48.08,
+      "lateness_ms": 6.16575,
+      "handler_ms": 0.0565,
+      "gc_cycles_before": 47,
+      "gc_cycles_after": 47,
+      "heap_alloc_bytes": 3863848
+    },
+    {
+      "tick": 2480,
+      "scheduled_s": 49.6,
+      "lateness_ms": 8.784916,
+      "handler_ms": 0.065916,
+      "gc_cycles_before": 49,
+      "gc_cycles_after": 49,
+      "heap_alloc_bytes": 2587080
+    },
+    {
+      "tick": 2482,
+      "scheduled_s": 49.64,
+      "lateness_ms": 13.723458,
+      "handler_ms": 0.070209,
+      "gc_cycles_before": 49,
+      "gc_cycles_after": 49,
+      "heap_alloc_bytes": 2683736
+    },
+    {
+      "tick": 2801,
+      "scheduled_s": 56.02,
+      "lateness_ms": 9.943958,
+      "handler_ms": 0.057666,
+      "gc_cycles_before": 55,
+      "gc_cycles_after": 55,
+      "heap_alloc_bytes": 3232104
+    },
+    {
+      "tick": 3480,
+      "scheduled_s": 69.6,
+      "lateness_ms": 8.618791,
+      "handler_ms": 0.066709,
+      "gc_cycles_before": 69,
+      "gc_cycles_after": 69,
+      "heap_alloc_bytes": 1968984
+    },
+    {
+      "tick": 3481,
+      "scheduled_s": 69.62,
+      "lateness_ms": 14.900875,
+      "handler_ms": 0.112958,
+      "gc_cycles_before": 69,
+      "gc_cycles_after": 69,
+      "heap_alloc_bytes": 2017352
+    },
+    {
+      "tick": 3995,
+      "scheduled_s": 79.9,
+      "lateness_ms": 12.374375,
+      "handler_ms": 0.086333,
+      "gc_cycles_before": 79,
+      "gc_cycles_after": 79,
+      "heap_alloc_bytes": 2682760
+    },
+    {
+      "tick": 4047,
+      "scheduled_s": 80.94,
+      "lateness_ms": 8.597666,
+      "handler_ms": 0.33475,
+      "gc_cycles_before": 80,
+      "gc_cycles_after": 80,
+      "heap_alloc_bytes": 2771768
+    },
+    {
+      "tick": 4452,
+      "scheduled_s": 89.04,
+      "lateness_ms": 22.132208,
+      "handler_ms": 3.214625,
+      "gc_cycles_before": 88,
+      "gc_cycles_after": 88,
+      "heap_alloc_bytes": 2924904
+    },
+    {
+      "tick": 4453,
+      "scheduled_s": 89.06,
+      "lateness_ms": 6.350625,
+      "handler_ms": 0.056917,
+      "gc_cycles_before": 88,
+      "gc_cycles_after": 88,
+      "heap_alloc_bytes": 2974904
+    },
+    {
+      "tick": 4454,
+      "scheduled_s": 89.08,
+      "lateness_ms": 24.901708,
+      "handler_ms": 1.426958,
+      "gc_cycles_before": 88,
+      "gc_cycles_after": 88,
+      "heap_alloc_bytes": 3023272
+    },
+    {
+      "tick": 4455,
+      "scheduled_s": 89.1,
+      "lateness_ms": 6.538625,
+      "handler_ms": 0.053875,
+      "gc_cycles_before": 88,
+      "gc_cycles_after": 88,
+      "heap_alloc_bytes": 3071528
+    },
+    {
+      "tick": 5484,
+      "scheduled_s": 109.68,
+      "lateness_ms": 13.327833,
+      "handler_ms": 0.068708,
+      "gc_cycles_before": 109,
+      "gc_cycles_after": 109,
+      "heap_alloc_bytes": 2261560
+    },
+    {
+      "tick": 6566,
+      "scheduled_s": 131.32,
+      "lateness_ms": 9.082375,
+      "handler_ms": 0.258958,
+      "gc_cycles_before": 131,
+      "gc_cycles_after": 131,
+      "heap_alloc_bytes": 1606088
+    },
+    {
+      "tick": 6567,
+      "scheduled_s": 131.34,
+      "lateness_ms": 8.659083,
+      "handler_ms": 0.176084,
+      "gc_cycles_before": 131,
+      "gc_cycles_after": 131,
+      "heap_alloc_bytes": 1654344
+    },
+    {
+      "tick": 6964,
+      "scheduled_s": 139.28,
+      "lateness_ms": 7.113916,
+      "handler_ms": 0.0625,
+      "gc_cycles_before": 138,
+      "gc_cycles_after": 138,
+      "heap_alloc_bytes": 3859128
+    },
+    {
+      "tick": 6965,
+      "scheduled_s": 139.3,
+      "lateness_ms": 28.359041,
+      "handler_ms": 0.059458,
+      "gc_cycles_before": 138,
+      "gc_cycles_after": 138,
+      "heap_alloc_bytes": 3907672
+    },
+    {
+      "tick": 6966,
+      "scheduled_s": 139.32,
+      "lateness_ms": 11.942583,
+      "handler_ms": 0.271416,
+      "gc_cycles_before": 138,
+      "gc_cycles_after": 138,
+      "heap_alloc_bytes": 3955864
+    },
+    {
+      "tick": 7343,
+      "scheduled_s": 146.86,
+      "lateness_ms": 21.705583,
+      "handler_ms": 0.078542,
+      "gc_cycles_before": 146,
+      "gc_cycles_after": 146,
+      "heap_alloc_bytes": 2634904
+    },
+    {
+      "tick": 7344,
+      "scheduled_s": 146.88,
+      "lateness_ms": 12.4805,
+      "handler_ms": 0.082708,
+      "gc_cycles_before": 146,
+      "gc_cycles_after": 146,
+      "heap_alloc_bytes": 2683272
+    },
+    {
+      "tick": 7937,
+      "scheduled_s": 158.74,
+      "lateness_ms": 5.401916,
+      "handler_ms": 0.255834,
+      "gc_cycles_before": 158,
+      "gc_cycles_after": 158,
+      "heap_alloc_bytes": 2248456
+    },
+    {
+      "tick": 7938,
+      "scheduled_s": 158.76,
+      "lateness_ms": 9.084041,
+      "handler_ms": 0.077875,
+      "gc_cycles_before": 158,
+      "gc_cycles_after": 158,
+      "heap_alloc_bytes": 2296808
+    },
+    {
+      "tick": 8105,
+      "scheduled_s": 162.1,
+      "lateness_ms": 4.520833,
+      "handler_ms": 0.091208,
+      "gc_cycles_before": 161,
+      "gc_cycles_after": 161,
+      "heap_alloc_bytes": 3078904
+    },
+    {
+      "tick": 9055,
+      "scheduled_s": 181.1,
+      "lateness_ms": 7.060791,
+      "handler_ms": 0.062042,
+      "gc_cycles_before": 180,
+      "gc_cycles_after": 180,
+      "heap_alloc_bytes": 3347080
+    },
+    {
+      "tick": 9056,
+      "scheduled_s": 181.12,
+      "lateness_ms": 7.715333,
+      "handler_ms": 0.057042,
+      "gc_cycles_before": 180,
+      "gc_cycles_after": 180,
+      "heap_alloc_bytes": 3395624
+    },
+    {
+      "tick": 9875,
+      "scheduled_s": 197.5,
+      "lateness_ms": 54.57975,
+      "handler_ms": 0.085791,
+      "gc_cycles_before": 197,
+      "gc_cycles_after": 197,
+      "heap_alloc_bytes": 1982248
+    },
+    {
+      "tick": 9876,
+      "scheduled_s": 197.52,
+      "lateness_ms": 37.401416,
+      "handler_ms": 0.064583,
+      "gc_cycles_before": 197,
+      "gc_cycles_after": 197,
+      "heap_alloc_bytes": 2030440
+    },
+    {
+      "tick": 9877,
+      "scheduled_s": 197.54,
+      "lateness_ms": 17.63625,
+      "handler_ms": 0.0805,
+      "gc_cycles_before": 197,
+      "gc_cycles_after": 197,
+      "heap_alloc_bytes": 2078888
+    },
+    {
+      "tick": 10356,
+      "scheduled_s": 207.12,
+      "lateness_ms": 21.798541,
+      "handler_ms": 5.836333,
+      "gc_cycles_before": 206,
+      "gc_cycles_after": 206,
+      "heap_alloc_bytes": 3236472
+    },
+    {
+      "tick": 10357,
+      "scheduled_s": 207.14,
+      "lateness_ms": 28.469208,
+      "handler_ms": 0.055041,
+      "gc_cycles_before": 206,
+      "gc_cycles_after": 206,
+      "heap_alloc_bytes": 3284776
+    },
+    {
+      "tick": 10358,
+      "scheduled_s": 207.16,
+      "lateness_ms": 8.673375,
+      "handler_ms": 0.077959,
+      "gc_cycles_before": 206,
+      "gc_cycles_after": 206,
+      "heap_alloc_bytes": 3333112
+    },
+    {
+      "tick": 11432,
+      "scheduled_s": 228.64,
+      "lateness_ms": 15.747958,
+      "handler_ms": 7.135959,
+      "gc_cycles_before": 228,
+      "gc_cycles_after": 228,
+      "heap_alloc_bytes": 1584584
+    },
+    {
+      "tick": 11771,
+      "scheduled_s": 235.42,
+      "lateness_ms": 37.088333,
+      "handler_ms": 0.067458,
+      "gc_cycles_before": 234,
+      "gc_cycles_after": 234,
+      "heap_alloc_bytes": 3581688
+    },
+    {
+      "tick": 11772,
+      "scheduled_s": 235.44,
+      "lateness_ms": 18.387291,
+      "handler_ms": 0.191875,
+      "gc_cycles_before": 234,
+      "gc_cycles_after": 234,
+      "heap_alloc_bytes": 3630040
+    },
+    {
+      "tick": 12425,
+      "scheduled_s": 248.5,
+      "lateness_ms": 1.243375,
+      "handler_ms": 28.874875,
+      "gc_cycles_before": 247,
+      "gc_cycles_after": 247,
+      "heap_alloc_bytes": 3869208
+    },
+    {
+      "tick": 12426,
+      "scheduled_s": 248.52,
+      "lateness_ms": 11.20875,
+      "handler_ms": 0.122,
+      "gc_cycles_before": 247,
+      "gc_cycles_after": 247,
+      "heap_alloc_bytes": 3901768
+    },
+    {
+      "tick": 12427,
+      "scheduled_s": 248.54,
+      "lateness_ms": 16.814541,
+      "handler_ms": 0.081541,
+      "gc_cycles_before": 248,
+      "gc_cycles_after": 248,
+      "heap_alloc_bytes": 1602520
+    },
+    {
+      "tick": 12454,
+      "scheduled_s": 249.08,
+      "lateness_ms": 1.025333,
+      "handler_ms": 5.505292,
+      "gc_cycles_before": 248,
+      "gc_cycles_after": 248,
+      "heap_alloc_bytes": 2907720
+    },
+    {
+      "tick": 13405,
+      "scheduled_s": 268.1,
+      "lateness_ms": 0.102375,
+      "handler_ms": 7.135458,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2250072
+    },
+    {
+      "tick": 13406,
+      "scheduled_s": 268.12,
+      "lateness_ms": 49.012583,
+      "handler_ms": 0.214084,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2298520
+    },
+    {
+      "tick": 13407,
+      "scheduled_s": 268.14,
+      "lateness_ms": 31.055916,
+      "handler_ms": 0.055167,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2346872
+    },
+    {
+      "tick": 13408,
+      "scheduled_s": 268.16,
+      "lateness_ms": 11.218583,
+      "handler_ms": 0.055667,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2395176
+    },
+    {
+      "tick": 13409,
+      "scheduled_s": 268.18,
+      "lateness_ms": 12.056541,
+      "handler_ms": 0.085958,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2443640
+    },
+    {
+      "tick": 13417,
+      "scheduled_s": 268.34,
+      "lateness_ms": 49.743541,
+      "handler_ms": 0.086125,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2830648
+    },
+    {
+      "tick": 13418,
+      "scheduled_s": 268.36,
+      "lateness_ms": 49.502916,
+      "handler_ms": 0.06,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2879000
+    },
+    {
+      "tick": 13419,
+      "scheduled_s": 268.38,
+      "lateness_ms": 29.764541,
+      "handler_ms": 0.317417,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2927208
+    },
+    {
+      "tick": 13420,
+      "scheduled_s": 268.4,
+      "lateness_ms": 10.243583,
+      "handler_ms": 0.083625,
+      "gc_cycles_before": 267,
+      "gc_cycles_after": 267,
+      "heap_alloc_bytes": 2975576
+    },
+    {
+      "tick": 14407,
+      "scheduled_s": 288.14,
+      "lateness_ms": 1.840166,
+      "handler_ms": 10.704792,
+      "gc_cycles_before": 287,
+      "gc_cycles_after": 287,
+      "heap_alloc_bytes": 1777608
+    },
+    {
+      "tick": 15209,
+      "scheduled_s": 304.18,
+      "lateness_ms": 8.214708,
+      "handler_ms": 0.23625,
+      "gc_cycles_before": 302,
+      "gc_cycles_after": 302,
+      "heap_alloc_bytes": 3738408
+    },
+    {
+      "tick": 15211,
+      "scheduled_s": 304.22,
+      "lateness_ms": 2.262583,
+      "handler_ms": 6.412084,
+      "gc_cycles_before": 302,
+      "gc_cycles_after": 302,
+      "heap_alloc_bytes": 3835224
+    },
+    {
+      "tick": 15212,
+      "scheduled_s": 304.24,
+      "lateness_ms": 4.044291,
+      "handler_ms": 0.055333,
+      "gc_cycles_before": 302,
+      "gc_cycles_after": 302,
+      "heap_alloc_bytes": 3883576
+    },
+    {
+      "tick": 15643,
+      "scheduled_s": 312.86,
+      "lateness_ms": 5.866958,
+      "handler_ms": 0.091667,
+      "gc_cycles_before": 311,
+      "gc_cycles_after": 311,
+      "heap_alloc_bytes": 2463208
+    },
+    {
+      "tick": 15644,
+      "scheduled_s": 312.88,
+      "lateness_ms": 10.221166,
+      "handler_ms": 0.064708,
+      "gc_cycles_before": 311,
+      "gc_cycles_after": 311,
+      "heap_alloc_bytes": 2511560
+    },
+    {
+      "tick": 15646,
+      "scheduled_s": 312.92,
+      "lateness_ms": 9.551208,
+      "handler_ms": 0.059667,
+      "gc_cycles_before": 311,
+      "gc_cycles_after": 311,
+      "heap_alloc_bytes": 2608552
+    },
+    {
+      "tick": 15647,
+      "scheduled_s": 312.94,
+      "lateness_ms": 19.009041,
+      "handler_ms": 0.122667,
+      "gc_cycles_before": 311,
+      "gc_cycles_after": 311,
+      "heap_alloc_bytes": 2656744
+    },
+    {
+      "tick": 16563,
+      "scheduled_s": 331.26,
+      "lateness_ms": 3.239166,
+      "handler_ms": 23.796041,
+      "gc_cycles_before": 329,
+      "gc_cycles_after": 329,
+      "heap_alloc_bytes": 3440280
+    },
+    {
+      "tick": 16564,
+      "scheduled_s": 331.28,
+      "lateness_ms": 22.139291,
+      "handler_ms": 0.297417,
+      "gc_cycles_before": 329,
+      "gc_cycles_after": 329,
+      "heap_alloc_bytes": 3488632
+    },
+    {
+      "tick": 16565,
+      "scheduled_s": 331.3,
+      "lateness_ms": 3.375708,
+      "handler_ms": 8.311875,
+      "gc_cycles_before": 329,
+      "gc_cycles_after": 329,
+      "heap_alloc_bytes": 3536840
+    },
+    {
+      "tick": 16566,
+      "scheduled_s": 331.32,
+      "lateness_ms": 6.925333,
+      "handler_ms": 0.072792,
+      "gc_cycles_before": 329,
+      "gc_cycles_after": 329,
+      "heap_alloc_bytes": 3585208
+    },
+    {
+      "tick": 16567,
+      "scheduled_s": 331.34,
+      "lateness_ms": 14.7725,
+      "handler_ms": 0.056833,
+      "gc_cycles_before": 329,
+      "gc_cycles_after": 329,
+      "heap_alloc_bytes": 3633464
+    },
+    {
+      "tick": 16719,
+      "scheduled_s": 334.38,
+      "lateness_ms": 29.131833,
+      "handler_ms": 0.06775,
+      "gc_cycles_before": 333,
+      "gc_cycles_after": 333,
+      "heap_alloc_bytes": 1653624
+    },
+    {
+      "tick": 16720,
+      "scheduled_s": 334.4,
+      "lateness_ms": 10.215541,
+      "handler_ms": 0.055709,
+      "gc_cycles_before": 333,
+      "gc_cycles_after": 333,
+      "heap_alloc_bytes": 1701976
+    },
+    {
+      "tick": 16721,
+      "scheduled_s": 334.42,
+      "lateness_ms": 21.181625,
+      "handler_ms": 0.10225,
+      "gc_cycles_before": 333,
+      "gc_cycles_after": 333,
+      "heap_alloc_bytes": 1750280
+    },
+    {
+      "tick": 16837,
+      "scheduled_s": 336.74,
+      "lateness_ms": 27.248041,
+      "handler_ms": 0.055667,
+      "gc_cycles_before": 335,
+      "gc_cycles_after": 335,
+      "heap_alloc_bytes": 2415000
+    },
+    {
+      "tick": 16838,
+      "scheduled_s": 336.76,
+      "lateness_ms": 24.113791,
+      "handler_ms": 0.057917,
+      "gc_cycles_before": 335,
+      "gc_cycles_after": 335,
+      "heap_alloc_bytes": 2463352
+    },
+    {
+      "tick": 16839,
+      "scheduled_s": 336.78,
+      "lateness_ms": 4.352291,
+      "handler_ms": 0.104667,
+      "gc_cycles_before": 335,
+      "gc_cycles_after": 335,
+      "heap_alloc_bytes": 2511656
+    },
+    {
+      "tick": 17995,
+      "scheduled_s": 359.9,
+      "lateness_ms": 9.037625,
+      "handler_ms": 0.240584,
+      "gc_cycles_before": 358,
+      "gc_cycles_after": 358,
+      "heap_alloc_bytes": 2665720
+    },
+    {
+      "tick": 18586,
+      "scheduled_s": 371.72,
+      "lateness_ms": 7.584708,
+      "handler_ms": 0.084333,
+      "gc_cycles_before": 370,
+      "gc_cycles_after": 370,
+      "heap_alloc_bytes": 1865096
+    },
+    {
+      "tick": 18588,
+      "scheduled_s": 371.76,
+      "lateness_ms": 13.636333,
+      "handler_ms": 0.054541,
+      "gc_cycles_before": 370,
+      "gc_cycles_after": 370,
+      "heap_alloc_bytes": 1961896
+    },
+    {
+      "tick": 19025,
+      "scheduled_s": 380.5,
+      "lateness_ms": 5.513916,
+      "handler_ms": 0.512,
+      "gc_cycles_before": 378,
+      "gc_cycles_after": 378,
+      "heap_alloc_bytes": 3504088
+    },
+    {
+      "tick": 19027,
+      "scheduled_s": 380.54,
+      "lateness_ms": 19.377708,
+      "handler_ms": 6.318667,
+      "gc_cycles_before": 378,
+      "gc_cycles_after": 378,
+      "heap_alloc_bytes": 3600888
+    },
+    {
+      "tick": 19028,
+      "scheduled_s": 380.56,
+      "lateness_ms": 8.197041,
+      "handler_ms": 0.112708,
+      "gc_cycles_before": 378,
+      "gc_cycles_after": 378,
+      "heap_alloc_bytes": 3649240
+    },
+    {
+      "tick": 19045,
+      "scheduled_s": 380.9,
+      "lateness_ms": 33.143708,
+      "handler_ms": 0.498708,
+      "gc_cycles_before": 379,
+      "gc_cycles_after": 379,
+      "heap_alloc_bytes": 2009208
+    },
+    {
+      "tick": 19046,
+      "scheduled_s": 380.92,
+      "lateness_ms": 21.190416,
+      "handler_ms": 0.064333,
+      "gc_cycles_before": 379,
+      "gc_cycles_after": 379,
+      "heap_alloc_bytes": 2057560
+    },
+    {
+      "tick": 20227,
+      "scheduled_s": 404.54,
+      "lateness_ms": 67.23325,
+      "handler_ms": 0.098917,
+      "gc_cycles_before": 402,
+      "gc_cycles_after": 402,
+      "heap_alloc_bytes": 3423944
+    },
+    {
+      "tick": 20228,
+      "scheduled_s": 404.56,
+      "lateness_ms": 47.503416,
+      "handler_ms": 0.536916,
+      "gc_cycles_before": 402,
+      "gc_cycles_after": 402,
+      "heap_alloc_bytes": 3472296
+    },
+    {
+      "tick": 20229,
+      "scheduled_s": 404.58,
+      "lateness_ms": 28.223291,
+      "handler_ms": 0.081,
+      "gc_cycles_before": 402,
+      "gc_cycles_after": 402,
+      "heap_alloc_bytes": 3520488
+    },
+    {
+      "tick": 20230,
+      "scheduled_s": 404.6,
+      "lateness_ms": 8.431125,
+      "handler_ms": 0.053875,
+      "gc_cycles_before": 402,
+      "gc_cycles_after": 402,
+      "heap_alloc_bytes": 3568936
+    },
+    {
+      "tick": 20231,
+      "scheduled_s": 404.62,
+      "lateness_ms": 7.125458,
+      "handler_ms": 0.062834,
+      "gc_cycles_before": 402,
+      "gc_cycles_after": 402,
+      "heap_alloc_bytes": 3617496
+    },
+    {
+      "tick": 23636,
+      "scheduled_s": 472.72,
+      "lateness_ms": 23.433291,
+      "handler_ms": 0.05725,
+      "gc_cycles_before": 470,
+      "gc_cycles_after": 470,
+      "heap_alloc_bytes": 2677624
+    },
+    {
+      "tick": 23637,
+      "scheduled_s": 472.74,
+      "lateness_ms": 6.033,
+      "handler_ms": 0.085583,
+      "gc_cycles_before": 470,
+      "gc_cycles_after": 470,
+      "heap_alloc_bytes": 2725976
+    },
+    {
+      "tick": 23976,
+      "scheduled_s": 479.52,
+      "lateness_ms": 0.997458,
+      "handler_ms": 5.651583,
+      "gc_cycles_before": 477,
+      "gc_cycles_after": 477,
+      "heap_alloc_bytes": 2379992
+    },
+    {
+      "tick": 24002,
+      "scheduled_s": 480.04,
+      "lateness_ms": 7.47575,
+      "handler_ms": 0.425916,
+      "gc_cycles_before": 477,
+      "gc_cycles_after": 477,
+      "heap_alloc_bytes": 3637048
+    },
+    {
+      "tick": 24329,
+      "scheduled_s": 486.58,
+      "lateness_ms": 6.414208,
+      "handler_ms": 0.058459,
+      "gc_cycles_before": 484,
+      "gc_cycles_after": 484,
+      "heap_alloc_bytes": 2640168
+    },
+    {
+      "tick": 25166,
+      "scheduled_s": 503.32,
+      "lateness_ms": 54.010708,
+      "handler_ms": 0.096208,
+      "gc_cycles_before": 501,
+      "gc_cycles_after": 501,
+      "heap_alloc_bytes": 2178520
+    },
+    {
+      "tick": 25167,
+      "scheduled_s": 503.34,
+      "lateness_ms": 34.930333,
+      "handler_ms": 0.083292,
+      "gc_cycles_before": 501,
+      "gc_cycles_after": 501,
+      "heap_alloc_bytes": 2227016
+    },
+    {
+      "tick": 25168,
+      "scheduled_s": 503.36,
+      "lateness_ms": 15.169375,
+      "handler_ms": 0.079583,
+      "gc_cycles_before": 501,
+      "gc_cycles_after": 501,
+      "heap_alloc_bytes": 2275224
+    },
+    {
+      "tick": 25313,
+      "scheduled_s": 506.26,
+      "lateness_ms": 8.705166,
+      "handler_ms": 0.085583,
+      "gc_cycles_before": 504,
+      "gc_cycles_after": 504,
+      "heap_alloc_bytes": 2171976
+    },
+    {
+      "tick": 25494,
+      "scheduled_s": 509.88,
+      "lateness_ms": 1.033416,
+      "handler_ms": 5.572333,
+      "gc_cycles_before": 507,
+      "gc_cycles_after": 507,
+      "heap_alloc_bytes": 3707576
+    },
+    {
+      "tick": 25763,
+      "scheduled_s": 515.26,
+      "lateness_ms": 73.0375,
+      "handler_ms": 0.074917,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 1996856
+    },
+    {
+      "tick": 25764,
+      "scheduled_s": 515.28,
+      "lateness_ms": 86.2115,
+      "handler_ms": 0.0555,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 2045048
+    },
+    {
+      "tick": 25765,
+      "scheduled_s": 515.3,
+      "lateness_ms": 66.342625,
+      "handler_ms": 0.055167,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 2093496
+    },
+    {
+      "tick": 25766,
+      "scheduled_s": 515.32,
+      "lateness_ms": 46.5015,
+      "handler_ms": 0.084083,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 2141848
+    },
+    {
+      "tick": 25767,
+      "scheduled_s": 515.34,
+      "lateness_ms": 26.720958,
+      "handler_ms": 0.086333,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 2190152
+    },
+    {
+      "tick": 25768,
+      "scheduled_s": 515.36,
+      "lateness_ms": 6.988208,
+      "handler_ms": 0.245458,
+      "gc_cycles_before": 513,
+      "gc_cycles_after": 513,
+      "heap_alloc_bytes": 2238408
+    },
+    {
+      "tick": 25914,
+      "scheduled_s": 518.28,
+      "lateness_ms": 12.855458,
+      "handler_ms": 0.058666,
+      "gc_cycles_before": 516,
+      "gc_cycles_after": 516,
+      "heap_alloc_bytes": 1962296
+    },
+    {
+      "tick": 26761,
+      "scheduled_s": 535.22,
+      "lateness_ms": 8.369708,
+      "handler_ms": 0.239667,
+      "gc_cycles_before": 533,
+      "gc_cycles_after": 533,
+      "heap_alloc_bytes": 1769080
+    },
+    {
+      "tick": 26762,
+      "scheduled_s": 535.24,
+      "lateness_ms": 6.038791,
+      "handler_ms": 20.298333,
+      "gc_cycles_before": 533,
+      "gc_cycles_after": 533,
+      "heap_alloc_bytes": 1817528
+    },
+    {
+      "tick": 26763,
+      "scheduled_s": 535.26,
+      "lateness_ms": 12.879541,
+      "handler_ms": 0.055708,
+      "gc_cycles_before": 533,
+      "gc_cycles_after": 533,
+      "heap_alloc_bytes": 1866072
+    },
+    {
+      "tick": 26764,
+      "scheduled_s": 535.28,
+      "lateness_ms": 14.930458,
+      "handler_ms": 0.088875,
+      "gc_cycles_before": 533,
+      "gc_cycles_after": 533,
+      "heap_alloc_bytes": 1914520
+    },
+    {
+      "tick": 28369,
+      "scheduled_s": 567.38,
+      "lateness_ms": 14.566583,
+      "handler_ms": 0.083083,
+      "gc_cycles_before": 565,
+      "gc_cycles_after": 565,
+      "heap_alloc_bytes": 2827448
+    },
+    {
+      "tick": 28377,
+      "scheduled_s": 567.54,
+      "lateness_ms": 8.126375,
+      "handler_ms": 0.058208,
+      "gc_cycles_before": 565,
+      "gc_cycles_after": 565,
+      "heap_alloc_bytes": 3214184
+    },
+    {
+      "tick": 28378,
+      "scheduled_s": 567.56,
+      "lateness_ms": 22.607875,
+      "handler_ms": 0.091208,
+      "gc_cycles_before": 565,
+      "gc_cycles_after": 565,
+      "heap_alloc_bytes": 3262632
+    },
+    {
+      "tick": 29226,
+      "scheduled_s": 584.52,
+      "lateness_ms": 23.141791,
+      "handler_ms": 0.054042,
+      "gc_cycles_before": 582,
+      "gc_cycles_after": 582,
+      "heap_alloc_bytes": 3388696
+    },
+    {
+      "tick": 29374,
+      "scheduled_s": 587.48,
+      "lateness_ms": 21.226875,
+      "handler_ms": 0.066166,
+      "gc_cycles_before": 585,
+      "gc_cycles_after": 585,
+      "heap_alloc_bytes": 3265976
+    },
+    {
+      "tick": 29376,
+      "scheduled_s": 587.52,
+      "lateness_ms": 15.167083,
+      "handler_ms": 1.046542,
+      "gc_cycles_before": 585,
+      "gc_cycles_after": 585,
+      "heap_alloc_bytes": 3362872
+    },
+    {
+      "tick": 29488,
+      "scheduled_s": 589.76,
+      "lateness_ms": 0.055041,
+      "handler_ms": 5.485375,
+      "gc_cycles_before": 587,
+      "gc_cycles_after": 588,
+      "heap_alloc_bytes": 3561664
+    },
+    {
+      "tick": 29638,
+      "scheduled_s": 592.76,
+      "lateness_ms": 1.026083,
+      "handler_ms": 5.318625,
+      "gc_cycles_before": 590,
+      "gc_cycles_after": 590,
+      "heap_alloc_bytes": 3913928
+    },
+    {
+      "tick": 29824,
+      "scheduled_s": 596.48,
+      "lateness_ms": 5.223416,
+      "handler_ms": 0.384166,
+      "gc_cycles_before": 594,
+      "gc_cycles_after": 594,
+      "heap_alloc_bytes": 3208072
+    }
+  ],
+  "max_tick_positions": {
+    "max_handler_ms": 28.874875,
+    "max_handler_tick": 12425,
+    "max_lateness_ms": 86.2115,
+    "max_lateness_tick": 25764
+  },
+  "runtime_metrics": {
+    "gc_pauses_seconds": {
+      "available": true,
+      "buckets": [
+        {
+          "count": 4,
+          "lower_s": 0.000002048,
+          "upper_s": 0.00000256
+        },
+        {
+          "count": 33,
+          "lower_s": 0.00000256,
+          "upper_s": 0.000003072
+        },
+        {
+          "count": 58,
+          "lower_s": 0.000003072,
+          "upper_s": 0.000003584
+        },
+        {
+          "count": 51,
+          "lower_s": 0.000003584,
+          "upper_s": 0.000004096
+        },
+        {
+          "count": 42,
+          "lower_s": 0.000004096,
+          "upper_s": 0.00000512
+        },
+        {
+          "count": 13,
+          "lower_s": 0.00000512,
+          "upper_s": 0.000006144
+        },
+        {
+          "count": 10,
+          "lower_s": 0.000006144,
+          "upper_s": 0.000007168
+        },
+        {
+          "count": 4,
+          "lower_s": 0.000007168,
+          "upper_s": 0.000008192
+        },
+        {
+          "count": 11,
+          "lower_s": 0.000008192,
+          "upper_s": 0.00001024
+        },
+        {
+          "count": 24,
+          "lower_s": 0.00001024,
+          "upper_s": 0.000012288
+        },
+        {
+          "count": 40,
+          "lower_s": 0.000012288,
+          "upper_s": 0.000014336
+        },
+        {
+          "count": 42,
+          "lower_s": 0.000014336,
+          "upper_s": 0.000016384
+        },
+        {
+          "count": 104,
+          "lower_s": 0.000016384,
+          "upper_s": 0.00002048
+        },
+        {
+          "count": 80,
+          "lower_s": 0.00002048,
+          "upper_s": 0.000024576
+        },
+        {
+          "count": 50,
+          "lower_s": 0.000024576,
+          "upper_s": 0.000028672
+        },
+        {
+          "count": 116,
+          "lower_s": 0.000028672,
+          "upper_s": 0.000032768
+        },
+        {
+          "count": 279,
+          "lower_s": 0.000032768,
+          "upper_s": 0.00004096
+        },
+        {
+          "count": 104,
+          "lower_s": 0.00004096,
+          "upper_s": 0.000049152
+        },
+        {
+          "count": 42,
+          "lower_s": 0.000049152,
+          "upper_s": 0.000057344
+        },
+        {
+          "count": 29,
+          "lower_s": 0.000057344,
+          "upper_s": 0.000065536
+        },
+        {
+          "count": 27,
+          "lower_s": 0.000065536,
+          "upper_s": 0.00008192
+        },
+        {
+          "count": 14,
+          "lower_s": 0.00008192,
+          "upper_s": 0.000098304
+        },
+        {
+          "count": 7,
+          "lower_s": 0.000098304,
+          "upper_s": 0.000114688
+        },
+        {
+          "count": 3,
+          "lower_s": 0.000114688,
+          "upper_s": 0.000131072
+        },
+        {
+          "count": 6,
+          "lower_s": 0.000131072,
+          "upper_s": 0.00016384
+        },
+        {
+          "count": 1,
+          "lower_s": 0.00016384,
+          "upper_s": 0.000196608
+        },
+        {
+          "count": 2,
+          "lower_s": 0.000196608,
+          "upper_s": 0.000229376
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000393216,
+          "upper_s": 0.000458752
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000458752,
+          "upper_s": 0.000524288
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000786432,
+          "upper_s": 0.000917504
+        },
+        {
+          "count": 1,
+          "lower_s": 0.025165824,
+          "upper_s": 0.029360128
+        }
+      ],
+      "count": 1200,
+      "metric": "/gc/pauses:seconds"
+    },
+    "scheduler_latencies_seconds": {
+      "available": true,
+      "buckets": [
+        {
+          "count": 1091,
+          "lower_s": 0,
+          "upper_s": 6.4e-8
+        },
+        {
+          "count": 92,
+          "lower_s": 6.4e-8,
+          "upper_s": 1.28e-7
+        },
+        {
+          "count": 37,
+          "lower_s": 1.28e-7,
+          "upper_s": 1.92e-7
+        },
+        {
+          "count": 84,
+          "lower_s": 1.92e-7,
+          "upper_s": 2.56e-7
+        },
+        {
+          "count": 38,
+          "lower_s": 2.56e-7,
+          "upper_s": 3.2e-7
+        },
+        {
+          "count": 37,
+          "lower_s": 3.2e-7,
+          "upper_s": 3.84e-7
+        },
+        {
+          "count": 9,
+          "lower_s": 3.84e-7,
+          "upper_s": 4.48e-7
+        },
+        {
+          "count": 15,
+          "lower_s": 4.48e-7,
+          "upper_s": 5.12e-7
+        },
+        {
+          "count": 20,
+          "lower_s": 5.12e-7,
+          "upper_s": 6.4e-7
+        },
+        {
+          "count": 8,
+          "lower_s": 6.4e-7,
+          "upper_s": 7.68e-7
+        },
+        {
+          "count": 11,
+          "lower_s": 7.68e-7,
+          "upper_s": 8.96e-7
+        },
+        {
+          "count": 3,
+          "lower_s": 8.96e-7,
+          "upper_s": 0.000001024
+        },
+        {
+          "count": 12,
+          "lower_s": 0.000001024,
+          "upper_s": 0.00000128
+        },
+        {
+          "count": 17,
+          "lower_s": 0.00000128,
+          "upper_s": 0.000001536
+        },
+        {
+          "count": 15,
+          "lower_s": 0.000001536,
+          "upper_s": 0.000001792
+        },
+        {
+          "count": 23,
+          "lower_s": 0.000001792,
+          "upper_s": 0.000002048
+        },
+        {
+          "count": 46,
+          "lower_s": 0.000002048,
+          "upper_s": 0.00000256
+        },
+        {
+          "count": 72,
+          "lower_s": 0.00000256,
+          "upper_s": 0.000003072
+        },
+        {
+          "count": 197,
+          "lower_s": 0.000003072,
+          "upper_s": 0.000003584
+        },
+        {
+          "count": 346,
+          "lower_s": 0.000003584,
+          "upper_s": 0.000004096
+        },
+        {
+          "count": 831,
+          "lower_s": 0.000004096,
+          "upper_s": 0.00000512
+        },
+        {
+          "count": 823,
+          "lower_s": 0.00000512,
+          "upper_s": 0.000006144
+        },
+        {
+          "count": 641,
+          "lower_s": 0.000006144,
+          "upper_s": 0.000007168
+        },
+        {
+          "count": 344,
+          "lower_s": 0.000007168,
+          "upper_s": 0.000008192
+        },
+        {
+          "count": 499,
+          "lower_s": 0.000008192,
+          "upper_s": 0.00001024
+        },
+        {
+          "count": 216,
+          "lower_s": 0.00001024,
+          "upper_s": 0.000012288
+        },
+        {
+          "count": 96,
+          "lower_s": 0.000012288,
+          "upper_s": 0.000014336
+        },
+        {
+          "count": 60,
+          "lower_s": 0.000014336,
+          "upper_s": 0.000016384
+        },
+        {
+          "count": 84,
+          "lower_s": 0.000016384,
+          "upper_s": 0.00002048
+        },
+        {
+          "count": 41,
+          "lower_s": 0.00002048,
+          "upper_s": 0.000024576
+        },
+        {
+          "count": 31,
+          "lower_s": 0.000024576,
+          "upper_s": 0.000028672
+        },
+        {
+          "count": 27,
+          "lower_s": 0.000028672,
+          "upper_s": 0.000032768
+        },
+        {
+          "count": 61,
+          "lower_s": 0.000032768,
+          "upper_s": 0.00004096
+        },
+        {
+          "count": 48,
+          "lower_s": 0.00004096,
+          "upper_s": 0.000049152
+        },
+        {
+          "count": 46,
+          "lower_s": 0.000049152,
+          "upper_s": 0.000057344
+        },
+        {
+          "count": 22,
+          "lower_s": 0.000057344,
+          "upper_s": 0.000065536
+        },
+        {
+          "count": 24,
+          "lower_s": 0.000065536,
+          "upper_s": 0.00008192
+        },
+        {
+          "count": 6,
+          "lower_s": 0.00008192,
+          "upper_s": 0.000098304
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000114688,
+          "upper_s": 0.000131072
+        },
+        {
+          "count": 3,
+          "lower_s": 0.000131072,
+          "upper_s": 0.00016384
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000262144,
+          "upper_s": 0.00032768
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000524288,
+          "upper_s": 0.00065536
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000917504,
+          "upper_s": 0.001048576
+        }
+      ],
+      "count": 6080,
+      "metric": "/sched/latencies:seconds"
+    },
+    "stw_stopping_gc_seconds": {
+      "available": true,
+      "buckets": [
+        {
+          "count": 2,
+          "lower_s": 4.48e-7,
+          "upper_s": 5.12e-7
+        },
+        {
+          "count": 16,
+          "lower_s": 5.12e-7,
+          "upper_s": 6.4e-7
+        },
+        {
+          "count": 37,
+          "lower_s": 6.4e-7,
+          "upper_s": 7.68e-7
+        },
+        {
+          "count": 93,
+          "lower_s": 7.68e-7,
+          "upper_s": 8.96e-7
+        },
+        {
+          "count": 186,
+          "lower_s": 8.96e-7,
+          "upper_s": 0.000001024
+        },
+        {
+          "count": 270,
+          "lower_s": 0.000001024,
+          "upper_s": 0.00000128
+        },
+        {
+          "count": 113,
+          "lower_s": 0.00000128,
+          "upper_s": 0.000001536
+        },
+        {
+          "count": 46,
+          "lower_s": 0.000001536,
+          "upper_s": 0.000001792
+        },
+        {
+          "count": 19,
+          "lower_s": 0.000001792,
+          "upper_s": 0.000002048
+        },
+        {
+          "count": 11,
+          "lower_s": 0.000002048,
+          "upper_s": 0.00000256
+        },
+        {
+          "count": 3,
+          "lower_s": 0.00000256,
+          "upper_s": 0.000003072
+        },
+        {
+          "count": 2,
+          "lower_s": 0.000003072,
+          "upper_s": 0.000003584
+        },
+        {
+          "count": 6,
+          "lower_s": 0.000003584,
+          "upper_s": 0.000004096
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000004096,
+          "upper_s": 0.00000512
+        },
+        {
+          "count": 1,
+          "lower_s": 0.00000512,
+          "upper_s": 0.000006144
+        },
+        {
+          "count": 7,
+          "lower_s": 0.000006144,
+          "upper_s": 0.000007168
+        },
+        {
+          "count": 7,
+          "lower_s": 0.000007168,
+          "upper_s": 0.000008192
+        },
+        {
+          "count": 41,
+          "lower_s": 0.000008192,
+          "upper_s": 0.00001024
+        },
+        {
+          "count": 58,
+          "lower_s": 0.00001024,
+          "upper_s": 0.000012288
+        },
+        {
+          "count": 73,
+          "lower_s": 0.000012288,
+          "upper_s": 0.000014336
+        },
+        {
+          "count": 57,
+          "lower_s": 0.000014336,
+          "upper_s": 0.000016384
+        },
+        {
+          "count": 72,
+          "lower_s": 0.000016384,
+          "upper_s": 0.00002048
+        },
+        {
+          "count": 37,
+          "lower_s": 0.00002048,
+          "upper_s": 0.000024576
+        },
+        {
+          "count": 14,
+          "lower_s": 0.000024576,
+          "upper_s": 0.000028672
+        },
+        {
+          "count": 5,
+          "lower_s": 0.000028672,
+          "upper_s": 0.000032768
+        },
+        {
+          "count": 7,
+          "lower_s": 0.000032768,
+          "upper_s": 0.00004096
+        },
+        {
+          "count": 4,
+          "lower_s": 0.00004096,
+          "upper_s": 0.000049152
+        },
+        {
+          "count": 3,
+          "lower_s": 0.000049152,
+          "upper_s": 0.000057344
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000057344,
+          "upper_s": 0.000065536
+        },
+        {
+          "count": 2,
+          "lower_s": 0.000065536,
+          "upper_s": 0.00008192
+        },
+        {
+          "count": 1,
+          "lower_s": 0.00008192,
+          "upper_s": 0.000098304
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000114688,
+          "upper_s": 0.000131072
+        },
+        {
+          "count": 2,
+          "lower_s": 0.000131072,
+          "upper_s": 0.00016384
+        },
+        {
+          "count": 1,
+          "lower_s": 0.000262144,
+          "upper_s": 0.00032768
+        },
+        {
+          "count": 1,
+          "lower_s": 0.00032768,
+          "upper_s": 0.000393216
+        }
+      ],
+      "count": 1200,
+      "metric": "/sched/pauses/stopping/gc:seconds"
+    }
+  },
+  "memory_final": {
+    "phase": "input_final_after_gc",
+    "heap_alloc_bytes": 1480344,
+    "heap_inuse_bytes": 2678784,
+    "heap_sys_bytes": 7831552,
+    "heap_objects": 5983,
+    "stack_inuse_bytes": 557056,
+    "total_alloc_bytes": 1451894944,
+    "mallocs": 31521714,
+    "num_gc": 600,
+    "goroutines": 1,
+    "rss_bytes": 14286848,
+    "rss_available": true,
+    "footprint_bytes": 12649144,
+    "footprint_peak_bytes": 12649144,
+    "footprint_available": true
+  },
+  "memory_samples": [
+    {
+      "elapsed_s": 5.000050375,
+      "heap_alloc_bytes": 1633336,
+      "heap_inuse_bytes": 2908160,
+      "heap_sys_bytes": 7897088,
+      "total_alloc_bytes": 13124280,
+      "num_gc": 5,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 10.000050541,
+      "heap_alloc_bytes": 1658096,
+      "heap_inuse_bytes": 2908160,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 25228984,
+      "num_gc": 10,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 15.000050875,
+      "heap_alloc_bytes": 1783648,
+      "heap_inuse_bytes": 2924544,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 37311840,
+      "num_gc": 15,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 20.000054167,
+      "heap_alloc_bytes": 1946768,
+      "heap_inuse_bytes": 2924544,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 49398680,
+      "num_gc": 20,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 25.000054,
+      "heap_alloc_bytes": 1710192,
+      "heap_inuse_bytes": 2826240,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 61487776,
+      "num_gc": 25,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 30.000050458,
+      "heap_alloc_bytes": 1535024,
+      "heap_inuse_bytes": 2818048,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 73579272,
+      "num_gc": 30,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 35.00005025,
+      "heap_alloc_bytes": 3831712,
+      "heap_inuse_bytes": 4653056,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 85667992,
+      "num_gc": 34,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 40.000053958,
+      "heap_alloc_bytes": 3574736,
+      "heap_inuse_bytes": 4374528,
+      "heap_sys_bytes": 7864320,
+      "total_alloc_bytes": 97756672,
+      "num_gc": 39,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 45.000051583,
+      "heap_alloc_bytes": 3615480,
+      "heap_inuse_bytes": 4415488,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 109856448,
+      "num_gc": 44,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 50.000053167,
+      "heap_alloc_bytes": 3505480,
+      "heap_inuse_bytes": 4284416,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 121943192,
+      "num_gc": 49,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 55.000051334,
+      "heap_alloc_bytes": 3225720,
+      "heap_inuse_bytes": 3989504,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 134035616,
+      "num_gc": 54,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 60.000050667,
+      "heap_alloc_bytes": 3195112,
+      "heap_inuse_bytes": 3997696,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 146126536,
+      "num_gc": 59,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 65.000050917,
+      "heap_alloc_bytes": 3109496,
+      "heap_inuse_bytes": 3915776,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 158217280,
+      "num_gc": 64,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 70.000053791,
+      "heap_alloc_bytes": 2887400,
+      "heap_inuse_bytes": 3653632,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 170302824,
+      "num_gc": 69,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 75.000050584,
+      "heap_alloc_bytes": 2736520,
+      "heap_inuse_bytes": 3555328,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 182398176,
+      "num_gc": 74,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 80.000056959,
+      "heap_alloc_bytes": 2876040,
+      "heap_inuse_bytes": 3653632,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 194482872,
+      "num_gc": 79,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 85.000051708,
+      "heap_alloc_bytes": 2872104,
+      "heap_inuse_bytes": 3670016,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 206577600,
+      "num_gc": 84,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 90.000054708,
+      "heap_alloc_bytes": 2857400,
+      "heap_inuse_bytes": 3670016,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 218666056,
+      "num_gc": 89,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 95.000054083,
+      "heap_alloc_bytes": 3292760,
+      "heap_inuse_bytes": 4136960,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 230755936,
+      "num_gc": 94,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 100.000052625,
+      "heap_alloc_bytes": 3408856,
+      "heap_inuse_bytes": 4210688,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 242846152,
+      "num_gc": 99,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 105.000051625,
+      "heap_alloc_bytes": 3207528,
+      "heap_inuse_bytes": 3989504,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 254939312,
+      "num_gc": 104,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 110.000054458,
+      "heap_alloc_bytes": 2986584,
+      "heap_inuse_bytes": 3792896,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 267026056,
+      "num_gc": 109,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 115.000051166,
+      "heap_alloc_bytes": 3096744,
+      "heap_inuse_bytes": 3915776,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 279118688,
+      "num_gc": 114,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 120.000054041,
+      "heap_alloc_bytes": 3262056,
+      "heap_inuse_bytes": 4071424,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 291204936,
+      "num_gc": 119,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 125.000051041,
+      "heap_alloc_bytes": 3429240,
+      "heap_inuse_bytes": 4235264,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 303298512,
+      "num_gc": 124,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 130.000052833,
+      "heap_alloc_bytes": 3267960,
+      "heap_inuse_bytes": 4104192,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 315384504,
+      "num_gc": 129,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 135.000050833,
+      "heap_alloc_bytes": 3159640,
+      "heap_inuse_bytes": 3964928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 327477728,
+      "num_gc": 134,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 140.00005075,
+      "heap_alloc_bytes": 3093976,
+      "heap_inuse_bytes": 3883008,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 339570712,
+      "num_gc": 139,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 145.000050792,
+      "heap_alloc_bytes": 3011816,
+      "heap_inuse_bytes": 3858432,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 351659248,
+      "num_gc": 144,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 150.000053709,
+      "heap_alloc_bytes": 2839768,
+      "heap_inuse_bytes": 3604480,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 363744792,
+      "num_gc": 149,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 155.000051209,
+      "heap_alloc_bytes": 2934456,
+      "heap_inuse_bytes": 3719168,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 375838528,
+      "num_gc": 154,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 160.000050625,
+      "heap_alloc_bytes": 2828104,
+      "heap_inuse_bytes": 3620864,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 387926408,
+      "num_gc": 159,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 165.000050417,
+      "heap_alloc_bytes": 2740168,
+      "heap_inuse_bytes": 3506176,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 400017776,
+      "num_gc": 164,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 170.000050208,
+      "heap_alloc_bytes": 2670584,
+      "heap_inuse_bytes": 3522560,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 412111080,
+      "num_gc": 169,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 175.000050541,
+      "heap_alloc_bytes": 2827480,
+      "heap_inuse_bytes": 3653632,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 424201200,
+      "num_gc": 174,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 180.000050291,
+      "heap_alloc_bytes": 3049320,
+      "heap_inuse_bytes": 3825664,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 436297448,
+      "num_gc": 179,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 185.000051291,
+      "heap_alloc_bytes": 3231768,
+      "heap_inuse_bytes": 3989504,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 448389296,
+      "num_gc": 184,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 190.000056041,
+      "heap_alloc_bytes": 3171432,
+      "heap_inuse_bytes": 3964928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 460473848,
+      "num_gc": 189,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 195.000052,
+      "heap_alloc_bytes": 3097400,
+      "heap_inuse_bytes": 3874816,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 472568032,
+      "num_gc": 194,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 200.000050792,
+      "heap_alloc_bytes": 3143432,
+      "heap_inuse_bytes": 3956736,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 484655032,
+      "num_gc": 199,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 205.000054542,
+      "heap_alloc_bytes": 2997688,
+      "heap_inuse_bytes": 3751936,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 496746352,
+      "num_gc": 204,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 210.000052167,
+      "heap_alloc_bytes": 2858968,
+      "heap_inuse_bytes": 3637248,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 508836376,
+      "num_gc": 209,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 215.000050417,
+      "heap_alloc_bytes": 2818168,
+      "heap_inuse_bytes": 3579904,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 520928608,
+      "num_gc": 214,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 220.000050875,
+      "heap_alloc_bytes": 2804520,
+      "heap_inuse_bytes": 3547136,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 533017720,
+      "num_gc": 219,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 225.000051125,
+      "heap_alloc_bytes": 2543832,
+      "heap_inuse_bytes": 3309568,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 545105632,
+      "num_gc": 224,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 230.000051041,
+      "heap_alloc_bytes": 2364040,
+      "heap_inuse_bytes": 3129344,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 557196840,
+      "num_gc": 229,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 235.000051167,
+      "heap_alloc_bytes": 2522472,
+      "heap_inuse_bytes": 3301376,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 569287808,
+      "num_gc": 234,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 240.000051,
+      "heap_alloc_bytes": 2831528,
+      "heap_inuse_bytes": 3629056,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 581377704,
+      "num_gc": 239,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 245.000050625,
+      "heap_alloc_bytes": 2759752,
+      "heap_inuse_bytes": 3514368,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 593464864,
+      "num_gc": 244,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 250.000051041,
+      "heap_alloc_bytes": 2605608,
+      "heap_inuse_bytes": 3383296,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 605555944,
+      "num_gc": 249,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 255.000050834,
+      "heap_alloc_bytes": 2319032,
+      "heap_inuse_bytes": 3055616,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 617645008,
+      "num_gc": 254,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 260.000051333,
+      "heap_alloc_bytes": 2117640,
+      "heap_inuse_bytes": 2932736,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 629736168,
+      "num_gc": 259,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 265.000052084,
+      "heap_alloc_bytes": 2063944,
+      "heap_inuse_bytes": 2891776,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 641825184,
+      "num_gc": 264,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 270.000050416,
+      "heap_alloc_bytes": 1943240,
+      "heap_inuse_bytes": 2899968,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 653915560,
+      "num_gc": 269,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 275.000051,
+      "heap_alloc_bytes": 1761384,
+      "heap_inuse_bytes": 2940928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 666005168,
+      "num_gc": 274,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 280.000050875,
+      "heap_alloc_bytes": 1694584,
+      "heap_inuse_bytes": 2899968,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 678093352,
+      "num_gc": 279,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 285.0000515,
+      "heap_alloc_bytes": 1494544,
+      "heap_inuse_bytes": 2809856,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 690178280,
+      "num_gc": 284,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 290.000051042,
+      "heap_alloc_bytes": 3781208,
+      "heap_inuse_bytes": 4530176,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 702270272,
+      "num_gc": 288,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 295.000051208,
+      "heap_alloc_bytes": 3524552,
+      "heap_inuse_bytes": 4292608,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 714359224,
+      "num_gc": 293,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 300.000050791,
+      "heap_alloc_bytes": 3335592,
+      "heap_inuse_bytes": 4087808,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 726447568,
+      "num_gc": 298,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 305.000052292,
+      "heap_alloc_bytes": 3173368,
+      "heap_inuse_bytes": 3932160,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 738536296,
+      "num_gc": 303,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 310.000053834,
+      "heap_alloc_bytes": 2907656,
+      "heap_inuse_bytes": 3694592,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 750625872,
+      "num_gc": 308,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 315.000050792,
+      "heap_alloc_bytes": 2638248,
+      "heap_inuse_bytes": 3416064,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 762719656,
+      "num_gc": 313,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 320.000050709,
+      "heap_alloc_bytes": 2549896,
+      "heap_inuse_bytes": 3334144,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 774806080,
+      "num_gc": 318,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 325.000050625,
+      "heap_alloc_bytes": 2507816,
+      "heap_inuse_bytes": 3252224,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 786895976,
+      "num_gc": 323,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 330.000050458,
+      "heap_alloc_bytes": 2720360,
+      "heap_inuse_bytes": 3538944,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 798987888,
+      "num_gc": 328,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 335.000064,
+      "heap_alloc_bytes": 3110792,
+      "heap_inuse_bytes": 3858432,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 811082584,
+      "num_gc": 333,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 340.000051542,
+      "heap_alloc_bytes": 2861112,
+      "heap_inuse_bytes": 3612672,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 823176416,
+      "num_gc": 338,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 345.000050958,
+      "heap_alloc_bytes": 2813528,
+      "heap_inuse_bytes": 3579904,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 835265816,
+      "num_gc": 343,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 350.000050583,
+      "heap_alloc_bytes": 2905960,
+      "heap_inuse_bytes": 3653632,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 847353344,
+      "num_gc": 348,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 355.000051125,
+      "heap_alloc_bytes": 3022312,
+      "heap_inuse_bytes": 3784704,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 859446120,
+      "num_gc": 353,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 360.000050458,
+      "heap_alloc_bytes": 2861256,
+      "heap_inuse_bytes": 3620864,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 871534448,
+      "num_gc": 358,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 365.000050541,
+      "heap_alloc_bytes": 2665512,
+      "heap_inuse_bytes": 3465216,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 883623560,
+      "num_gc": 363,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 370.00005075,
+      "heap_alloc_bytes": 2521656,
+      "heap_inuse_bytes": 3276800,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 895714432,
+      "num_gc": 368,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 375.000050334,
+      "heap_alloc_bytes": 2416008,
+      "heap_inuse_bytes": 3170304,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 907812856,
+      "num_gc": 373,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 380.000051208,
+      "heap_alloc_bytes": 2250248,
+      "heap_inuse_bytes": 3072000,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 919902192,
+      "num_gc": 378,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 385.000050417,
+      "heap_alloc_bytes": 2120536,
+      "heap_inuse_bytes": 2990080,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 931990328,
+      "num_gc": 383,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 390.000051083,
+      "heap_alloc_bytes": 2183256,
+      "heap_inuse_bytes": 2973696,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 944082848,
+      "num_gc": 388,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 395.000050708,
+      "heap_alloc_bytes": 2063192,
+      "heap_inuse_bytes": 3006464,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 956177496,
+      "num_gc": 393,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 400.000051083,
+      "heap_alloc_bytes": 1944168,
+      "heap_inuse_bytes": 2916352,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 968260336,
+      "num_gc": 398,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 405.000052333,
+      "heap_alloc_bytes": 2030856,
+      "heap_inuse_bytes": 2891776,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 980352472,
+      "num_gc": 403,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 410.000051,
+      "heap_alloc_bytes": 1864520,
+      "heap_inuse_bytes": 2940928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 992440576,
+      "num_gc": 408,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 415.000050958,
+      "heap_alloc_bytes": 1990936,
+      "heap_inuse_bytes": 2859008,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1004531912,
+      "num_gc": 413,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 420.000051125,
+      "heap_alloc_bytes": 2016120,
+      "heap_inuse_bytes": 2940928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1016619744,
+      "num_gc": 418,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 425.000051167,
+      "heap_alloc_bytes": 1955624,
+      "heap_inuse_bytes": 2899968,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1028711480,
+      "num_gc": 423,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 430.000050292,
+      "heap_alloc_bytes": 1802280,
+      "heap_inuse_bytes": 2826240,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1040796880,
+      "num_gc": 428,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 435.000051083,
+      "heap_alloc_bytes": 1650984,
+      "heap_inuse_bytes": 2809856,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1052889256,
+      "num_gc": 433,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 440.000053958,
+      "heap_alloc_bytes": 1573272,
+      "heap_inuse_bytes": 2850816,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1064974848,
+      "num_gc": 438,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 445.000050917,
+      "heap_alloc_bytes": 1536360,
+      "heap_inuse_bytes": 2899968,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1077065048,
+      "num_gc": 443,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 450.0000555,
+      "heap_alloc_bytes": 3795816,
+      "heap_inuse_bytes": 4612096,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1089158328,
+      "num_gc": 447,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 455.000050666,
+      "heap_alloc_bytes": 3605240,
+      "heap_inuse_bytes": 4374528,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1101245664,
+      "num_gc": 452,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 460.000052833,
+      "heap_alloc_bytes": 3600504,
+      "heap_inuse_bytes": 4382720,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1113332808,
+      "num_gc": 457,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 465.000054417,
+      "heap_alloc_bytes": 3466008,
+      "heap_inuse_bytes": 4235264,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1125422096,
+      "num_gc": 462,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 470.000050833,
+      "heap_alloc_bytes": 3404328,
+      "heap_inuse_bytes": 4136960,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1137520296,
+      "num_gc": 467,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 475.000050542,
+      "heap_alloc_bytes": 3290488,
+      "heap_inuse_bytes": 4063232,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1149604416,
+      "num_gc": 472,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 480.000072083,
+      "heap_alloc_bytes": 3499464,
+      "heap_inuse_bytes": 4243456,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1161699256,
+      "num_gc": 477,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 485.000050541,
+      "heap_alloc_bytes": 3611624,
+      "heap_inuse_bytes": 4390912,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1173782560,
+      "num_gc": 482,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 490.000051083,
+      "heap_alloc_bytes": 3639848,
+      "heap_inuse_bytes": 4399104,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1185872008,
+      "num_gc": 487,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 495.000053709,
+      "heap_alloc_bytes": 3820024,
+      "heap_inuse_bytes": 4562944,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1197960160,
+      "num_gc": 492,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 500.000050583,
+      "heap_alloc_bytes": 3718120,
+      "heap_inuse_bytes": 4530176,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1210059112,
+      "num_gc": 497,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 505.000050833,
+      "heap_alloc_bytes": 3821000,
+      "heap_inuse_bytes": 4571136,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1222144320,
+      "num_gc": 502,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 510.000050666,
+      "heap_alloc_bytes": 1521416,
+      "heap_inuse_bytes": 2875392,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1234243296,
+      "num_gc": 508,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 515.000051459,
+      "heap_alloc_bytes": 3785480,
+      "heap_inuse_bytes": 4554752,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1246322048,
+      "num_gc": 512,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 520.000051875,
+      "heap_alloc_bytes": 3615864,
+      "heap_inuse_bytes": 4407296,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1258414056,
+      "num_gc": 517,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 525.000051,
+      "heap_alloc_bytes": 3520744,
+      "heap_inuse_bytes": 4317184,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1270501296,
+      "num_gc": 522,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 530.000050916,
+      "heap_alloc_bytes": 3553448,
+      "heap_inuse_bytes": 4317184,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1282590840,
+      "num_gc": 527,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 535.000050334,
+      "heap_alloc_bytes": 3652872,
+      "heap_inuse_bytes": 4399104,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1294677472,
+      "num_gc": 532,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 540.000051,
+      "heap_alloc_bytes": 3640600,
+      "heap_inuse_bytes": 4407296,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1306771224,
+      "num_gc": 537,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 545.00005125,
+      "heap_alloc_bytes": 3794760,
+      "heap_inuse_bytes": 4554752,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1318860896,
+      "num_gc": 542,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 550.000050334,
+      "heap_alloc_bytes": 1682776,
+      "heap_inuse_bytes": 2859008,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1330951264,
+      "num_gc": 548,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 555.000050917,
+      "heap_alloc_bytes": 1584760,
+      "heap_inuse_bytes": 2932736,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1343038232,
+      "num_gc": 553,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 560.000051125,
+      "heap_alloc_bytes": 1714648,
+      "heap_inuse_bytes": 2891776,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1355131568,
+      "num_gc": 558,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 565.000051292,
+      "heap_alloc_bytes": 1772456,
+      "heap_inuse_bytes": 3031040,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1367220632,
+      "num_gc": 563,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 570.000050459,
+      "heap_alloc_bytes": 1972280,
+      "heap_inuse_bytes": 2916352,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1379313616,
+      "num_gc": 568,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 575.000050916,
+      "heap_alloc_bytes": 1971512,
+      "heap_inuse_bytes": 2940928,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1391402184,
+      "num_gc": 573,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 580.00005025,
+      "heap_alloc_bytes": 2107416,
+      "heap_inuse_bytes": 2957312,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1403488176,
+      "num_gc": 578,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 585.0000505,
+      "heap_alloc_bytes": 2116056,
+      "heap_inuse_bytes": 2949120,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1415577944,
+      "num_gc": 583,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 590.000051125,
+      "heap_alloc_bytes": 2051672,
+      "heap_inuse_bytes": 2924544,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1427672208,
+      "num_gc": 588,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 595.000051458,
+      "heap_alloc_bytes": 1991432,
+      "heap_inuse_bytes": 2842624,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1439757688,
+      "num_gc": 593,
+      "goroutines": 2
+    },
+    {
+      "elapsed_s": 600.000051375,
+      "heap_alloc_bytes": 1870360,
+      "heap_inuse_bytes": 2859008,
+      "heap_sys_bytes": 7831552,
+      "total_alloc_bytes": 1451850352,
+      "num_gc": 598,
+      "goroutines": 2
+    }
+  ],
+  "memory_summary": {
+    "goroutines_max": 2,
+    "heap_alloc_end_bytes": 1870360,
+    "heap_alloc_max_bytes": 3831712,
+    "heap_alloc_min_bytes": 1494544,
+    "note": "periodic samples are runtime.MemStats without forced GC; process RSS/footprint only in memory_final",
+    "num_gc_end": 598,
+    "samples": 120,
+    "total_alloc_end_bytes": 1451850352
+  },
+  "conservation_ok": true,
+  "unexpected_lost_bytes": 0
+}

@@ -1,0 +1,25 @@
+== kernel log: AMFI / ASP decisions for the shipped bundle (unmodified copy)
+2026-12-31 21:42:55.725 Df kernel[0:6937e4] (AppleMobileFileIntegrity) AMFI: '/private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART' has no CMS blob?
+2026-12-31 21:42:55.725 Df kernel[0:6937e4] (AppleMobileFileIntegrity) AMFI: '/private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART': Unrecoverable CT signature issue, bailing out.
+2026-12-31 21:43:19.163 Df kernel[0:6937e6] (AppleSystemPolicy) ASP: Security policy would not allow process: 43133, /private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART
+2026-12-31 21:43:43.195 Df kernel[0:693bba] (AppleSystemPolicy) ASP: Security policy would not allow process: 43508, /private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART
+2026-12-31 21:43:46.475 Df kernel[0:693c5f] (AppleSystemPolicy) ASP: Security policy would not allow process: 43602, /private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART
+2026-12-31 21:44:02.225 Df kernel[0:693d6e] (AppleSystemPolicy) ASP: Security policy would not allow process: 43736, /private/tmp/kart-old-baseline/work/t1/KART.app/Contents/MacOS/KART
+2026-12-31 21:44:23.863 Df kernel[0:693f85] (AppleMobileFileIntegrity) AMFI: '/private/tmp/kart-old-baseline/app/KART.app/Contents/MacOS/KART' has no CMS blob?
+2026-12-31 21:44:23.863 Df kernel[0:693f85] (AppleMobileFileIntegrity) AMFI: '/private/tmp/kart-old-baseline/app/KART.app/Contents/MacOS/KART': Unrecoverable CT signature issue, bailing out.
+2026-12-31 21:44:29.201 Df kernel[0:693f86] (AppleSystemPolicy) ASP: Security policy would not allow process: 44035, /private/tmp/kart-old-baseline/app/KART.app/Contents/MacOS/KART
+2026-12-31 21:48:46.510 Df kernel[0:6957a7] (AppleSystemPolicy) ASP: Security policy would not allow process: 46451, /private/tmp/kart-old-baseline/app/KART.app/Contents/MacOS/KART
+
+== sample of the stuck original process (test2.sample): only _dyld_start
+Call graph:
+    879 Thread_6896735: Main Thread   DispatchQueue_<multiple>
+      879 _dyld_start  (in dyld) + 0  [0x102510bf0]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        _dyld_start  (in dyld)        879
+
+
+== original binary launched directly without ELECTRON_RUN_AS_NODE: still stuck (test9)
+pid 46451 was running (RSS 16 KB) with no children and no window after 15 s; killed by SIGTERM

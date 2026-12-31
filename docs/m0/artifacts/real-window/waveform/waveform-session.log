@@ -1,0 +1,15 @@
+start lines=       9
+after load-demo frames=7 lines=      15
+cpu before=0:00.85
+pointer-motion 240 events over 4.58s cpu 0:00.85 -> 0:01.74 => 1184.9% avg; frames in phase=246
+frames grep pointer total=242
+  82 MB    9216 KB          0 B       9016    TOTAL
+    phys_footprint: 83 MB
+    phys_footprint_peak: 85 MB
+corrected CPU: cputime 0.85s -> 1.74s (delta 0.89s) over 4.58s = 19.4% avg
+zoom 30 wheel events lines=32
+zoom-in 20 events dy=+30: trace lines added=42 scroll frames=20
+paused pan drag 60 frames added=126
+resume lines=     706
+paused pan drag-right 60 added=126
+resume2 lines=     843

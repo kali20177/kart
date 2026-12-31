@@ -1,0 +1,60 @@
+=========== 200k demo load, frame 7 (real window, VIVA_TRACE, 960x640) ===========
+before-loadmotion.log: paint=139.453ms publish=3.692ms present=6.837ms input-to-present=150.191ms input-age=143.353ms present-interval=161.877ms passes=2 instances=21116 changed=21108
+before-load-1.log: paint=147.098ms publish=3.95ms present=4.006ms input-to-present=155.262ms input-age=151.254ms present-interval=178.895ms passes=2 instances=21116 changed=21108
+before-load-2.log: paint=139.804ms publish=3.93ms present=4.21ms input-to-present=148.124ms input-age=143.911ms present-interval=210.079ms passes=2 instances=21116 changed=21108
+before-full.log: paint=147.572ms publish=5.108ms present=5.645ms input-to-present=158.628ms input-age=152.981ms present-interval=200.08ms passes=2 instances=21116 changed=21108
+after-loadmotion.log: paint=11.157ms publish=4.774ms present=7.359ms input-to-present=23.473ms input-age=16.111ms present-interval=37.408ms passes=2 instances=21160 changed=21152
+after-load-1.log: paint=20.889ms publish=4.847ms present=9.525ms input-to-present=35.429ms input-age=25.902ms present-interval=41.388ms passes=2 instances=21160 changed=21152
+after-load-2.log: paint=14.973ms publish=4.893ms present=5.62ms input-to-present=25.667ms input-age=20.044ms present-interval=29.664ms passes=2 instances=21160 changed=21152
+after-load-3.log: paint=12.675ms publish=4.889ms present=4.734ms input-to-present=22.514ms input-age=17.778ms present-interval=51.911ms passes=2 instances=21160 changed=21152
+after-full.log: paint=14.61ms publish=4.982ms present=3.533ms input-to-present=23.392ms input-age=19.857ms present-interval=81.28ms passes=2 instances=21160 changed=21152
+
+=========== steady 60 Hz pointer motion over the 200k chart (frames 9..247, changed=4) ===========
+## before-loadmotion.log pointer-motion frames
+  frames=238
+  paint: n=238 p50=1.319 p95=1.919 max=2.244 mean=1.411
+  publish: n=238 p50=0.544 p95=0.837 max=0.994 mean=0.586
+  present: n=238 p50=0.322 p95=0.449 max=0.960 mean=0.336
+  input-to-present: n=238 p50=2.369 p95=3.273 max=4.187 mean=2.486
+  paint+publish: n=238 p50=1.867 p95=2.672 max=3.042 mean=1.997
+  present-interval(<100ms): n=238 p50=15.497 p95=22.545 max=26.267 mean=15.981
+  present-interval excluded >=100ms: []
+
+## after-loadmotion.log pointer-motion frames
+  frames=235
+  paint: n=235 p50=1.629 p95=1.967 max=2.409 mean=1.639
+  publish: n=235 p50=0.639 p95=0.841 max=1.220 mean=0.650
+  present: n=235 p50=0.322 p95=0.434 max=0.937 mean=0.334
+  input-to-present: n=235 p50=2.776 p95=3.340 max=4.209 mean=2.792
+  paint+publish: n=235 p50=2.292 p95=2.722 max=3.481 mean=2.289
+  present-interval(<100ms): n=235 p50=15.478 p95=22.132 max=79.719 mean=16.187
+  present-interval excluded >=100ms: []
+
+## after-full.log pointer-motion frames
+  frames=239
+  paint: n=239 p50=1.597 p95=1.879 max=2.363 mean=1.623
+  publish: n=239 p50=0.638 p95=0.857 max=0.948 mean=0.659
+  present: n=239 p50=0.315 p95=0.484 max=1.626 mean=0.336
+  input-to-present: n=239 p50=2.759 p95=3.234 max=3.993 mean=2.769
+  paint+publish: n=239 p50=2.258 p95=2.632 max=3.220 mean=2.281
+  present-interval(<100ms): n=238 p50=15.565 p95=21.754 max=24.421 mean=15.985
+  present-interval excluded >=100ms: [521.4]
+
+=========== after-full: wheel-zoom coalesced frame and paused drag ===========
+## after-full zoom frame 248 (20 scroll events coalesced into one changed frame)
+  paint=1.534ms publish=1.218ms present=1.983ms input-to-present=5.685ms changed=21156 shrink=True
+
+## after-full paused drag frames 253..312 (60 steps, chart path rebuilt)
+  frames=60
+  paint: n=60 p50=1.373 p95=1.611 max=2.737 mean=1.425
+  publish: n=60 p50=2.090 p95=2.698 max=8.037 mean=2.257
+  present: n=60 p50=1.450 p95=2.011 max=11.350 mean=1.679
+  input-to-present: n=60 p50=5.069 p95=6.066 max=17.869 mean=5.476
+  paint+publish: n=60 p50=3.511 p95=4.046 max=9.697 mean=3.683
+  present-interval(<100ms): n=60 p50=15.631 p95=23.007 max=79.121 mean=16.888
+  present-interval excluded >=100ms: []
+
+=========== exceedance checks ===========
+before-full.log: frames paint>16.6ms=[(1, 23.226), (7, 147.572)]; frames input-to-present>100ms=[(7, 158.628)]
+after-full.log: frames paint>16.6ms=[(1, 19.519)]; frames input-to-present>100ms=[]
+after-loadmotion.log: frames paint>16.6ms=[(1, 59.26)]; frames input-to-present>100ms=[]

@@ -1,0 +1,30 @@
+== temp dir: /tmp/kart-gk-realwin.uRZbaZ
+== quarantine xattr
+com.apple.provenance: 
+com.apple.quarantine: 0083;1798721561;KART-realwin;
+== spctl
+/tmp/kart-gk-realwin.uRZbaZ/quarantine/KART.app: code has no resources but signature indicates they must be present
+exit=1
+== codesign
+Executable=/private/tmp/kart-gk-realwin.uRZbaZ/quarantine/KART.app/Contents/MacOS/kart
+Identifier=a.out
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=60190 flags=0x20002(adhoc,linker-signed) hashes=1878+0 location=embedded
+VersionPlatform=1
+VersionMin=786432
+VersionSDK=1770240
+Hash type=sha256 size=32
+CandidateCDHash sha256=8e8efad204b0ca91c7012033469851643e954e88
+CandidateCDHashFull sha256=8e8efad204b0ca91c7012033469851643e954e886765b4caac81d52f003cafcb
+Hash choices=sha256
+CMSDigest=8e8efad204b0ca91c7012033469851643e954e886765b4caac81d52f003cafcb
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=6209536
+Executable Segment flags=0x1
+Page size=4096
+CDHash=8e8efad204b0ca91c7012033469851643e954e88
+Signature=adhoc
+Info.plist=not bound
+== xattr executable
+com.apple.provenance: 

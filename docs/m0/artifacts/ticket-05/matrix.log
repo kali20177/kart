@@ -1,0 +1,17 @@
+PASS 115200 8N1                 open=3.36ms close=1.005ms
+PASS 921600 8N1                 open=3.326ms close=981µs
+PASS 230400 8N1                 open=3.458ms close=1.072ms
+PASS 250000 custom 8N1          open=3.734ms close=1.04ms
+PASS 460800 8N1                 open=3.299ms close=1.006ms
+PASS 1000000 8N1                open=3.216ms close=1.038ms
+PASS 115200 8E1                 open=2.942ms close=990µs
+PASS 115200 8O1                 open=3.507ms close=1.156ms
+PASS 115200 8N2                 open=3.78ms close=1.228ms
+PASS 115200 7E2                 open=3.661ms close=1.307ms
+PASS 115200 6N1                 open=3.691ms close=1.061ms
+PASS 115200 5N1                 open=3.586ms close=1.193ms
+FAIL 115200 8N1 mark parity     open=3.704ms kind=invalid-config err=serial: open /dev/cu.usbserial-2430: Invalid serial port: error configuring port: Port parity invalid or not supported
+FAIL 115200 8N1 space parity    open=3.56ms kind=invalid-config err=serial: open /dev/cu.usbserial-2430: Invalid serial port: error configuring port: Port parity invalid or not supported
+FAIL 115200 8N1 stop 1.5        open=3.626ms kind=invalid-config err=serial: open /dev/cu.usbserial-2430: Invalid serial port: error configuring port: Port stop bits invalid or not supported
+FAIL 115200 8N1 hardware flow   open=5.209ms kind=unsupported err=serial: open /dev/cu.usbserial-2430: serial: hardware flow control not supported: driver did not retain CRTSCTS
+SUMMARY pass=12 fail=4 total=16

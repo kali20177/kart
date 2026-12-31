@@ -1,0 +1,56 @@
+KART
+文件 帮助
+/dev/cu.usbserial-2430 ●
+串口
+/dev/cu.usbserial...
+口
+消息
+全部
+RX
+TX
+搜案关键字
+ASCLLI
+快速命令
+115200
+Nonev
+连接
+• 帧解码
+● 校验和
+^
+0帧
+暂停
+清空
+导出
+发现新版本
+当前版本 0.1.0 → 0.1.2
+发布日期：2026/9/12 20:27:20
+大小：191 MB
+更新内容
+<p>xstrong>Full Changelog</strong>：<a class="commit-
+Link"
+href="https://github.com/kali20177/kart/compare/vo.1.
+1...v0.1.2"><tt>v0.1.1...v0.1.2</tt></a></p>
+关闭
+下载并安装
+●
+握手
+ASCII AT
+信号质量
+ASCII AT+CSQ
+商
+ASCII| AT+CGMI
+固件版本
+ASCII| AT+GMR
+查询帧
+HEX｜ AA 55 02 01 0...
+ASCII
+HEX
+行尾
+循环●
+输入文本，可多行（换行仅作分隔，不发送字节）；支持 \r \n \t V1 \o \xHH； Ctri+Enter 发送，Alt+ ↑/↓ 翻历史
+• 未连接
+发送
+DTR
+RTS
+BRK
+• CTS

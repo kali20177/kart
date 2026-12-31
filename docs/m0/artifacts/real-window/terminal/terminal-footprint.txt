@@ -1,0 +1,11 @@
+--- ps after 5040-line load (20:43:18)
+  PID    RSS  %CPU ELAPSED
+97800  23168   0.0   07:06
+--- footprint
+1008 KB        0 B          0 B         21    Owned physical footprint (unmapped) (graphics)
+    0 B        0 B          0 B         14    Owned physical footprint (unmapped)
+  67 MB      11 MB        16 KB       9051    TOTAL
+    phys_footprint: 67 MB
+    phys_footprint_peak: 97 MB
+  PID    RSS  %CPU
+97800  23152   0.0

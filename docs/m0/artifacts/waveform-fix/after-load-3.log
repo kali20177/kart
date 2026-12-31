@@ -1,0 +1,15 @@
+viva trace: w1 open "KART 波形原型" 960x640
+viva trace: w1 frame 1 reason=open passes=1 retries=0 paint=13.322ms publish=0.028ms instances=13 changed=all labels=11 accessibility nodes=4
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 2 reason=resize,scale passes=1 retries=0 paint=0.047ms publish=0.013ms instances=13 changed=8 present=0.033ms
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 3 reason=resize passes=1 retries=0 paint=0.043ms publish=0.009ms instances=13 changed=0 empty present=0.002ms
+viva trace: w1 event focus activate
+viva trace: w1 event visibility shown
+viva trace: w1 frame 4 reason=focus passes=1 retries=0 paint=0.639ms publish=0.009ms instances=13 changed=0 empty present=0.002ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 5 reason=pointer passes=1 retries=0 paint=0.092ms publish=0.013ms input-age=0.324ms instances=13 changed=1 present=0.224ms input-to-present=0.550ms present-interval=1628.501ms
+viva trace: w1 event pointer down
+viva trace: w1 frame 6 reason=pointer passes=1 retries=0 paint=0.075ms publish=0.012ms input-age=33.417ms instances=13 changed=1 accessibility nodes=4 present=0.137ms input-to-present=33.556ms present-interval=102.056ms
+viva trace: w1 event pointer up
+viva trace: w1 frame 7 reason=pointer passes=2 retries=0 paint=12.675ms publish=4.889ms input-age=17.778ms instances=21160 changed=21152 labels=25 accessibility nodes=8 present=4.734ms input-to-present=22.514ms present-interval=51.911ms

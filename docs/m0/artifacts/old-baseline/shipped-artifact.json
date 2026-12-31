@@ -1,0 +1,105 @@
+{
+  "measured_at": "2026-12-31T22:04:47+0800",
+  "old_repo": {
+    "path": "/Volumes/hiksemi/zcode-work/kart",
+    "head": "6ce94036e99a8027c2bb5a6a9a2475bb21b5545b",
+    "package_json_version": "0.1.2",
+    "tracked_changes": 0
+  },
+  "release": {
+    "dmg": {
+      "path": "release/KART-0.1.0-arm64.dmg",
+      "bytes": 104306515,
+      "sha256": "0ebeb1fe159ed5f4ebae067841b7532da0c3cb8290b7d2922f634183cdee3d71",
+      "mtime": "2026-08-16 19:42"
+    },
+    "zip": {
+      "path": "release/KART-0.1.0-arm64.zip",
+      "bytes": 99559447,
+      "sha256": "d6a76e891b87563968651c786465e36614b0e7714321e177a24c19f8e529d5a0",
+      "mtime": "2026-08-16 19:42"
+    },
+    "dmg_imageinfo_total_bytes": 339478528,
+    "builder_effective_config": {
+      "electronVersion": "31.7.7",
+      "productName": "serial-demo",
+      "appId": "com.serial-demo.app",
+      "mac_targets": [
+        "dmg",
+        "zip"
+      ]
+    }
+  },
+  "app": {
+    "name": "KART.app",
+    "bundle_id": "com.kart.app",
+    "CFBundleShortVersionString": "0.1.0",
+    "CFBundleVersion": "0.1.0",
+    "executable": {
+      "path": "Contents/MacOS/KART",
+      "bytes": 50472,
+      "sha256": "ad7527eeeef19f3f1526ff5d9580b7a1635d16b014098021567ede866b7908e5"
+    },
+    "bundle_logical_bytes": 265450968,
+    "bundle_files": 271,
+    "bundle_du_kib": 260308,
+    "electron": "31.7.7 (app log: electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64)",
+    "app_asar": {
+      "path": "Contents/Resources/app.asar",
+      "bytes": 24048439,
+      "sha256": "8e2fc08dadc268293dbb52f06d102a018b6459a9dbad2eb3b087be11990fbd14"
+    },
+    "largest_files": [
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "bytes": 150573632
+      },
+      {
+        "path": "Contents/Resources/app.asar",
+        "bytes": 24048439
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib",
+        "bytes": 16542392
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/icudtl.dat",
+        "bytes": 10468208
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libGLESv2.dylib",
+        "bytes": 7266992
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/resources.pak",
+        "bytes": 5547170
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "bytes": 2094912
+      },
+      {
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ml.lproj/locale.pak",
+        "bytes": 1409920
+      }
+    ],
+    "signature": "adhoc/linker-signed; Info.plist=not bound; spctl: notarization indicates this code has been revoked",
+    "launch_on_macos_27_3_1_as_shipped": "FAILS: AMFI 'no CMS blob' / 'Unrecoverable CT signature issue' + ASP 'Security policy would not allow process'; process hangs at dyld _dyld_start, no children, no window"
+  },
+  "measured_copy": "each trial copy is ad-hoc re-signed with `codesign --force --deep --sign - --entitlements entitlements.plist` (JIT/unsigned-exec/dyld-env/disable-library-validation); app.asar, dist/, dist-electron and package files unchanged",
+  "new_reference": {
+    "macos_dmg_bytes": 3867722,
+    "macos_dmg_bytes_adhoc": 3822711,
+    "macos_bundle_logical_bytes": 7996140,
+    "macos_binary_bytes": 7750386,
+    "dmg_reduction_percent": 96.29,
+    "bundle_reduction_percent": 96.99,
+    "source": "docs/m0/artifacts/ticket-07/macos-manifest.json; docs/m0/ticket-07-platform-packaging.md §8; example: ad-hoc DMG 3,822,711 B from assignment"
+  },
+  "dmg_vs_zip": {
+    "payload_identical": true,
+    "files": 271,
+    "differing_files": 0,
+    "source": "evidence/dmg-vs-zip.txt"
+  }
+}

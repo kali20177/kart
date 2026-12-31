@@ -1,0 +1,8 @@
+date: 2026-12-31 23:49:30 +0800
+mode: real
+lock: "CGSSessionScreenIsLocked"=Yes
+sw_vers: ProductName:		macOS ProductVersion:		27.3.1 BuildVersion:		26C91 
+go: go version go1.27.5 darwin/arm64
+g9: refusing real-window run: desktop lock state is '"CGSSessionScreenIsLocked"=Yes' (need CGSSessionScreenIsLocked=No).
+g9: unlock the desktop and rerun ./scripts/g9-window-probe.sh; no window was opened.
+exit=3

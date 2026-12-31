@@ -1,0 +1,28 @@
+$ codesign -dv --verbose=4 $'/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.NxK29n/copy root å\206\222ç\203\237/å®\211è£\205 ç\233®å½\225/KART.app'
+Executable=/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.NxK29n/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app/Contents/MacOS/kart
+Identifier=dev.kart.native
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=15248 flags=0x10002(adhoc,runtime) hashes=470+3 location=embedded
+VersionPlatform=1
+VersionMin=786432
+VersionSDK=1770240
+Hash type=sha256 size=32
+CandidateCDHash sha256=b6e35d36c7f7e9a29d20d7e59e1ad6b376bde0d5
+CandidateCDHashFull sha256=b6e35d36c7f7e9a29d20d7e59e1ad6b376bde0d53179e4ad86e721e5ba7a47dd
+Hash choices=sha256
+CMSDigest=b6e35d36c7f7e9a29d20d7e59e1ad6b376bde0d53179e4ad86e721e5ba7a47dd
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=6209536
+Executable Segment flags=0x1
+Page size=16384
+CDHash=b6e35d36c7f7e9a29d20d7e59e1ad6b376bde0d5
+Signature=adhoc
+Info.plist entries=16
+TeamIdentifier=not set
+Runtime Version=27.3.0
+Sealed Resources version=2 rules=13 files=3
+Internal requirements count=0 size=12
+Total signatures=1
+Chosen signature=1
+[exit 0]

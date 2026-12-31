@@ -1,0 +1,17 @@
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=44µs p50=38µs p95=103µs max=178µs
+--- PASS: TestMeasureDragMoveCost (0.01s)
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=36µs p50=35µs p95=41µs max=47µs
+--- PASS: TestMeasureDragMoveCost (0.00s)
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=34µs p50=33µs p95=43µs max=80µs
+--- PASS: TestMeasureDragMoveCost (0.00s)
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=37µs p50=33µs p95=47µs max=184µs
+--- PASS: TestMeasureDragMoveCost (0.00s)
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=36µs p50=31µs p95=36µs max=374µs
+--- PASS: TestMeasureDragMoveCost (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.186s

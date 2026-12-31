@@ -1,0 +1,11 @@
+Package: kart
+Version: 0.1.0
+Architecture: amd64
+Maintainer: kali20177 <2862606190@qq.com>
+Installed-Size: 8953
+Depends: libxcb1, libcairo2, libfontconfig1, libpango-1.0-0, libpangocairo-1.0-0, libglib2.0-0, libgtk-3-0t64 | libgtk-3-0, zenity | kdialog
+Recommends: libxcb-cursor0, libvulkan1
+Section: utils
+Priority: optional
+Homepage: https://github.com/kali20177/kart
+Description: Native serial port debugging workbench

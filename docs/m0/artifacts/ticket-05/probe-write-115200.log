@@ -1,0 +1,3 @@
+OPEN ok path=/dev/cu.usbserial-2430 baud=115200 data=8 stop=1 parity=none flow=none elapsed=3.985ms
+WRITE ok n=17 elapsed=33µs
+CLOSE ok elapsed=1.358ms

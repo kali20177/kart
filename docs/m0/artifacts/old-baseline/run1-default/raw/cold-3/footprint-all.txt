@@ -1,0 +1,4 @@
+main 51762 footprint=51.0 peak=51.0
+gpu 51764 footprint=67.0 peak=138.0
+utility 51765 footprint=13.0 peak=13.0
+renderer 51787 footprint=123.0 peak=123.0

@@ -1,0 +1,42 @@
+======================================================================
+KART Helper (Renderer) [50570]: 64-bit    Footprint: 51 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  22 MB        0 B          0 B        939    App-Specific Tag 14
+  18 MB        0 B          0 B       8940    App-Specific Tag 16
+6176 KB        0 B          0 B       1079    __DATA_CONST
+1495 KB        0 B          0 B       1033    __DATA
+ 865 KB        0 B          0 B          1    page table
+ 562 KB        0 B          0 B       1006    __DATA_DIRTY
+ 496 KB        0 B          0 B         10    Malloc Metadata
+ 448 KB        0 B          0 B         30    Stack
+ 336 KB        0 B          0 B         16    Untagged
+ 288 KB        0 B          0 B          3    Malloc Small
+ 160 KB        0 B          0 B          1    Dispatch Continuations
+ 120 KB        0 B          0 B       2755    unused dyld shared cache area
+  96 KB        0 B          0 B          1    Malloc Tiny
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  64 KB        0 B          0 B          3    Mach Message
+  57 KB        0 B          0 B        550    __AUTH
+  37 KB        0 B          0 B          1    __OBJC_RW
+  16 KB        0 B          0 B          1    ColorSync
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          1    Activity Tracing
+    0 B      12 MB          0 B       1165    __TEXT
+    0 B    2896 KB          0 B         16    mapped file
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1066    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          2    App-Specific Tag 1
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          7    __LINKEDIT
+    ---        ---          ---        ---    ---
+  51 MB      14 MB          0 B      18637    TOTAL
+
+Auxiliary data:
+    phys_footprint: 51 MB
+    phys_footprint_peak: 53 MB
+

@@ -1,0 +1,69 @@
+phase0 initial lines=       9
+phase1 dragged root +120; lines=     109
+{
+  "schemaVersion": 1,
+  "tree": {
+    "kind": "split",
+    "id": "root",
+    "axis": "horizontal",
+    "ratio": 0.6760504201680673,
+    "first": {
+      "kind": "leaf",
+      "panel": "messages"
+    },
+    "second": {
+      "kind": "split",
+      "id": "right",
+      "axis": "vertical",
+      "ratio": 0.5,
+      "first": {
+        "kind": "leaf",
+        "panel": "waveform"
+      },
+      "second": {
+        "kind": "leaf",
+        "panel": "terminal"
+      }
+    }
+  },
+  "active": "messages"
+}
+phase1 shot
+phase2 dragged root -260; lines=     234; state:
+0.4029411764705883 messages
+phase3 dragged vertical +90; lines=     320; state:
+0.6551724137931034 messages
+phase4 clamp-left lines=     398 ratio:
+0.18907563025210083
+phase5 clamp-right lines=     492 ratio:
+0.8109243697478992
+phase6 reset lines=     496 state:
+0.55 0.5 messages
+phase7 click waveform content lines=     502 active:
+waveform
+tab1 active=waveform lines=     504
+tab2 active=waveform lines=     506
+tab3 active=terminal lines=     508
+tab4 active=terminal lines=     510
+tab5 active=terminal lines=     512
+tab6 active=terminal lines=     514
+tab7 active=terminal lines=     516
+tab8 active=terminal lines=     518
+phase9 modal open lines=     532 active=terminal
+phase10 modal esc lines=     543 active=terminal
+phase11 tab-after-esc active=terminal
+phase12 modal closed by button active=messages lines=     576
+phase13 write wave + close wave lines=     635 state:
+terminal {'kind': 'leaf', 'panel': 'waveform', 'closed': True}
+phase14 reopen wave lines=     641 state:
+waveform {'kind': 'leaf', 'panel': 'waveform'}
+phase15 closed wave+terminal lines=     652 state:
+messages {'kind': 'split', 'id': 'root', 'axis': 'horizontal', 'ratio': 0.55, 'first': {'kind': 'leaf', 'panel': 'messages'}, 'second': {'kind': 'split', 'id': 'right', 'axis': 'vertical', 'ratio': 0.5, 'first': {'kind': 'leaf', 'panel': 'waveform', 'closed': True}, 'second': {'kind': 'leaf', 'panel': 'terminal', 'closed': True}}}
+phase16 closed messages lines=     657 state:
+messages
+phase16b closed messages lines=     663 state:
+active='' [(True, True, True)]
+phase17 empty reopen waveform lines=     669 state:
+waveform {'kind': 'leaf', 'panel': 'waveform'}
+phase18 pre-restart state lines=     773:
+terminal 0.6550420168067227 0.5 {'kind': 'leaf', 'panel': 'terminal'}

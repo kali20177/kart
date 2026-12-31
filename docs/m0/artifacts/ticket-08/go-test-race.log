@@ -1,0 +1,19 @@
+?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
+ok  	github.com/kali20177/kart/native/e2e	14.120s
+ok  	github.com/kali20177/kart/native/internal/app	2.218s
+ok  	github.com/kali20177/kart/native/internal/mcp	3.492s
+ok  	github.com/kali20177/kart/native/internal/proto	4.588s
+ok  	github.com/kali20177/kart/native/internal/serial	1.876s
+ok  	github.com/kali20177/kart/native/internal/terminal	2.115s
+ok  	github.com/kali20177/kart/native/internal/theme	1.549s
+ok  	github.com/kali20177/kart/native/internal/tiling	1.422s
+ok  	github.com/kali20177/kart/native/internal/tilingui	1.746s
+ok  	github.com/kali20177/kart/native/internal/ui	1.358s
+ok  	github.com/kali20177/kart/native/internal/waveform	10.125s
+ok  	github.com/kali20177/kart/native/internal/waveformui	8.224s
+EXIT=0

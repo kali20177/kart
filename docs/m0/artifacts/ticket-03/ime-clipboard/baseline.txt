@@ -1,0 +1,51 @@
+# Ticket 03 real IME/clipboard verification baseline
+date: 2026-12-31 20:06:56 CST
+--- uname
+Darwin kali-mufasadeMac-mini.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8112 arm64
+--- sw_vers
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+--- go
+go version go1.27.5 darwin/arm64
+--- build
+-rwxr-xr-x@ 1 kali  staff  12689810 Dec 31 19:42 /tmp/t03-wt/native/build/proto-terminal
+5546d46d98cf8e3f36586178ec5b4524a2816a344b98ff7c6c204459b2a72aa3  /tmp/t03-wt/native/build/proto-terminal
+--- git base
+go-viva-ime3
+cfee6c22392dcd6ae8cf33966592c1c57983b1de
+--- frontmost before launch
+Google Chrome pid=1236 bundle=com.google.Chrome
+--- current TIS before
+current=com.apple.keylayout.ABC
+--- enabled input sources
+(
+        {
+        InputSourceKind = "Keyboard Layout";
+        "KeyboardLayout ID" = 252;
+        "KeyboardLayout Name" = ABC;
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        "Input Mode" = "com.apple.inputmethod.SCIM.ITABC";
+        InputSourceKind = "Input Mode";
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        InputSourceKind = "Keyboard Input Method";
+    },
+        {
+        "Bundle ID" = "com.apple.CharacterPaletteIM";
+        InputSourceKind = "Non Keyboard Input Method";
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.ironwood";
+        InputSourceKind = "Non Keyboard Input Method";
+    }
+)
+--- window at first launch
+owner=proto-terminal pid=59654 name=KART 终端原型 id=2607 layer=0 onscreen=1 bounds X=510 Y=125 W=900 H=672 (98x34 grid)
+--- relaunched test window after selecting Pinyin before launch
+owner=proto-terminal pid=61807 name=KART 终端原型 id=2615 layer=0 onscreen=1 bounds X=510 Y=125 W=900 H=672
+--- launch command
+cd native && KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i ./build/proto-terminal

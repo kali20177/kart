@@ -1,0 +1,71 @@
+# Clipboard/file byte checks (2026-12-31, from files captured at test time)
+
+## Cmd+C on dragged selection (observed pbpaste at test time)
+pbpaste hex:
+00000000: 4b41 5254 e5a4 8de5 88b6 e6b5 8be8 af95  KART............
+00000010: 2041 4243 2031 3233                       ABC 123
+expected hex:
+00000000: 4b41 5254 e5a4 8de5 88b6 e6b5 8be8 af95  KART............
+00000010: 2041 4243 2031 3233                       ABC 123
+=> identical: yes (24 bytes, UTF-8 复/制/测/试 intact, no trailing newline)
+
+## 复制选中 button (observed pbpaste at test time)
+=> identical to above 24 bytes: yes
+
+## 复制全部 button
+     605 all.txt
+contains target line count: 2
+first bytes:
+00000000: 7368 2d33 2e32 2420 e4bd a0e5 a5bd 0a73  sh-3.2$ .......s
+00000010: 682d 332e 3224 2065 6368 6f20 5041 5354  h-3.2$ echo PAST
+00000020: 452d 4f4b 0a50 4153 5445 2d4f 4b0a 7368  E-OK.PASTE-OK.sh
+
+## Cmd+V paste into cat > cmdv.txt
+actual:
+00000000: 5041 5354 4544 2de4 b8ad e696 872d e4bd  PASTED-......-..
+00000010: a0e5 a5bd 2d37 3839 0a                   ....-789.
+expected:
+00000000: 5041 5354 4544 2de4 b8ad e696 872d e4bd  PASTED-......-..
+00000010: a0e5 a5bd 2d37 3839 0a                   ....-789.
+=> cmp identical: yes
+
+## Right-click paste into cat > rightclick.txt
+actual:
+00000000: 5249 4748 542d e4b8 ade6 9687 2de4 bda0  RIGHT-......-...
+00000010: e5a5 bd2d 3332 310a                      ...-321.
+expected:
+00000000: 5249 4748 542d e4b8 ade6 9687 2de4 bda0  RIGHT-......-...
+00000010: e5a5 bd2d 3332 310a                      ...-321.
+=> cmp identical: yes
+
+## Toolbar 粘贴 button into cat > buttonpaste.txt
+actual:
+00000000: 4255 5454 4f4e 2de4 b8ad e696 872d e7b2  BUTTON-......-..
+00000010: 98e8 b4b4 2d36 3534 0a                   ....-654.
+expected:
+00000000: 4255 5454 4f4e 2de4 b8ad e696 872d e7b2  BUTTON-......-..
+00000010: 98e8 b4b4 2d36 3534 0a                   ....-654.
+=> cmp identical: yes
+
+## IME raw clean capture (raw2.txt, echo/canonical off, cat > file)
+      23 ime-raw-clean.bin
+00000000: 6e69 6861 6fe4 bda0 e5a5 bde6 97b6 e88a  nihao...........
+00000010: 82e4 bda0 e5a5 bd                        .......
+expected: nihao + 你好 + 时节 + 你好
+00000000: 6e69 6861 6fe4 bda0 e5a5 bde6 97b6 e88a  nihao...........
+00000010: 82e4 bda0 e5a5 bd                        .......
+=> cmp identical: yes
+
+## Focus residue capture (first 53 bytes of raw.txt before cleanup)
+      53 ime-raw-focus-residue.bin
+00000000: 6e69 6861 6fe4 bda0 e5a5 bde5 b888 e5a7  nihao...........
+00000010: 90e4 bda0 e5a5 bde4 bda0 e5a5 bde5 b888  ................
+00000020: e5a7 90e4 bda0 e5a5 bde6 b58b e8af 95e4  ................
+00000030: bda0 e5a5 bd                             .....
+expected: nihao + 你好 + 师姐 + 你好 + 你好 + 师姐 + 你好 + 测试 + 你好
+=> cmp identical: yes
+
+## Source line
+      25 clip-source.txt
+00000000: 4b41 5254 e5a4 8de5 88b6 e6b5 8be8 af95  KART............
+00000010: 2041 4243 2031 3233 0a                    ABC 123.

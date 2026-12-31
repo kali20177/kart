@@ -1,0 +1,80 @@
+size
+tree
+layout
+waitfor "主屏" 3000
+click "终端"
+type printf '\033[1;31mRED-BOLD\033[0m \033[38;5;46mGREEN256\033[0m \033[38;2;250;100;20mTRUECOLOR\033[0m 中文全角测试\n'
+key enter
+waitfor "中文全角测试" 5000
+settle 150
+waitfor "主屏" 2000
+shot "@OUT@/vivahead-terminal-color.png"
+type printf '\033]2;KART 标题\007'
+key enter
+waitfor "标题：KART 标题" 3000
+type vim -u NONE -N -n -i NONE @OUT@/vim-e2e.txt
+key enter
+waitfor "alt-screen" 8000
+settle 300
+texts
+shot "@OUT@/vivahead-terminal-vim.png"
+type i
+type KART-VIM-中文
+waitfor "KART-VIM-中文" 5000
+settle 100
+texts
+shot "@OUT@/vivahead-terminal-vim-insert.png"
+key esc
+type :q!
+key enter
+waitfor "主屏" 8000
+settle 150
+type echo AFTER-VIM-E2E
+key enter
+waitfor "AFTER-VIM-E2E" 5000
+settle 100
+shot "@OUT@/vivahead-terminal-after-vim.png"
+type nano @OUT@/nano-e2e.txt
+key enter
+waitfor "alt-screen" 8000
+settle 300
+shot "@OUT@/vivahead-terminal-nano.png"
+key ctrl+x
+waitfor "主屏" 8000
+settle 150
+type stty raw -echo; echo KART-RAW-42; cat > @OUT@/ime-raw.txt
+key enter
+waitfor "KART-RAW-42" 5000
+settle 150
+compose nihao
+settle 100
+editor
+shot "@OUT@/vivahead-terminal-ime-compose.png"
+key backspace
+key left
+key enter
+settle 120
+editor
+type 你好
+settle 200
+compose にほん
+settle 100
+editor
+key left
+type 日本語
+settle 200
+editor
+compose ceshi
+settle 100
+editor
+blur
+settle 150
+editor
+compose nihao
+settle 100
+type 你好
+settle 200
+editor
+texts
+layout
+quit

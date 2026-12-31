@@ -1,0 +1,153 @@
+{
+  "probe": "headless_combined_page",
+  "env": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_version": "go1.27.5",
+    "num_cpu": 8,
+    "gomaxprocs": 8,
+    "started_at": "2026-12-31T20:36:08.415456+08:00"
+  },
+  "memory": [
+    {
+      "phase": "baseline_before_page",
+      "heap_alloc_bytes": 275856,
+      "heap_inuse_bytes": 925696,
+      "heap_sys_bytes": 7929856,
+      "heap_objects": 728,
+      "stack_inuse_bytes": 458752,
+      "total_alloc_bytes": 300552,
+      "mallocs": 998,
+      "num_gc": 2,
+      "goroutines": 1,
+      "rss_bytes": 12746752,
+      "rss_available": true,
+      "footprint_bytes": 5571232,
+      "footprint_peak_bytes": 5571232,
+      "footprint_available": true
+    },
+    {
+      "phase": "page_data_loaded",
+      "heap_alloc_bytes": 32670192,
+      "heap_inuse_bytes": 33300480,
+      "heap_sys_bytes": 41287680,
+      "heap_objects": 11171,
+      "stack_inuse_bytes": 655360,
+      "total_alloc_bytes": 43160688,
+      "mallocs": 27378,
+      "num_gc": 9,
+      "goroutines": 2,
+      "rss_bytes": 43237376,
+      "rss_available": true,
+      "footprint_bytes": 35635920,
+      "footprint_peak_bytes": 35635920,
+      "footprint_available": true
+    },
+    {
+      "phase": "driver_ready",
+      "heap_alloc_bytes": 45471496,
+      "heap_inuse_bytes": 46399488,
+      "heap_sys_bytes": 66387968,
+      "heap_objects": 11379,
+      "stack_inuse_bytes": 720896,
+      "total_alloc_bytes": 68810408,
+      "mallocs": 28341,
+      "num_gc": 11,
+      "goroutines": 2,
+      "rss_bytes": 70008832,
+      "rss_available": true,
+      "footprint_bytes": 61784784,
+      "footprint_peak_bytes": 61784784,
+      "footprint_available": true
+    },
+    {
+      "phase": "page_after_measurements",
+      "heap_alloc_bytes": 44172448,
+      "heap_inuse_bytes": 45080576,
+      "heap_sys_bytes": 91521024,
+      "heap_objects": 11436,
+      "stack_inuse_bytes": 753664,
+      "total_alloc_bytes": 252225608,
+      "mallocs": 230729,
+      "num_gc": 19,
+      "goroutines": 2,
+      "rss_bytes": 97435648,
+      "rss_available": true,
+      "footprint_bytes": 70124264,
+      "footprint_peak_bytes": 88965864,
+      "footprint_available": true
+    }
+  ],
+  "page_data": {
+    "message_retained_bytes": 408160,
+    "messages": 5000,
+    "terminal_scrollback": 5000,
+    "waveform_channels": 3,
+    "waveform_column_bytes": 6400000,
+    "waveform_points": 200000,
+    "window_height": 800,
+    "window_width": 1280
+  },
+  "paint_full_page": {
+    "frames": 60,
+    "timing_ms": {
+      "trials": 60,
+      "min_ms": 1.142583,
+      "median_ms": 1.234417,
+      "p95_ms": 1.914916,
+      "p99_ms": 2.257834,
+      "max_ms": 2.257834,
+      "mean_ms": 1.292054,
+      "total_ms": 77.523253
+    },
+    "bytes_per_frame": 293380,
+    "allocs_per_frame": 310,
+    "total_alloc_bytes": 17602856,
+    "total_mallocs": 18621
+  },
+  "paint_after_scroll_to_end": {
+    "frames": 60,
+    "timing_ms": {
+      "trials": 60,
+      "min_ms": 1.100208,
+      "median_ms": 1.225166,
+      "p95_ms": 2.204042,
+      "p99_ms": 2.516542,
+      "max_ms": 2.516542,
+      "mean_ms": 1.322754,
+      "total_ms": 79.36529
+    },
+    "bytes_per_frame": 294297,
+    "allocs_per_frame": 346,
+    "total_alloc_bytes": 17657864,
+    "total_mallocs": 20775
+  },
+  "message_scroll_frames": {
+    "steps": 240,
+    "delta_y_per_step": 48,
+    "timing_ms": {
+      "trials": 240,
+      "min_ms": 2.214958,
+      "median_ms": 2.431,
+      "p95_ms": 3.432625,
+      "p99_ms": 3.650708,
+      "max_ms": 3.873042,
+      "mean_ms": 2.560711,
+      "total_ms": 614.570656
+    },
+    "bytes_per_step": 587620,
+    "allocs_per_step": 656,
+    "start_row": 0,
+    "end_row": 480,
+    "max_scroll": 4970,
+    "visible_rows": 30,
+    "drawn_rows": 30
+  },
+  "notes": [
+    "In-process Viva app.Driver: page declaration + layout + Canvas recording on CPU; no GPU raster, no window, no real frame pacing.",
+    "The message pane is a Canvas virtual list; only the visible rows are formatted and drawn per frame.",
+    "The waveform pane reuses internal/waveform Buffer/Envelope (200k×3 ring, 5000-point window).",
+    "The terminal pane draws a snapshot of the 98x34 kernel with the 5000-line scrollback; Snapshot allocates a copy of the visible grid per frame.",
+    "Scroll frames include the wheel event handler and one full-page repaint (all three panes)."
+  ]
+}

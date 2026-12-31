@@ -1,0 +1,88 @@
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=macFUSE
+AXButton | title=missing value | desc=增箭头按钮 | value=missing value
+AXButton | title=missing value | desc=减箭头按钮 | value=missing value
+AXButton | title=missing value | desc=增页面按钮 | value=missing value
+AXButton | title=missing value | desc=减页面按钮 | value=missing value
+AXButton | title= | desc=搜索 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=隐私
+AXStaticText | title=missing value | desc=文本 | value=控制哪些App可访问你的数据、位置、相机和麦克风，以及管理安全保护。进一步了解…
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=允许以下来源的应用程序
+AXPopUpButton | title=missing value | desc=弹出式按钮 | value=App Store与已知开发者
+AXStaticText | title=missing value | desc=文本 | value=已阻止“KART.app”以保护Mac。
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=Apple无法验证“KART.app”是否包含可能危害Mac安全或泄漏隐私的恶意软件。
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=Mac可以通过对App和功能应用安全限制来降低数字威胁风险。此模式主要面对容易遇到高风险状况的人，例如记者、活动人士和公众人物。
+AXButton | title=missing value | desc=按钮 | value=missing value
+AXButton | title=missing value | desc=帮助 | value=missing value
+AXButton | title=missing value | desc=增箭头按钮 | value=missing value
+AXButton | title=missing value | desc=减箭头按钮 | value=missing value
+AXButton | title=missing value | desc=增页面按钮 | value=missing value
+AXButton | title=missing value | desc=减页面按钮 | value=missing value
+AXButton | title=missing value | desc=返回 | value=missing value
+AXButton | title=missing value | desc=前进 | value=missing value
+AXStaticText | title=missing value | desc=文本 | value=隐私与安全
+

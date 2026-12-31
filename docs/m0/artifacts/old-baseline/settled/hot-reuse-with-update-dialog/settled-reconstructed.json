@@ -1,0 +1,82 @@
+{
+  "label": "hot-default-reuse-cold2 (first run; settled.json lost, reconstructed from raw footprint files)",
+  "note": "nominal 15 s/30 s targets; memory samples completed around 22 s/36 s after window; OCR of idle-30.png contains '发现新版本'",
+  "samples": [
+    {
+      "target_s": 15,
+      "processes": [
+        {
+          "name": "gpu-54604",
+          "footprint_mb": 105.0,
+          "footprint_peak_mb": 132.0
+        },
+        {
+          "name": "main-54602",
+          "footprint_mb": 52.0,
+          "footprint_peak_mb": 54.0
+        },
+        {
+          "name": "other-54595",
+          "footprint_mb": 1.28,
+          "footprint_peak_mb": 1.28
+        },
+        {
+          "name": "other-54598",
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 14.0
+        },
+        {
+          "name": "renderer-54627",
+          "footprint_mb": 126.0,
+          "footprint_peak_mb": 126.0
+        },
+        {
+          "name": "utility-54605",
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 13.0
+        }
+      ],
+      "tree_footprint_mb": 310.28,
+      "tree_footprint_peak_mb": 340.28,
+      "ocr_has_update_dialog": false
+    },
+    {
+      "target_s": 30,
+      "processes": [
+        {
+          "name": "gpu-54604",
+          "footprint_mb": 61.0,
+          "footprint_peak_mb": 132.0
+        },
+        {
+          "name": "main-54602",
+          "footprint_mb": 50.0,
+          "footprint_peak_mb": 54.0
+        },
+        {
+          "name": "other-54595",
+          "footprint_mb": 1.28,
+          "footprint_peak_mb": 1.28
+        },
+        {
+          "name": "other-54598",
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 14.0
+        },
+        {
+          "name": "renderer-54627",
+          "footprint_mb": 78.0,
+          "footprint_peak_mb": 127.0
+        },
+        {
+          "name": "utility-54605",
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 13.0
+        }
+      ],
+      "tree_footprint_mb": 216.28,
+      "tree_footprint_peak_mb": 341.28,
+      "ocr_has_update_dialog": true
+    }
+  ]
+}

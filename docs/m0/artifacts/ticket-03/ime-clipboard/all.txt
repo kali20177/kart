@@ -1,0 +1,45 @@
+sh-3.2$ 你好
+sh-3.2$ echo PASTE-OK
+PASTE-OK
+sh-3.2$ rm -f /tmp/t03-ime/raw.txt; stty -echo -icanon min 1 time 0; echo RAW-READY; cat > /tmp/t03-ime/raw.txt
+RAW-READY
+Terminated: 15
+sh-3.2$ SANE-OK
+sh-3.2$ head -c 53 /tmp/t03-ime/raw.txt > /tmp/t03-ime/ime-raw-53bytes.bin; wc -c /tmp/t03-ime/ime-raw-53bytes.bin; cat /tmp/t03-ime/ime-raw-53bytes.bin; echo
+      53 /tmp/t03-ime/ime-raw-53bytes.bin
+nihao你好师姐你好你好师姐你好测试你好
+sh-3.2$ clear; printf 'KART复制测试 ABC 123
+> ' | tee /tmp/t03-ime/clip-source.txt
+KART复制测试 ABC 123
+sh-3.2$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

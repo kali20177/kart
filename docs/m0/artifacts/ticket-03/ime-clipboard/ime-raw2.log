@@ -1,0 +1,15 @@
+[20:04:26] == RAW2 start: 0 bytes ==
+[20:04:28] compose nihao: 0 bytes popups=1
+[20:04:29] Backspace in composition: 0 bytes popups=1
+[20:04:31] Left x2: 0 bytes popups=1
+[20:04:32] Right: 0 bytes popups=1
+[20:04:33] Up: 0 bytes popups=1
+[20:04:34] Down: 0 bytes popups=1
+[20:04:35] Esc cancels: 0 bytes popups=0
+[20:04:38] Enter commit: 5 bytes delta=5 hex=6e6968616f popups=0
+[20:04:40] Space first candidate: 11 bytes delta=6 hex=e4bda0e5a5bd
+[20:04:43] Digit 4 candidate: 17 bytes delta=6 hex=e697b6e88a82
+[20:04:46] Esc cancel ceshi: 17 bytes delta=0
+[20:04:48] Retry after Esc: 23 bytes delta=6 hex=e4bda0e5a5bd
+[20:04:48] raw2 hex: 6e6968616fe4bda0e5a5bde697b6e88a82e4bda0e5a5bd
+[20:04:48] raw2 text: [nihao你好时节你好]

@@ -1,0 +1,247 @@
+# CI matrix for the unsigned KART (Go + Viva) packages. Each job builds its
+# installer, runs the packaging script's structural checks, smoke-starts the
+# installed program on the target OS and uploads the installer + evidence.
+# SmartScreen, Gatekeeper's interactive "Open Anyway", Wayland and real serial
+# hardware still need the manual checks in docs/m0/ticket-07-platform-packaging.md.
+name: Native packages
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "native/**"
+      - "build/icon.png"
+      - "LICENSE"
+      - ".github/workflows/native-package.yml"
+  push:
+    branches: [master]
+    paths:
+      - "native/**"
+      - "build/icon.png"
+      - "LICENSE"
+      - ".github/workflows/native-package.yml"
+
+concurrency:
+  group: native-package-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned, like the Viva tool in go.mod: bump deliberately and re-verify the
+  # packages on all three targets. `go version` in ticket 07 was go1.27.5.
+  GO_VERSION: "1.27.5"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  metadata:
+    name: 打包元数据与助手自检（Ubuntu）
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # viva.toml metadata + icon tests, packaging.py self-test, bash -n, py_compile.
+      - name: Packaging checks
+        run: scripts/test-packaging.sh
+      - name: go vet
+        run: go vet ./...
+      - name: go tool viva vet
+        run: go tool viva vet ./...
+
+  macos-dmg:
+    name: macOS arm64 DMG（未签名）
+    needs: metadata
+    # macos-15 is an Apple Silicon runner. Requires the macOS 12+ arm64 target;
+    # do not substitute an Intel runner (`--target darwin` defaults to arm64,
+    # but the package scripts refuse a non-arm64 host).
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Builds KART.app with viva, injects LICENSE/THIRD_PARTY_NOTICES.md,
+      # builds the DMG with hdiutil, mounts it, copies KART.app to a path with
+      # spaces and Chinese characters, and requires an on-screen window for
+      # both the default and CPU-raster renderer.
+      - name: Build and verify unsigned DMG
+        run: scripts/package-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-macos-arm64-dmg
+          path: |
+            native/build/packages/*.dmg
+            native/build/packages/evidence/*
+          if-no-files-found: error
+
+  linux-deb:
+    name: Ubuntu ${{ matrix.ubuntu }} amd64 deb（未签名）
+    needs: metadata
+    strategy:
+      fail-fast: false
+      # One job per Ubuntu release the spec targets. If GitHub has not yet
+      # published the ubuntu-26.04 hosted image, replace that include with an
+      # `ubuntu:26.04` container job on ubuntu-24.04 (this workflow is a draft).
+      matrix:
+        include:
+          - ubuntu: "22.04"
+            runner: ubuntu-22.04
+          - ubuntu: "24.04"
+            runner: ubuntu-24.04
+          - ubuntu: "26.04"
+            runner: ubuntu-26.04
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Builds the amd64 program with viva, injects the licence/notices into
+      # the .deb and verifies archive, control fields and md5sums.
+      - name: Build and verify unsigned deb
+        run: scripts/package-linux.sh
+      # Installs the deb and starts it under Xvfb (X11). xdotool must see a
+      # visible KART window; a second timeout run checks it stays alive.
+      # Wayland, a real desktop, file dialogs and the IME still need the manual
+      # checks in docs/m0/ticket-07-platform-packaging.md.
+      - name: Install and smoke-start under Xvfb (X11)
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xdotool x11-utils
+          sudo apt-get install -y ./build/packages/kart_0.1.0_amd64.deb
+          dpkg -s kart
+          dpkg -L kart
+          set +e
+          xvfb-run -a -s "-screen 0 1280x800x24" bash -c '
+            kart > /tmp/kart-x11.log 2>&1 &
+            pid=$!
+            sleep 6
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "kart exited early"; cat /tmp/kart-x11.log; exit 1
+            fi
+            xdotool search --onlyvisible --name KART
+            xwininfo -root -tree
+            kill "$pid"
+          ' 2>&1 | tee build/packages/evidence/linux-x11-smoke.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "kart X11 smoke exited $status"
+          test "$status" -eq 0
+          set +e
+          timeout 10s xvfb-run -a kart > build/packages/evidence/linux-xvfb-timeout.log 2>&1
+          tstatus=$?
+          set -e
+          echo "kart under Xvfb exited $tstatus (124 = still running at timeout)"
+          test "$tstatus" -eq 124
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-ubuntu-${{ matrix.ubuntu }}-amd64-deb
+          path: |
+            native/build/packages/*.deb
+            native/build/packages/evidence/*
+          if-no-files-found: error
+
+  windows-nsis:
+    name: Windows x64 NSIS（未签名）
+    needs: metadata
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install NSIS (makensis)
+        run: choco install nsis -y --no-progress
+      - name: Put makensis on PATH
+        run: echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+      # Ships LICENSE.txt and THIRD_PARTY_NOTICES.md beside kart.exe through
+      # viva's --file option (Windows installs are the only place it exists).
+      - name: Build unsigned NSIS installer
+        run: scripts/package-windows.sh
+      # Silent per-user install, launch the installed program, require it to
+      # stay alive, try a screenshot, then silently uninstall. SmartScreen is
+      # interactive and stays a manual check.
+      - name: Install, smoke-start and uninstall NSIS package
+        shell: pwsh
+        working-directory: native
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = 'build/packages/evidence/windows-smoke.txt'
+          function Log($message) { $message | Tee-Object -FilePath $evidence -Append }
+          $installer = Get-ChildItem 'build/packages/kart-*-windows-amd64-setup.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'NSIS installer not found' }
+          Log "installer=$($installer.FullName) bytes=$($installer.Length) sha256=$((Get-FileHash $installer.FullName -Algorithm SHA256).Hash)"
+          $install = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
+          Log "installer exit=$($install.ExitCode)"
+          if ($install.ExitCode -ne 0) { throw "installer failed: $($install.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\KART\kart.exe'
+          if (-not (Test-Path $exe)) {
+            $found = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs') -Filter 'kart.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $exe = $found.FullName } else { throw "kart.exe not found under $env:LOCALAPPDATA\Programs" }
+          }
+          Log "installed exe=$exe bytes=$((Get-Item $exe).Length)"
+          $app = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 6
+          $app.Refresh()
+          Log "app pid=$($app.Id) hasExited=$($app.HasExited) mainWindowHandle=$($app.MainWindowHandle) title='$($app.MainWindowTitle)'"
+          if ($app.HasExited) { throw "kart exited early with code $($app.ExitCode)" }
+          try {
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            $bmp.Save((Join-Path (Get-Location) 'build/packages/evidence/windows-smoke.png'))
+            $g.Dispose(); $bmp.Dispose()
+            Log 'screenshot=saved'
+          } catch { Log "screenshot unavailable: $($_.Exception.Message)" }
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 1
+          $uninstaller = Join-Path (Split-Path $exe) 'Uninstall.exe'
+          if (Test-Path $uninstaller) {
+            $uninstall = Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait -PassThru
+            Log "uninstaller exit=$($uninstall.ExitCode)"
+          }
+          Start-Sleep -Seconds 2
+          Log "exe still present=$([bool](Test-Path $exe))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-windows-x64-nsis
+          path: |
+            native/build/packages/*.exe
+            native/build/packages/evidence/*
+          if-no-files-found: error

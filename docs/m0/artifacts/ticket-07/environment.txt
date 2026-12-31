@@ -1,0 +1,41 @@
+== host ==
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+Darwin kali-mufasadeMac-mini.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8112 arm64
+
+== toolchain ==
+go version go1.27.5 darwin/arm64
+viva v0.7.3 (go1.27.5 darwin/arm64)
+
+== viva doctor ==
+  ok    viva       v0.7.3 (go1.27.5 darwin/arm64)
+  ok    go         go1.27.5 (/opt/homebrew/Cellar/go/1.27.5/libexec/bin/go)
+  ok    xcode      /Library/Developer/CommandLineTools
+  ok    clang      /opt/homebrew/opt/llvm/bin/clang
+  ok    hdiutil    /usr/bin/hdiutil
+  ok    codesign   /usr/bin/codesign
+  note  makensis   not found; only needed for viva package --target windows (NSIS installer)
+                   install NSIS (Linux: apt install nsis; Windows: winget install NSIS.NSIS); the Homebrew build on Apple Silicon crashes
+  note  osslsigncode not found; only needed for signing a Windows program or installer off Windows
+                   install osslsigncode
+  ok    viva.toml  valid
+  ok    viva lib   v0.7.3 (this command is v0.7.3)
+
+Everything viva needs is here.
+
+== tools on PATH (expected absent on this Mac: makensis, dpkg-deb, zenity, kdialog, notify-send) ==
+makensis     (absent)
+dpkg-deb     (absent)
+zenity       (absent)
+kdialog      (absent)
+notify-send  (absent)
+xvfb-run     (absent)
+docker       (absent)
+podman       (absent)
+
+== Gatekeeper ==
+assessments enabled
+
+== absence of Windows/Linux GUI hosts ==
+no Windows or Linux machine, VM image or container runtime was used; qemu-system-x86_64 exists but no guest image is provisioned (see ticket 07 doc).

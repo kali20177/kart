@@ -1,0 +1,34 @@
+======================================================================
+Python [54598]: 64-bit    Footprint: 13 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+5696 KB        0 B        96 KB          9    Malloc Small
+5312 KB        0 B          0 B         11    Untagged
+ 980 KB      16 KB          0 B        293    __DATA
+ 480 KB        0 B          0 B          9    Malloc Metadata
+ 303 KB        0 B          0 B        309    __DATA_DIRTY
+ 288 KB      48 KB          0 B        322    __DATA_CONST
+ 272 KB        0 B          0 B          1    page table
+ 144 KB        0 B          0 B          1    Malloc Tiny
+  81 KB        0 B          0 B       1084    unused dyld shared cache area
+  64 KB        0 B          0 B          2    Stack
+  64 KB        0 B          0 B          4    __TPRO_CONST
+  37 KB        0 B          0 B          1    __OBJC_RW
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+ 6496 B        0 B          0 B        128    __AUTH
+    0 B    2560 KB          0 B        388    __TEXT
+    0 B        0 B          0 B        305    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B         21    __LINKEDIT
+    0 B        0 B          0 B          1    mapped file
+    ---        ---          ---        ---    ---
+  13 MB    2624 KB        96 KB       2895    TOTAL
+
+Auxiliary data:
+    phys_footprint: 13 MB
+    phys_footprint_peak: 14 MB
+

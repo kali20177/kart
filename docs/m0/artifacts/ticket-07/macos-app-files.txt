@@ -1,0 +1,5 @@
+./Contents/Info.plist
+./Contents/MacOS/kart
+./Contents/Resources/AppIcon.icns
+./Contents/Resources/LICENSE
+./Contents/Resources/THIRD_PARTY_NOTICES.md

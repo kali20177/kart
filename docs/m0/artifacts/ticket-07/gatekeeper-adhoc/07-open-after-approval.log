@@ -1,0 +1,18 @@
+== open -n after Open Anyway approval, 2026-12-31 21:32:58 CST ==
+open exit=0
+--- KART procs ---
+33705 S      0.0       02:46 /private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/AppTranslocation/858D8424-77F7-486F-9824-D606F0620C37/d/KART.app/Contents/MacOS/kart
+35326 S      0.0       00:04 /private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/AppTranslocation/858D8424-77F7-486F-9824-D606F0620C37/d/KART.app/Contents/MacOS/kart
+--- KART windows ---
+owner=KART pid=35326 wid=2803 name=KART layer=0 onscreen=1 bounds=["Width": 720, "X": 600, "Height": 592, "Y": 145]
+owner=KART pid=33705 wid=2796 name= layer=0 onscreen=0 bounds=["Width": 500, "X": 0, "Height": 500, "Y": 580]
+owner=KART pid=35326 wid=2802 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=33705 wid=2794 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=35326 wid=2800 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=35326 wid=2804 name= layer=0 onscreen=0 bounds=["Width": 500, "X": 0, "Height": 500, "Y": 580]
+owner=KART pid=35326 wid=2801 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=35326 wid=2799 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=33705 wid=2795 name=KART layer=0 onscreen=1 bounds=["Width": 720, "X": 600, "Height": 592, "Y": 145]
+owner=KART pid=33705 wid=2793 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=33705 wid=2792 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]
+owner=KART pid=33705 wid=2791 name= layer=0 onscreen=0 bounds=["Width": 1920, "X": 0, "Height": 30, "Y": 0]

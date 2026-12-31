@@ -1,0 +1,23 @@
+== file ==
+/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/tmp.xE2g4zsk5x/kart-linux: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, stripped
+
+== go version -m (build settings) ==
+	path	github.com/kali20177/kart/native/cmd/kart
+	mod	github.com/kali20177/kart/native	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+
+== dynamic NEEDED (llvm-readelf -d) ==
+  0x0000000000000001 (NEEDED)   Shared library: [libdl.so.2]
+  0x0000000000000001 (NEEDED)   Shared library: [libpthread.so.0]
+  0x0000000000000001 (NEEDED)   Shared library: [libc.so.6]
+
+== GLIBC_ versioned symbols in strings ==
+(none listed above means no versioned GLIBC_ symbol names were found)

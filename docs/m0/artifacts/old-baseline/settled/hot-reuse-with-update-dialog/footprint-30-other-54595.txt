@@ -1,0 +1,33 @@
+======================================================================
+bash [54595]: 64-bit    Footprint: 1312 KB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 384 KB        0 B          0 B          9    Malloc Metadata
+ 208 KB        0 B          0 B          1    page table
+ 208 KB        0 B          0 B          4    Malloc Small
+ 117 KB        0 B          0 B         72    __DATA_DIRTY
+ 104 KB        0 B          0 B        215    unused dyld shared cache area
+  77 KB        0 B          0 B         34    __DATA
+  64 KB        0 B          0 B          1    Malloc Tiny
+  48 KB        0 B          0 B          3    Untagged
+  32 KB        0 B          0 B          2    Stack
+  21 KB        0 B          0 B          1    __OBJC_RW
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          4    __TPRO_CONST
+  328 B        0 B          0 B         12    __AUTH
+    0 B        0 B          0 B         41    __AUTH_CONST
+    0 B        0 B          0 B         84    __TEXT
+    0 B        0 B          0 B         40    __DATA_CONST
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          2    __LINKEDIT
+    0 B        0 B          0 B          1    mapped file
+    ---        ---          ---        ---    ---
+1312 KB        0 B          0 B        531    TOTAL
+
+Auxiliary data:
+    phys_footprint: 1312 KB
+    phys_footprint_peak: 1312 KB
+

@@ -1,0 +1,140 @@
+{
+  "probe": "messages_5000",
+  "env": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_version": "go1.27.5",
+    "num_cpu": 8,
+    "gomaxprocs": 8,
+    "started_at": "2026-12-31T20:36:07.267742+08:00"
+  },
+  "workload": {
+    "capacity": 5000,
+    "messages": 5000,
+    "retained_bytes": 408160,
+    "evicted_messages": 0,
+    "evicted_bytes": 0,
+    "typical_message_bytes": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "long_frame_index": 2500,
+    "long_frame_raw_bytes": 8192,
+    "long_frame_preview_bytes": 512
+  },
+  "memory": [
+    {
+      "phase": "baseline_after_ops",
+      "heap_alloc_bytes": 293416,
+      "heap_inuse_bytes": 802816,
+      "heap_sys_bytes": 7897088,
+      "heap_objects": 753,
+      "stack_inuse_bytes": 491520,
+      "total_alloc_bytes": 58605152,
+      "mallocs": 744441,
+      "num_gc": 21,
+      "goroutines": 1,
+      "rss_bytes": 18497536,
+      "rss_available": true,
+      "footprint_bytes": 11223736,
+      "footprint_peak_bytes": 11223736,
+      "footprint_available": true
+    },
+    {
+      "phase": "messages_5000",
+      "heap_alloc_bytes": 950328,
+      "heap_inuse_bytes": 1466368,
+      "heap_sys_bytes": 7831552,
+      "heap_objects": 5766,
+      "stack_inuse_bytes": 557056,
+      "total_alloc_bytes": 59495480,
+      "mallocs": 759500,
+      "num_gc": 23,
+      "goroutines": 1,
+      "rss_bytes": 18513920,
+      "rss_available": true,
+      "footprint_bytes": 11223736,
+      "footprint_peak_bytes": 11223736,
+      "footprint_available": true
+    }
+  ],
+  "operations": {
+    "append_5000_messages": {
+      "trials": 7,
+      "min_ms": 0.823166,
+      "median_ms": 0.926,
+      "p95_ms": 1.257708,
+      "p99_ms": 1.257708,
+      "max_ms": 1.257708,
+      "mean_ms": 0.952011,
+      "total_ms": 6.664083
+    },
+    "ascii_view_long_8192b": {
+      "trials": 20,
+      "min_ms": 0.004042,
+      "median_ms": 0.004625,
+      "p95_ms": 0.044834,
+      "p99_ms": 0.044834,
+      "max_ms": 0.044834,
+      "mean_ms": 0.011889,
+      "total_ms": 0.237792
+    },
+    "clear_ring_5000": {
+      "trials": 20,
+      "min_ms": 0.001583,
+      "median_ms": 0.00175,
+      "p95_ms": 0.002584,
+      "p99_ms": 0.002584,
+      "max_ms": 0.002584,
+      "mean_ms": 0.001823,
+      "total_ms": 0.03646
+    },
+    "hex_view_long_8192b": {
+      "trials": 20,
+      "min_ms": 0.009167,
+      "median_ms": 0.00975,
+      "p95_ms": 0.013458,
+      "p99_ms": 0.013458,
+      "max_ms": 0.013458,
+      "mean_ms": 0.01026,
+      "total_ms": 0.205209
+    },
+    "search_bytes_one_match": {
+      "trials": 20,
+      "min_ms": 0.123333,
+      "median_ms": 0.138458,
+      "p95_ms": 0.550083,
+      "p99_ms": 0.550083,
+      "max_ms": 0.550083,
+      "mean_ms": 0.202841,
+      "total_ms": 4.056832
+    },
+    "search_text_all_5000": {
+      "trials": 20,
+      "min_ms": 0.638791,
+      "median_ms": 0.762209,
+      "p95_ms": 1.573,
+      "p99_ms": 1.573,
+      "max_ms": 1.573,
+      "mean_ms": 0.808968,
+      "total_ms": 16.179374
+    },
+    "search_text_one_match": {
+      "trials": 20,
+      "min_ms": 0.800209,
+      "median_ms": 0.895,
+      "p95_ms": 1.74825,
+      "p99_ms": 1.74825,
+      "max_ms": 1.74825,
+      "mean_ms": 0.962427,
+      "total_ms": 19.248543
+    }
+  },
+  "search_counts": {
+    "search_bytes_one_match": 1,
+    "search_text_all_5000": 5000,
+    "search_text_one_match": 1
+  }
+}

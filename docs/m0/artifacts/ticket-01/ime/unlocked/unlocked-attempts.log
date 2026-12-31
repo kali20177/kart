@@ -1,0 +1,500 @@
+# Ticket 01 real-IME verification — unlocked attempt — 2026-12-31 19:23:53 CST
+# worktree /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-ime2 branch go-viva-ime2 HEAD 861f4975f12df5559569ddf3174cba46390fc599
+
+## 0. Baseline
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+go version go1.27.5 darwin/arm64
+-- session dict --
+CGSSessionUniqueSessionUUID = 4EC30C15-B9C0-4CC5-9532-A3BBA96B8BD3
+kCGSSessionAuditIDKey = 100020
+kCGSSessionGroupIDKey = 20
+kCGSSessionLoginwindowSafeLogin = 0
+kCGSSessionOnConsoleKey = 1
+kCGSSessionSystemSafeBoot = 0
+kCGSSessionUserIDKey = 501
+kCGSSessionUserNameKey = kali
+kCGSessionLoginDoneKey = 1
+kCGSessionLongUserNameKey = kali_mufasa
+kSCSecuritySessionID = 100020
+-- frontmost app --
+Google Chrome
+-- selected input sources --
+(
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        "Input Mode" = "com.apple.inputmethod.SCIM.ITABC";
+        InputSourceKind = "Input Mode";
+    }
+)
+-- enabled input sources --
+(
+        {
+        InputSourceKind = "Keyboard Layout";
+        "KeyboardLayout ID" = 252;
+        "KeyboardLayout Name" = ABC;
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        "Input Mode" = "com.apple.inputmethod.SCIM.ITABC";
+        InputSourceKind = "Input Mode";
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        InputSourceKind = "Keyboard Input Method";
+    },
+        {
+        "Bundle ID" = "com.apple.CharacterPaletteIM";
+        InputSourceKind = "Non Keyboard Input Method";
+    },
+        {
+        "Bundle ID" = "com.apple.inputmethod.ironwood";
+        InputSourceKind = "Non Keyboard Input Method";
+    }
+)
+-- TIS current --
+com.apple.inputmethod.SCIM.ITABC
+owner=kart pid=46462 name= id=2571 layer=0 onscreen=0 bounds=["X": 0, "Y": 580, "Width": 500, "Height": 500]
+owner=kart pid=46462 name= id=2569 layer=0 onscreen=0 bounds=["X": 0, "Y": 0, "Width": 1920, "Height": 30]
+owner=kart pid=46462 name= id=2570 layer=0 onscreen=0 bounds=["X": 0, "Y": 0, "Width": 1920, "Height": 30]
+owner=kart pid=46462 name= id=2568 layer=0 onscreen=0 bounds=["X": 0, "Y": 0, "Width": 1920, "Height": 30]
+owner=kart pid=46462 name= id=2567 layer=0 onscreen=0 bounds=["X": 0, "Y": 0, "Width": 1920, "Height": 30]
+owner=kart pid=46462 name=KART id=2566 layer=0 onscreen=1 bounds=["X": 600, "Y": 145, "Width": 720, "Height": 592]
+100:104: execution error: “System Events”遇到一个错误：不能获得“application process 1 whose unix id = 46461”。无效的索引。 (-1719)
+name=kart windows=1 uiElements=2
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=KART
+
+bash: line 113: /tmp/kart-ime/ev: No such file or directory
+frontmost: kart pid=46462 bundle=nil
+textfield desc=输入消息 value=[missing value] focused=false pos=624390 size=44032
+textfield desc=备注 value=[missing value] focused=false pos=624478 size=44032
+focused element: AXWindow desc=standard window
+
+textfield desc=输入消息 value=[] focused=true
+textfield desc=备注 value=[] focused=false
+focused element: AXTextField desc=输入消息 value=[missing value]
+
+
+## 1. Composition test: type 'nihao' in 输入消息
+time: 19:25:57 CST
+-- input source before typing --
+com.apple.inputmethod.SCIM.ITABC
+focused: AXTextField desc=输入消息 value=[ni hao]
+
+
+## 2. Confirm first candidate with Space
+time: 19:26:16 CST
+-- AX during composition (before Space) --
+249:250: syntax error: 不能将“line”设置为“r”。不允许进行访问。 (-10003)
+-- AX after Space --
+249:250: syntax error: 不能将“line”设置为“r”。不允许进行访问。 (-10003)
+-- AX after Space (fixed reader) --
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息 value=[你好]
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=[KART]
+
+
+## 3. Click 发送 after confirming 你好
+time: 19:26:41 CST
+click target: global (652,450) = 发送 button
+-- AX after click 发送 --
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息 value=[你好]
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=[KART]
+
+-- frontmost --
+frontmost: kart pid=46462 bundle=nil
+
+## 4. Esc cancels composition (existing committed value 你好)
+time: 19:26:57 CST
+click 输入消息 near right edge (1050,406) to focus at end of 你好
+-- AX during second composition (before Esc) --
+AXList desc=列表 title=列表
+AXButton desc=你好 title=你好
+AXButton desc=👋 title=👋
+AXButton desc=你好吗 title=你好吗
+AXButton desc=你号 title=你号
+AXButton desc=你 title=你
+AXButton desc=你哈 title=你哈
+AXButton desc=尼 title=尼
+AXButton desc=泥 title=泥
+AXButton desc=腻 title=腻
+AXButton desc=妮 title=妮
+AXButton desc=拟 title=拟
+AXButton desc=逆 title=逆
+AXButton desc=倪 title=倪
+AXButton desc=祢 title=祢
+AXButton desc=霓 title=霓
+AXButton desc=昵 title=昵
+AXButton desc=匿 title=匿
+AXButton desc=尼哈 title=尼哈
+AXButton desc=伱 title=伱
+AXButton desc=呢 title=呢
+AXButton desc=溺 title=溺
+AXButton desc=猊 title=猊
+AXButton desc=铌 title=铌
+AXButton desc=睨 title=睨
+AXButton desc=坭 title=坭
+AXButton desc=鲵 title=鲵
+AXButton desc=怩 title=怩
+AXButton desc=伲 title=伲
+AXButton desc=旎 title=旎
+AXButton desc=𫐐 title=𫐐
+AXButton desc=𫠜 title=𫠜
+AXButton desc=𨺙 title=𨺙
+AXButton desc=妳 title=妳
+AXButton desc=兒 title=兒
+AXButton desc=擬 title=擬
+AXButton desc=彌 title=彌
+AXButton desc=膩 title=膩
+AXButton desc=暱 title=暱
+AXButton desc=瀰 title=瀰
+AXButton desc=濘 title=濘
+AXButton desc=隬 title=隬
+AXButton desc=禰 title=禰
+AXButton desc=蛪 title=蛪
+AXButton desc=濔 title=濔
+AXButton desc=晲 title=晲
+AXButton desc=嬭 title=嬭
+AXButton desc=婗 title=婗
+AXButton desc=柅 title=柅
+AXButton desc=鈮 title=鈮
+AXButton desc=馜 title=馜
+AXButton desc=麑 title=麑
+AXButton desc=堄 title=堄
+AXButton desc=鑈 title=鑈
+AXButton desc=苨 title=苨
+AXButton desc=觬 title=觬
+AXButton desc=齯 title=齯
+AXButton desc=淣 title=淣
+AXButton desc=郳 title=郳
+AXButton desc=惄 title=惄
+AXButton desc=嫟 title=嫟
+AXButton desc=蜺 title=蜺
+AXButton desc=儗 title=儗
+AXButton desc=縌 title=縌
+AXButton desc=秜 title=秜
+AXButton desc=輗 title=輗
+AXButton desc=檷 title=檷
+AXButton desc=鯢 title=鯢
+AXButton desc=譺 title=譺
+AXButton desc=抳 title=抳
+AXButton desc=迡 title=迡
+AXButton desc=臡 title=臡
+AXButton desc=狔 title=狔
+AXButton desc=誽 title=誽
+AXButton desc=屔 title=屔
+AXButton desc=跜 title=跜
+AXButton desc=掜 title=掜
+AXButton desc=薿 title=薿
+AXButton desc=灄 title=灄
+AXButton desc=氼 title=氼
+AXButton desc=児 title=児
+AXButton desc=胒 title=胒
+AXButton desc=眤 title=眤
+AXButton desc=埿 title=埿
+AXButton desc=棿 title=棿
+AXButton desc=孴 title=孴
+AXButton desc=腝 title=腝
+AXButton desc=貎 title=貎
+AXButton desc=儞 title=儞
+AXButton desc=懝 title=懝
+AXButton desc=嬺 title=嬺
+AXButton desc=聻 title=聻
+AXButton desc=孨 title=孨
+AXButton desc=抐 title=抐
+AXButton desc=籾 title=籾
+AXButton desc=蚭 title=蚭
+AXButton desc=袮 title=袮
+AXButton desc=㞾 title=㞾
+AXButton desc=䁥 title=䁥
+AXButton desc=䛏 title=䛏
+AXButton desc=𪙛 title=𪙛
+AXButton desc=㩘 title=㩘
+AXButton desc=㠜 title=㠜
+AXButton desc=痆 title=痆
+AXButton desc=䕥 title=䕥
+AXButton desc=㘈 title=㘈
+AXButton desc=鉨 title=鉨
+AXButton desc=㲻 title=㲻
+AXButton desc=㚷 title=㚷
+AXButton desc=䘦 title=䘦
+AXButton desc=䦵 title=䦵
+AXButton desc=㮏 title=㮏
+AXButton desc=䝚 title=䝚
+AXButton desc=䘌 title=䘌
+AXButton desc=㵫 title=㵫
+AXButton desc=䘽 title=䘽
+AXButton desc=㥾 title=㥾
+AXButton desc=㮞 title=㮞
+AXButton desc=㪒 title=㪒
+AXButton desc=㳽 title=㳽
+AXButton desc=䵑 title=䵑
+AXButton desc=镾 title=镾
+AXButton desc=㫉 title=㫉
+AXButton desc=䵒 title=䵒
+AXButton desc=屰 title=屰
+AXButton desc=㦐 title=㦐
+AXButton desc=愵 title=愵
+
+-- AX after Esc --
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息 value=[你好]
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=[KART]
+
+
+## 5. Focus switch during composition: 输入消息 -> 备注
+time: 19:28:03 CST
+-- AX before composing shijie --
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息 value=[你好]
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=[KART]
+
+-- AX during composition shijie (before clicking 备注) --
+AXList desc=列表 title=列表
+AXButton desc=世界 title=世界
+AXButton desc=☄️ title=☄️
+AXButton desc=时节 title=时节
+AXButton desc=师姐 title=师姐
+AXButton desc=磔 title=磔
+AXButton desc=十届 title=十届
+AXButton desc=使节 title=使节
+-- onscreen windows while candidate window shown --
+owner=kart pid=46462 name=KART layer=0 bounds=["Y": 145, "Height": 592, "Width": 720, "X": 600]
+owner=Google Chrome pid=1236 name=“坟头应援VS读史怀古：年轻人把古人追…谦！_哔哩哔哩_bilibili”🔊 layer=0 bounds=["Y": 30, "Height": 1050, "Width": 1920, "X": 0]
+owner=DeepSeek Harness pid=27254 name=Implement ticks in go-viva worktree — DeepSeek Harness layer=0 bounds=["Y": 30, "Height": 1050, "Width": 1920, "X": 0]
+owner=Winc pid=68932 name=go-viva — kart layer=0 bounds=["Y": 30, "Height": 1050, "Width": 1920, "X": 0]
+owner=WorkBuddy pid=7176 name=WorkBuddy layer=0 bounds=["Y": 30, "Height": 1050, "Width": 1920, "X": 0]
+owner=Sublime Text pid=3341 name=/Applications/DeepSeek Harness.app/Contents/Resour layer=0 bounds=["Y": 592, "Height": 600, "Width": 1076, "X": 882]
+owner=Orca pid=28729 name=Orca layer=0 bounds=["Y": 30, "Height": 1050, "Width": 1920, "X": 0]
+owner=豆包输入法 pid=75368 name= layer=0 bounds=["Y": 270, "Height": 570, "Width": 714, "X": 603]
+owner=Clash Verge pid=929 name=Clash Verge layer=0 bounds=["Y": 229, "Height": 700, "Width": 940, "X": 496]
+-- AX after clicking 备注 --
+AXButton desc=切换主题
+AXButton desc=切换字体
+AXTextField desc=输入消息 value=[你好shi jie]
+AXButton desc=发送
+AXTextField desc=备注
+AXButton desc=close button
+AXButton desc=full screen button
+AXGroup desc=group
+AXButton desc=minimize button
+AXStaticText desc=text value=[KART]
+
+textfield desc=输入消息 value=[你好shi jie] focused=false
+textfield desc=备注 value=[] focused=true
+static=[KART]
+focused: AXTextField desc=备注 value=[]
+
+
+## 5b. Composition continues in 备注 after focus switch
+time: 19:30:54 CST
+-- AX while composing in 备注 --
+focused: AXTextField desc=备注 value=[ni hao]
+
+-- AX after confirming 你好 in 备注 --
+textfield desc=输入消息 value=[你好shi jie] focused=false
+textfield desc=备注 value=[你好] focused=true
+static=[KART]
+focused: AXTextField desc=备注 value=[你好]
+
+
+## 5c. Switch back to 输入消息 and continue composing (ceshi)
+time: 19:31:17 CST
+click 输入消息 near right edge (1050,406)
+-- AX while composing ceshi in 输入消息 --
+focused: AXTextField desc=输入消息 value=[你好shi jiece shi]
+
+-- AX after confirm ceshi --
+textfield desc=输入消息 value=[你好shi jie测试] focused=true
+textfield desc=备注 value=[你好] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试]
+
+
+## 6. Tab during composition in 输入消息
+time: 19:31:32 CST
+-- AX while composing (before Tab) --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni hao]
+
+-- AX after Tab --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试nī hao]
+
+
+## 6b. Esc cancels composition after Tab changed candidates; then Tab without composition
+time: 19:31:54 CST
+-- AX after Esc (following Tab) --
+textfield desc=输入消息 value=[你好shi jie测试] focused=true
+textfield desc=备注 value=[你好] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试]
+
+-- AX after Tab without composition --
+textfield desc=输入消息 value=[你好shi jie测试] focused=false
+textfield desc=备注 value=[你好] focused=false
+static=[KART]
+focused: AXButton desc=发送 value=[]
+
+
+## 7. Click 发送 during composition (real IME)
+time: 19:32:07 CST
+click 输入消息 near right edge (1050,406); type nihao; click 发送 (652,450)
+-- AX before clicking 发送 --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni hao]
+
+-- AX after first 发送 click --
+textfield desc=输入消息 value=[你好shi jie测试ni hao] focused=false
+textfield desc=备注 value=[你好] focused=false
+static=[KART]
+focused: AXButton desc=发送 value=[]
+
+-- frontmost --
+frontmost: kart pid=46462 bundle=nil
+
+## 8. Number-key candidate selection in 备注: nihao -> '3'
+time: 19:32:39 CST
+click 备注 (844,494); type nihao
+-- AX after digit 3 selection --
+textfield desc=输入消息 value=[你好shi jie测试ni hao] focused=false
+textfield desc=备注 value=[你好你好吗] focused=true
+static=[KART]
+focused: AXTextField desc=备注 value=[你好你好吗]
+
+
+## 9. Backspace during composition in 输入消息
+time: 19:33:00 CST
+click 输入消息 near right edge (1050,406); type nihao; press backspace once
+-- AX while composing before Backspace --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haoni hao]
+
+-- AX after one Backspace --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haoni ha]
+
+-- AX after Esc --
+textfield desc=输入消息 value=[你好shi jie测试ni hao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni hao]
+
+
+## 10. Enter during composition
+time: 19:33:21 CST
+-- AX after Enter during composition --
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+
+## 11. Arrow keys during composition
+time: 19:33:24 CST
+-- AX before arrow --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihaoni hao]
+
+-- AX after two Left arrows --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihaoni hao]
+
+-- AX after Esc --
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+
+## 12. Modifier/shortcut probes with 输入消息 focused (no composition)
+time: 19:33:51 CST
+-- Shift+A --
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihaoA]
+
+-- Ctrl+A (macOS text binding: move to line start) --
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+-- Cmd+A (select all) --
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+-- after Right arrow to collapse selection --
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+
+## 13. Candidate window probe while composing (all onscreen windows, layers sorted)
+time: 19:34:25 CST
+owner=Window Server pid=420 name=StatusIndicator layer=2147483630 alpha=1.0 bounds=["Y": 1, "Height": 28, "Width": 28, "X": 1896]
+owner=Window Server pid=420 name=StatusIndicator layer=2147483630 alpha=1.0 bounds=["Y": 1, "Height": 28, "Width": 28, "X": 1896]
+owner=Window Server pid=420 name=Menubar layer=24 alpha=1.0 bounds=["Y": 0, "Height": 30, "Width": 1920, "X": 0]
+owner=通知中心 pid=825 name=Notification Center layer=23 alpha=1.0 bounds=["Y": 0, "Height": 1080, "Width": 1920, "X": 0]
+owner=kart pid=46462 name= layer=20 alpha=1.0 bounds=["Y": 422, "Height": 28, "Width": 397, "X": 790]
+owner=Electron pid=27506 name=阿斯拉达 layer=3 alpha=1.0 bounds=["Y": 252, "Height": 950, "Width": 440, "X": 1590]
+owner=kart pid=46462 name=KART layer=0 alpha=1.0 bounds=["Y": 145, "Height": 592, "Width": 720, "X": 600]
+owner=豆包输入法 pid=75368 name= layer=0 alpha=1.0 bounds=["Y": 270, "Height": 570, "Width": 714, "X": 603]
+textfield desc=输入消息 value=[你好shi jie测试ni haonihao] focused=true
+textfield desc=备注 value=[你好你好吗] focused=false
+static=[KART]
+focused: AXTextField desc=输入消息 value=[你好shi jie测试ni haonihao]
+
+
+## 14. Cleanup
+time: 19:35:36 CST
+kill KART pid=46462
+select com.apple.keylayout.ABC status=0
+current=com.apple.keylayout.ABC
+-- AppleSelectedInputSources after restore --
+(
+        {
+        InputSourceKind = "Keyboard Layout";
+        "KeyboardLayout ID" = 252;
+        "KeyboardLayout Name" = ABC;
+    }
+)
+original frontmost at baseline: Google Chrome pid=1236
+activate=true active=true bundle=com.google.Chrome
+frontmost: Google Chrome pid=1236 bundle=com.google.Chrome
+final session lock check:
+unlocked (key absent)

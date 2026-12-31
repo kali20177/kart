@@ -1,0 +1,1 @@
+launched=yes pid=65615 command=/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/AppTranslocation/44C2677C-CA7E-4CDF-B6C1-6CC0C8EBE20E/d/KART.app/Contents/MacOS/kart

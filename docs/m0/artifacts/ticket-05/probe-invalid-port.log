@@ -1,0 +1,1 @@
+OPEN error path=/tmp/kart-t05-regular kind=invalid-port err=serial: open /tmp/kart-t05-regular: Invalid serial port: error getting term settings: inappropriate ioctl for device elapsed=63µs
