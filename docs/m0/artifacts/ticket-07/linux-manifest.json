@@ -1,0 +1,20 @@
+{
+  "target": "linux/amd64",
+  "platform": "Ubuntu 22.04, 24.04, 26.04 amd64",
+  "signed": false,
+  "version": "0.1.0",
+  "appId": "dev.kart.native",
+  "deb": {
+    "file": "kart_0.1.0_amd64.deb",
+    "bytes": 3805544,
+    "sha256": "dae6ca6acbcf83dea18371310d1f6a089a85b167da8a3367f62ed1aba479769e"
+  },
+  "rawDeb": {
+    "file": "kart_0.1.0_amd64.deb",
+    "sha256": "b9661d22ff42b4c567008427567da726c7a0c487402b4e3c2b3c158cc1565084"
+  },
+  "builtOn": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.5 darwin/arm64",
+  "verified": "archive structure, control fields, file list and md5sums (scripts/packaging.py verify-deb); install and launch on Ubuntu are NOT verified",
+  "instructions": "Build: native/scripts/package-linux.sh. Install on Ubuntu: sudo apt install ./kart_0.1.0_amd64.deb"
+}

@@ -1,0 +1,21 @@
+{
+  "CFBundleDevelopmentRegion" => "zh-Hans"
+  "CFBundleDisplayName" => "KART"
+  "CFBundleExecutable" => "kart"
+  "CFBundleIconFile" => "AppIcon.icns"
+  "CFBundleIdentifier" => "dev.kart.native"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "zh-Hans"
+    1 => "en"
+  ]
+  "CFBundleName" => "KART"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "0.1.0"
+  "CFBundleVersion" => "0.1.0"
+  "LSApplicationCategoryType" => "public.app-category.developer-tools"
+  "LSMinimumSystemVersion" => "12.0"
+  "NSHighResolutionCapable" => true
+  "NSHumanReadableCopyright" => "Copyright © 2026 kali20177"
+  "NSPrincipalClass" => "NSApplication"
+}

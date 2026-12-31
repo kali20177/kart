@@ -1,0 +1,10 @@
+file: build/kart-windows-amd64.exe
+bytes: 8059392
+sha256: f1e5ec9df88b7d1f3ad9853ecf14cad240db37b4ae8abe10a2381c08a282c331
+machine: 0x8664 (0x8664 = x86-64)
+optional-header magic: 0x020b (0x20b = PE32+)
+subsystem version: 10.0
+OS version in header: 10.0
+note: viva's NSIS builder reads the PE subsystem version (ProgramWindows) and
+refuses older Windows; Windows 10/11 x64 runs this layer. The installer itself
+was NOT built on this host (makensis absent; Apple Silicon Homebrew crash documented).

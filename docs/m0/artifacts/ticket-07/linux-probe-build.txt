@@ -1,0 +1,3 @@
+[build exit 0]
+[vet exit 0]
+/tmp/kart-probe-linux-deps: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=kch70CcuPrSrDtAIX0iA/khNbVZcJrf6vIse6sKei/x625P3XajgI4s5_VfD6I/U_IfJu5qOL3hEtPOtLwh, BuildID[sha1]=d7edaa5c313996d3b549ca0100e855a455f029ab, with debug_info, not stripped

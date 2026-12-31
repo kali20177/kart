@@ -1,0 +1,11 @@
+{
+  "app": "/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.MxA5l3/mount/KART.app",
+  "id": "dev.kart.native",
+  "version": "0.1.0",
+  "minSystem": "12.0",
+  "executable": "kart",
+  "icon": "AppIcon.icns",
+  "iconBytes": 177730,
+  "licenseBytes": 1087,
+  "noticesBytes": 65728
+}

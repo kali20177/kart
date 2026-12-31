@@ -1,0 +1,10 @@
+--- files in data.tar.gz ---
+0755    9048291  usr/bin/kart
+0644        333  usr/share/applications/dev.kart.native.desktop
+0644       1087  usr/share/doc/kart/LICENSE
+0644      77107  usr/share/doc/kart/THIRD_PARTY_NOTICES.md
+0644       1433  usr/share/doc/kart/copyright
+0644       7918  usr/share/icons/hicolor/128x128/apps/kart.png
+0644      20316  usr/share/icons/hicolor/256x256/apps/kart.png
+0644       2239  usr/share/icons/hicolor/48x48/apps/kart.png
+0644       3096  usr/share/icons/hicolor/64x64/apps/kart.png
