@@ -1,0 +1,4 @@
+sandbox_extension_issue_file_to_process failed for /tmp/kart-old-baseline/run1-work/cold-3/KART.app: 1 (Operation not permitted)
+[51762:1231/215633.242591:ERROR:network_service_instance_impl.cc(600)] Network service crashed, restarting service.
+[51762:1231/215633.252660:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=15
+[51762:1231/215633.265050:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.

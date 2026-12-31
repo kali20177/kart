@@ -1,0 +1,46 @@
+[2026-12-31T13:55:08.919Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:55:09.581Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:55:09.753Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:55:14.108Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:55:14.112Z] [INFO] [updater] Checking for update
+[2026-12-31T13:55:14.129Z] [INFO] [updater] Generated new staging user ID: 448f1170-5444-5b11-89cb-77ef6de78402
+[2026-12-31T13:55:29.901Z] [ERROR] [updater] Error: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T13:55:29.902Z] [ERROR] [updater] autoUpdater error: net::ERR_FAILED
+[2026-12-31T13:55:29.902Z] [ERROR] [updater] check failed: net::ERR_FAILED
+[2026-12-31T13:55:29.921Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:55:30.386Z] [INFO] [main] 应用退出
+[2026-12-31T13:55:39.108Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:55:39.758Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:55:39.982Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:55:44.302Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:55:44.303Z] [INFO] [updater] Checking for update
+[2026-12-31T13:55:59.982Z] [ERROR] [updater] Error: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T13:55:59.982Z] [ERROR] [updater] autoUpdater error: net::ERR_FAILED
+[2026-12-31T13:55:59.982Z] [ERROR] [updater] check failed: net::ERR_FAILED
+[2026-12-31T13:55:59.998Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:56:00.465Z] [INFO] [main] 应用退出
+[2026-12-31T14:00:28.516Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T14:00:29.298Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:00:29.503Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:00:33.719Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T14:00:33.720Z] [INFO] [updater] Checking for update
+[2026-12-31T14:00:48.636Z] [INFO] [updater] Found version 0.1.2 (url: KART-0.1.2-arm64.zip, KART-0.1.2-arm64.dmg)
+[2026-12-31T14:00:48.636Z] [INFO] [updater] update available: v0.1.2
+[2026-12-31T14:01:04.600Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T14:01:05.069Z] [INFO] [main] 应用退出
+[2026-12-31T14:07:15.207Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T14:07:15.846Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:07:16.036Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-2/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:07:20.413Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T14:07:20.413Z] [INFO] [updater] Checking for update
+[2026-12-31T14:07:51.929Z] [ERROR] [updater] Error: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T14:07:51.932Z] [ERROR] [updater] autoUpdater error: net::ERR_FAILED
+[2026-12-31T14:07:51.934Z] [ERROR] [updater] check failed: net::ERR_FAILED
+[2026-12-31T14:07:51.973Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T14:07:52.411Z] [INFO] [main] 应用退出

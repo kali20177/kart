@@ -1,0 +1,22 @@
+[2026-12-31T13:54:04.245Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:54:05.356Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-1/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:54:05.688Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-1/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:54:09.629Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:54:09.629Z] [INFO] [updater] Checking for update
+[2026-12-31T13:54:09.642Z] [INFO] [updater] Generated new staging user ID: d1ebbc80-99ef-552c-995f-f4281aa706f2
+[2026-12-31T13:54:12.696Z] [INFO] [updater] Found version 0.1.2 (url: KART-0.1.2-arm64.zip, KART-0.1.2-arm64.dmg)
+[2026-12-31T13:54:12.696Z] [INFO] [updater] update available: v0.1.2
+[2026-12-31T13:54:25.944Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:54:26.424Z] [INFO] [main] 应用退出
+[2026-12-31T13:54:35.808Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T13:54:36.610Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-1/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:54:37.032Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run1-work/cold-1/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T13:54:41.055Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T13:54:41.058Z] [INFO] [updater] Checking for update
+[2026-12-31T13:54:57.097Z] [ERROR] [updater] Error: Error: net::ERR_FAILED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T13:54:57.098Z] [ERROR] [updater] autoUpdater error: net::ERR_FAILED
+[2026-12-31T13:54:57.098Z] [ERROR] [updater] check failed: net::ERR_FAILED
+[2026-12-31T13:54:57.121Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T13:54:57.585Z] [INFO] [main] 应用退出

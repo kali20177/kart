@@ -1,0 +1,40 @@
+======================================================================
+KART Helper [57893]: 64-bit    Footprint: 12 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+6176 KB        0 B          0 B       1078    __DATA_CONST
+2528 KB        0 B          0 B        372    App-Specific Tag 14
+1104 KB        0 B          0 B       1032    __DATA
+ 545 KB        0 B          0 B       1005    __DATA_DIRTY
+ 512 KB        0 B          0 B         10    Malloc Metadata
+ 497 KB        0 B          0 B          1    page table
+ 352 KB        0 B          0 B         24    Stack
+ 288 KB        0 B          0 B          4    Malloc Small
+ 176 KB        0 B          0 B          1    Dispatch Continuations
+ 128 KB        0 B          0 B          6    Untagged
+ 103 KB        0 B          0 B       2760    unused dyld shared cache area
+  96 KB        0 B          0 B          1    Malloc Tiny
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  52 KB        0 B          0 B        550    __AUTH
+  37 KB        0 B          0 B          1    __OBJC_RW
+  32 KB        0 B          0 B          2    Mach Message
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          1    Activity Tracing
+    0 B      14 MB          0 B       1164    __TEXT
+    0 B     432 KB          0 B          7    __LINKEDIT
+    0 B     384 KB          0 B         10    mapped file
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1065    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          2    App-Specific Tag 1
+    0 B        0 B          0 B          1    __OBJC_RO
+    ---        ---          ---        ---    ---
+  12 MB      14 MB          0 B       9107    TOTAL
+
+Auxiliary data:
+    phys_footprint: 12 MB
+    phys_footprint_peak: 13 MB
+

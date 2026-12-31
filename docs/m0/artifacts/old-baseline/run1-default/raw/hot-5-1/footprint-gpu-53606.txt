@@ -1,0 +1,47 @@
+======================================================================
+KART Helper (GPU) [53606]: 64-bit    Footprint: 61 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  22 MB        0 B          0 B         41    IOSurface
+  22 MB        0 B          0 B        657    App-Specific Tag 14
+6448 KB        0 B          0 B       1082    __DATA_CONST
+3536 KB        0 B          0 B        446    IOAccelerator (graphics)
+1510 KB        0 B          0 B       1037    __DATA
+1008 KB        0 B          0 B         21    Owned physical footprint (unmapped) (graphics)
+ 752 KB        0 B          0 B          3    Malloc Small
+ 752 KB        0 B          0 B         12    Malloc Metadata
+ 708 KB        0 B          0 B       1006    __DATA_DIRTY
+ 641 KB        0 B          0 B          1    page table
+ 544 KB        0 B          0 B         34    Untagged
+ 432 KB        0 B          0 B         24    Stack
+ 160 KB        0 B          0 B          4    IOAccelerator
+ 128 KB        0 B          0 B          1    Dispatch Continuations
+ 120 KB        0 B          0 B       2760    unused dyld shared cache area
+  96 KB        0 B          0 B          1    Malloc Tiny
+  90 KB        0 B          0 B        552    __AUTH
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  64 KB        0 B          0 B          2    Mach Message
+  64 KB        0 B          0 B          4    IOKit
+  37 KB        0 B          0 B          1    __OBJC_RW
+  32 KB        0 B          0 B          2    ColorSync
+  16 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          1    CoreGraphics
+    0 B    9360 KB          0 B       1168    __TEXT
+    0 B    2400 KB          0 B         13    mapped file
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          9    __LINKEDIT
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1067    __AUTH_CONST
+    0 B        0 B          0 B         14    Owned physical footprint (unmapped)
+    ---        ---          ---        ---    ---
+  61 MB      11 MB          0 B       9975    TOTAL
+
+Auxiliary data:
+    phys_footprint: 61 MB
+    phys_footprint_peak: 141 MB
+

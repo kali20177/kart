@@ -1,0 +1,172 @@
+{
+  "label": "hot-default-after-cold",
+  "started_at": "2026-12-31T22:02:38+0800",
+  "feed": null,
+  "load_before": "22:02  up 4 days,  9:23, 2 users, load averages: 6.57 5.62 5.58",
+  "app": "/tmp/kart-old-baseline/settled/cold-fresh-work/KART.app",
+  "profile": "/tmp/kart-old-baseline/settled/cold-fresh-work/profile",
+  "samples": [
+    {
+      "processes": [
+        {
+          "pid": 55994,
+          "ppid": 55991,
+          "role": "main",
+          "rss_kb": 72640,
+          "ps_cpu_pct": 0.1,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 51.0,
+          "footprint_peak_mb": 52.0,
+          "vmmap_footprint_mb": 51.4,
+          "vmmap_peak_mb": 51.7
+        },
+        {
+          "pid": 55996,
+          "ppid": 55994,
+          "role": "gpu",
+          "rss_kb": 39376,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 67.0,
+          "footprint_peak_mb": 144.0
+        },
+        {
+          "pid": 55997,
+          "ppid": 55994,
+          "role": "utility",
+          "rss_kb": 24992,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 13.0
+        },
+        {
+          "pid": 55999,
+          "ppid": 55994,
+          "role": "renderer",
+          "rss_kb": 69120,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 124.0,
+          "footprint_peak_mb": 124.0
+        }
+      ],
+      "process_count": 4,
+      "tree_rss_kb": 206128,
+      "tree_footprint_mb": 255.0,
+      "tree_footprint_peak_mb": 333.0,
+      "tree_ps_cpu_pct": 0.1,
+      "tree_cpu_instant_pct": 0.0,
+      "main": {
+        "pid": 55994,
+        "ppid": 55991,
+        "role": "main",
+        "rss_kb": 72640,
+        "ps_cpu_pct": 0.1,
+        "cpu_instant_pct": 0.0,
+        "footprint_mb": 51.0,
+        "footprint_peak_mb": 52.0,
+        "vmmap_footprint_mb": 51.4,
+        "vmmap_peak_mb": 51.7
+      },
+      "screenshot": {
+        "tag": "15",
+        "tool": "screencapture -l2922",
+        "rc": 0,
+        "stderr": "",
+        "path": "/tmp/kart-old-baseline/settled/hot-after-cold/idle-15.png",
+        "bytes": 107859,
+        "ocr_rc": 0,
+        "ocr": "KART\n文件 帮助\n/dev/cu.usbserial-2430●\n串口＜\n/dev/cu.usbserial...、\n口\n消息\nk波形×\n全部\nRX\nTX\n搜案关链字\nASCII\n快速命令\n115200\nNone～\n连接\n• REC\n• 帧解码\n。校验和\n十\n四终端×\n0帧\n暂停\n清空\n导出\n握手\nASOII AT\n信号质量\nASCII AT+CSQ\n「商\nASCII| AT+CGMI\n固件版本\nASCII| AT+GMR\n查询帧\nHEX| AA 55 02 01 0..\n未连接串口\n选择端口与参数，点击「连接」开始\n若未列出端口，请检查线统与驱动\nASCII\nHEX\n行尾\nIrin\n循环●\n输入文本，可多行（换行仅作分隔，不发送字节）；支持 \\r \\n Vt V1 \\O \\xHH ; Ctrl+Enter发送，Alt+↑/↓ 翻历史\n● 未连接\nDTR\nRTS\n发送\nBRK\n• CTS"
+      },
+      "window_after_s": 15.0,
+      "sampled_at_window_after_s": 21.41
+    },
+    {
+      "processes": [
+        {
+          "pid": 55994,
+          "ppid": 55991,
+          "role": "main",
+          "rss_kb": 50672,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 50.0,
+          "footprint_peak_mb": 52.0,
+          "vmmap_footprint_mb": 49.9,
+          "vmmap_peak_mb": 52.2
+        },
+        {
+          "pid": 55996,
+          "ppid": 55994,
+          "role": "gpu",
+          "rss_kb": 23024,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 58.0,
+          "footprint_peak_mb": 144.0
+        },
+        {
+          "pid": 55997,
+          "ppid": 55994,
+          "role": "utility",
+          "rss_kb": 10880,
+          "ps_cpu_pct": 0.0,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 13.0,
+          "footprint_peak_mb": 13.0
+        },
+        {
+          "pid": 55999,
+          "ppid": 55994,
+          "role": "renderer",
+          "rss_kb": 66864,
+          "ps_cpu_pct": 11.1,
+          "cpu_instant_pct": 0.0,
+          "footprint_mb": 76.0,
+          "footprint_peak_mb": 125.0
+        }
+      ],
+      "process_count": 4,
+      "tree_rss_kb": 151440,
+      "tree_footprint_mb": 197.0,
+      "tree_footprint_peak_mb": 334.0,
+      "tree_ps_cpu_pct": 11.1,
+      "tree_cpu_instant_pct": 0.0,
+      "main": {
+        "pid": 55994,
+        "ppid": 55991,
+        "role": "main",
+        "rss_kb": 50672,
+        "ps_cpu_pct": 0.0,
+        "cpu_instant_pct": 0.0,
+        "footprint_mb": 50.0,
+        "footprint_peak_mb": 52.0,
+        "vmmap_footprint_mb": 49.9,
+        "vmmap_peak_mb": 52.2
+      },
+      "screenshot": {
+        "tag": "30",
+        "tool": "screencapture -l2922",
+        "rc": 0,
+        "stderr": "",
+        "path": "/tmp/kart-old-baseline/settled/hot-after-cold/idle-30.png",
+        "bytes": 107299,
+        "ocr_rc": 0,
+        "ocr": "KART\n文件 帮助\n/dev/cu.usbserial-2430●\n串口＜\n/dev/cu.usbserial...、\n口\n消息\nk波形×\n全部\nRX\nTX\n搜案关链字\nASCII\n快速命令\n115200\nNone～\n连接\n• REC\n• 帧解码\n。校验和\n十\n四终端×\n0帧\n暂停\n清空\n导出\n握手\nASOII AT\n信号质量\nASCII AT+CSQ\n「商\nASCII| AT+CGMI\n固件版本\nASCII| AT+GMR\n查询帧\nHEX| AA 55 02 01 0..\n未连接串口\n选择端口与参数，点击「连接」开始\n若未列出端口，请检查线统与驱动\nASCII\nHEX\n行尾\nIrin\n循环●\n输入文本，可多行（换行仅作分隔，不发送字节）；支持 \\r \\n Vt V1 \\O \\xHH ; Ctrl+Enter发送，Alt+↑/↓ 翻历史\n● 未连接\nDTR\nRTS\n发送\nBRK\n• CTS"
+      },
+      "window_after_s": 30.0,
+      "sampled_at_window_after_s": 36.64
+    }
+  ],
+  "launch_to_window_ms": 810.99,
+  "window": {
+    "probe_ready_ms": 797.26,
+    "window_number": 2922,
+    "width": 1100.0,
+    "height": 760.0,
+    "name": "KART"
+  },
+  "app_log_startup_line": "[2026-12-31T14:02:39.231Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64",
+  "stderr_tail": "sandbox_extension_issue_file_to_process failed for /tmp/kart-old-baseline/settled/cold-fresh-work/KART.app: 1 (Operation not permitted)\n[55994:1231/220316.280952:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=15\n[55994:1231/220316.325266:ERROR:network_service_instance_impl.cc(600)] Network service crashed, restarting service.\n[55994:1231/220316.345174:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.\n"
+}

@@ -1,0 +1,4 @@
+main 52954 footprint=52.0 peak=52.0
+gpu 52956 footprint=56.0 peak=135.0
+utility 52957 footprint=13.0 peak=13.0
+renderer 52959 footprint=124.0 peak=124.0

@@ -1,0 +1,3 @@
+sandbox_extension_issue_file_to_process failed for /tmp/kart-old-baseline/run1-work/cold-3/KART.app: 1 (Operation not permitted)
+[52158:1231/215703.854846:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=15
+[52158:1231/215703.861189:ERROR:network_service_instance_impl.cc(600)] Network service crashed, restarting service.

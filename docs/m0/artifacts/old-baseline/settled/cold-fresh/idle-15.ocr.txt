@@ -1,0 +1,51 @@
+KART
+文件 帮助
+/dev/cu.usbserial-2430●
+串口＜
+/dev/cu.usbserial...、
+口
+消息
+k波形×
+全部
+RX
+TX
+搜案关链字
+ASCII
+快速命令
+115200
+None～
+连接
+• REC
+• 帧解码
+。校验和
+十
+四终端×
+0帧
+暂停
+清空
+导出
+握手
+ASOII AT
+信号质量
+ASCII AT+CSQ
+「商
+ASCII| AT+CGMI
+固件版本
+ASCII| AT+GMR
+查询帧
+HEX| AA 55 02 01 0..
+未连接串口
+选择端口与参数，点击「连接」开始
+若未列出端口，请检查线统与驱动
+ASCII
+HEX
+行尾
+Irin
+循环●
+输入文本，可多行（换行仅作分隔，不发送字节）；支持 \r \n Vt V1 \O \xHH ; Ctrl+Enter发送，Alt+↑/↓ 翻历史
+● 未连接
+DTR
+RTS
+发送
+BRK
+• CTS
