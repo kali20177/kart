@@ -55,7 +55,7 @@ native/
 └─ （docs/m0/artifacts/ticket-04/ 为归档截图、日志与测量原始输出）
 ```
 
-实现规模（`wc -l`，含注释/空行）：生产 Go 约 2,427 行（纯数据面 1,302 行：`clock.go` 87 + `textparse.go` 373 + `parser.go` 149 + `ring.go` 417 + `stream.go` 85 + `view.go` 191；Viva 页面 `proto.go` 1,087 行；`cmd/proto-waveform` 38 行）；测试约 2,736 行 Go（含 vivahead 渲染测试与 perf 基准），另有验证脚本 46 行。
+实现规模（`wc -l`，含注释/空行）：生产 Go 约 2,427 行（纯数据面 1,302 行：`clock.go` 87 + `textparse.go` 373 + `parser.go` 149 + `ring.go` 417 + `stream.go` 85 + `view.go` 191；Viva 页面 `proto.go` 1,087 行；`cmd/proto-waveform` 38 行）；测试约 2,736 行 Go（含 vivahead 渲染测试与 perf 基准），另有验证脚本约 50 行。
 
 ## 如何复现
 
