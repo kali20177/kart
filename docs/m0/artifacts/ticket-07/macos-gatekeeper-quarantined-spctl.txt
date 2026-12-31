@@ -1,0 +1,3 @@
+$ spctl --assess --type execute --verbose=4 /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-gatekeeper.ZrdFPb/quarantined/KART.app
+/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-gatekeeper.ZrdFPb/quarantined/KART.app: code has no resources but signature indicates they must be present
+[exit 1]

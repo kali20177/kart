@@ -1,0 +1,2 @@
+package: Viva documents that the Homebrew makensis crashes on Apple Silicon; build the NSIS installer on Linux or Windows (Ubuntu: sudo apt-get install nsis; Windows: winget install NSIS.NSIS)
+[exit 2]

@@ -1,0 +1,3 @@
+$ spctl --assess --type execute --verbose=4 $'/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.ZKvUg2/copy root å\206\222ç\203\237/å®\211è£\205 ç\233®å½\225/KART.app'
+/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.ZKvUg2/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app: code has no resources but signature indicates they must be present
+[exit 1]

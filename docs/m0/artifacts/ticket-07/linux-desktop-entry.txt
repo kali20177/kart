@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=KART
+Comment=Native serial port debugging workbench
+Exec=kart
+Icon=kart
+Terminal=false
+Categories=Development;
+Keywords=serial;uart;modbus;terminal;waveform;
+Name[zh_CN]=KART
+Comment[zh_CN]=原生串口调试工作台
+Keywords[zh_CN]=串口;终端;波形;Modbus;
+StartupWMClass=kart

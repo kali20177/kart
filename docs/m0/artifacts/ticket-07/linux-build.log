@@ -1,0 +1,10 @@
+packaged build
+  app      KART 0.1.0 (dev.kart.native)
+  target   linux/amd64
+  program  9,048,291 B (8.63 MiB), stripped
+  icon     /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/build/icon.png
+  deb      build/kart_0.1.0_amd64.deb  3,861,932 B (3.68 MiB)
+  signing  none: the packages are not signed
+extracted usr/bin/kart from /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/native/build/kart_0.1.0_amd64.deb to /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.XK3SOg/linux/kart-linux-amd64 (9048291 bytes)
+notices: /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.XK3SOg/linux/THIRD_PARTY_NOTICES.md (77107 bytes, 23 modules)
+wrote /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/native/build/packages/kart_0.1.0_amd64.deb (3805542 bytes; Installed-Size 8953 KiB, 28 entries)

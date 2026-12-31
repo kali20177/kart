@@ -1,0 +1,79 @@
+{
+  "deb": "/Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/native/build/packages/kart_0.1.0_amd64.deb",
+  "arMembers": [
+    "debian-binary",
+    "control.tar.gz",
+    "data.tar.gz"
+  ],
+  "controlName": "./control",
+  "md5sumsName": "./md5sums",
+  "fields": {
+    "Package": "kart",
+    "Version": "0.1.0",
+    "Architecture": "amd64",
+    "Maintainer": "kali20177 <2862606190@qq.com>",
+    "Installed-Size": "8953",
+    "Depends": "libxcb1, libcairo2, libfontconfig1, libpango-1.0-0, libpangocairo-1.0-0, libglib2.0-0, libgtk-3-0t64 | libgtk-3-0, zenity | kdialog",
+    "Recommends": "libxcb-cursor0, libvulkan1",
+    "Section": "utils",
+    "Priority": "optional",
+    "Homepage": "https://github.com/kali20177/kart",
+    "Description": "Native serial port debugging workbench"
+  },
+  "files": [
+    {
+      "path": "usr/bin/kart",
+      "mode": "0755",
+      "size": 9048291,
+      "md5": "9377acfbca40b380b92a69a792e4262f"
+    },
+    {
+      "path": "usr/share/applications/dev.kart.native.desktop",
+      "mode": "0644",
+      "size": 333,
+      "md5": "c93dbdd9f1b549ff7404a4a3a05c6516"
+    },
+    {
+      "path": "usr/share/doc/kart/LICENSE",
+      "mode": "0644",
+      "size": 1087,
+      "md5": "45293327d3941475e05a8f33b3a1f1ed"
+    },
+    {
+      "path": "usr/share/doc/kart/THIRD_PARTY_NOTICES.md",
+      "mode": "0644",
+      "size": 77107,
+      "md5": "9d2fcef6891f3f6a2b8ec464e0486455"
+    },
+    {
+      "path": "usr/share/doc/kart/copyright",
+      "mode": "0644",
+      "size": 1433,
+      "md5": "3eab33149bb6bdbfdc7799b316e78de0"
+    },
+    {
+      "path": "usr/share/icons/hicolor/128x128/apps/kart.png",
+      "mode": "0644",
+      "size": 7918,
+      "md5": "06229aaccc6039eee237bc5a7d3f3b6d"
+    },
+    {
+      "path": "usr/share/icons/hicolor/256x256/apps/kart.png",
+      "mode": "0644",
+      "size": 20316,
+      "md5": "2e340d44d9b8b2d7a4c1415ab91c84d0"
+    },
+    {
+      "path": "usr/share/icons/hicolor/48x48/apps/kart.png",
+      "mode": "0644",
+      "size": 2239,
+      "md5": "88a4a0a1775b31786ffdc30046b91cdb"
+    },
+    {
+      "path": "usr/share/icons/hicolor/64x64/apps/kart.png",
+      "mode": "0644",
+      "size": 3096,
+      "md5": "01209a97cb813182bf200c346cf14760"
+    }
+  ]
+}

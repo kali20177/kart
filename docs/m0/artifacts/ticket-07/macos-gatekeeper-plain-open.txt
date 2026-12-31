@@ -1,0 +1,1 @@
+launched=yes pid=58120 command=/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-gatekeeper.ZrdFPb/plain/KART.app/Contents/MacOS/kart

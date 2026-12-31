@@ -1,0 +1,4 @@
+$ xattr -l /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-gatekeeper.ZrdFPb/quarantined/KART.app
+com.apple.provenance: 
+com.apple.quarantine: 0083;1798706769;KART-ticket07;
+[exit 0]

@@ -1,0 +1,11 @@
+# github.com/kali20177/kart/native/cmd/kart
+ld: warning: object file (/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/go-link-1964174369/go.o) was built for newer 'macOS' version (13.0) than being linked (12.0)
+packaged build/KART.app
+  app      KART 0.1.0 (dev.kart.native)
+  target   darwin/arm64 (macOS 12.0 or later)
+  program  7,750,386 B (7.39 MiB), stripped
+  bundle   7,929,325 B (7.56 MiB)
+  icon     /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/build/icon.png
+  signing  none: the bundle runs on this Mac; other Macs block it until it is signed and notarized (see viva help package)
+notices: /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.ZKvUg2/app/THIRD_PARTY_NOTICES.md (65728 bytes, 22 modules)
+injected LICENSE and THIRD_PARTY_NOTICES.md into /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/native/build/KART.app/Contents/Resources

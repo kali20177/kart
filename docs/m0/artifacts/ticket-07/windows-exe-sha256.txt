@@ -1,0 +1,1 @@
+cf7999a2160c299a440dc15ca5241a2f2d74b23a03c03bed6267c5b4fd2d4639  build/kart-windows-amd64.exe
