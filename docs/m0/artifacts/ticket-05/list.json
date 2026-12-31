@@ -1,0 +1,11 @@
+[
+  {
+    "path": "/dev/cu.usbserial-2430",
+    "status": "available",
+    "busy": false,
+    "selectable": true,
+    "product": "USB Serial",
+    "vendorId": "1A86",
+    "productId": "7523"
+  }
+]

@@ -1,0 +1,17 @@
+VPTY connected open=244µs
+VPTY EVENT t=0s type=state-changed state=connected attempt=0 ports=0 next=- err=<nil>
+VPTY roundtrip-before ok
+VPTY signals-on-pty kind=unsupported err=serial: set-dtr /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-vpty-714323051/ttyKART: inappropriate ioctl for device (expected unsupported; not a failure)
+VPTY READ-ERROR t=1ms kind=disconnected err=Port has been closed state=reconnecting
+VPTY EVENT t=1ms type=state-changed state=reconnecting attempt=0 ports=0 next=- err=Port has been closed
+VPTY EVENT t=1ms type=reconnect-scheduled state=reconnecting attempt=0 ports=0 next=+2.001s err=Port has been closed
+VPTY disconnect-detected=2.535ms state=reconnecting
+VPTY EVENT t=2.001s type=reconnect-attempt state=reconnecting attempt=1 ports=0 next=- err=serial: reconnect /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-vpty-714323051/ttyKART: serial: port missing after refresh
+VPTY EVENT t=2.001s type=reconnect-scheduled state=reconnecting attempt=0 ports=0 next=+4.001s err=serial: reconnect /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-vpty-714323051/ttyKART: serial: port missing after refresh
+VPTY attempt-1-at=2.002s attempts=1 refresh=serial: reconnect /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-vpty-714323051/ttyKART: serial: port missing after refresh kind=not-found
+VPTY peer-restored-at=2.004s
+VPTY EVENT t=4.002s type=state-changed state=connected attempt=0 ports=0 next=- err=<nil>
+VPTY EVENT t=4.002s type=reconnect-attempt state=connected attempt=2 ports=1 next=- err=<nil>
+VPTY recovered-after-restore=2s recovery-total=4.003s (detect=2.549ms)
+VPTY roundtrip-after ok
+VPTY done total=4.004s

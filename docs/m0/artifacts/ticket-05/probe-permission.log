@@ -1,0 +1,1 @@
+OPEN error path=/tmp/kart-t05-noperm kind=permission err=serial: open /tmp/kart-t05-noperm: Permission denied elapsed=49µs

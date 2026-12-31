@@ -1,0 +1,222 @@
+=== RUN   TestDefaultConfigIsValid
+--- PASS: TestDefaultConfigIsValid (0.00s)
+=== RUN   TestConfigValidateRejectsInvalidValues
+=== RUN   TestConfigValidateRejectsInvalidValues/zero_baud
+=== RUN   TestConfigValidateRejectsInvalidValues/negative_baud
+=== RUN   TestConfigValidateRejectsInvalidValues/baud_above_max
+=== RUN   TestConfigValidateRejectsInvalidValues/data_bits_too_low
+=== RUN   TestConfigValidateRejectsInvalidValues/data_bits_too_high
+=== RUN   TestConfigValidateRejectsInvalidValues/unknown_stop_bits
+=== RUN   TestConfigValidateRejectsInvalidValues/empty_stop_bits
+=== RUN   TestConfigValidateRejectsInvalidValues/unknown_parity
+=== RUN   TestConfigValidateRejectsInvalidValues/unknown_flow_control
+--- PASS: TestConfigValidateRejectsInvalidValues (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/zero_baud (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/negative_baud (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/baud_above_max (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/data_bits_too_low (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/data_bits_too_high (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/unknown_stop_bits (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/empty_stop_bits (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/unknown_parity (0.00s)
+    --- PASS: TestConfigValidateRejectsInvalidValues/unknown_flow_control (0.00s)
+=== RUN   TestConfigValidateAcceptsDocumentedRange
+--- PASS: TestConfigValidateAcceptsDocumentedRange (0.00s)
+=== RUN   TestParseHelpers
+--- PASS: TestParseHelpers (0.00s)
+=== RUN   TestConfigValidateReturnsStructuredError
+--- PASS: TestConfigValidateReturnsStructuredError (0.00s)
+=== RUN   TestClassifyPortErrorCodes
+--- PASS: TestClassifyPortErrorCodes (0.00s)
+=== RUN   TestClassifySyscallAndSentinelErrors
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EBUSY
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EAGAIN
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EACCES
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EPERM
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_ENOENT
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EIO
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_ENXIO
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_ENODEV
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_EPIPE
+=== RUN   TestClassifySyscallAndSentinelErrors/wrapped_ECONNRESET
+=== RUN   TestClassifySyscallAndSentinelErrors/EOF
+=== RUN   TestClassifySyscallAndSentinelErrors/unexpected_EOF
+=== RUN   TestClassifySyscallAndSentinelErrors/ETIMEDOUT
+=== RUN   TestClassifySyscallAndSentinelErrors/context_canceled
+=== RUN   TestClassifySyscallAndSentinelErrors/context_deadline
+=== RUN   TestClassifySyscallAndSentinelErrors/ErrClosed
+=== RUN   TestClassifySyscallAndSentinelErrors/ErrNotConnected
+=== RUN   TestClassifySyscallAndSentinelErrors/ErrAlreadyOpen
+=== RUN   TestClassifySyscallAndSentinelErrors/ErrFlowControlUnsupported
+=== RUN   TestClassifySyscallAndSentinelErrors/ErrBreakInProgress
+--- PASS: TestClassifySyscallAndSentinelErrors (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EBUSY (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EAGAIN (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EACCES (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EPERM (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_ENOENT (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EIO (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_ENXIO (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_ENODEV (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_EPIPE (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/wrapped_ECONNRESET (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/EOF (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/unexpected_EOF (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ETIMEDOUT (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/context_canceled (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/context_deadline (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ErrClosed (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ErrNotConnected (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ErrAlreadyOpen (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ErrFlowControlUnsupported (0.00s)
+    --- PASS: TestClassifySyscallAndSentinelErrors/ErrBreakInProgress (0.00s)
+=== RUN   TestClassifyStringFallbacksOnlyLockErrorsAreBusy
+--- PASS: TestClassifyStringFallbacksOnlyLockErrorsAreBusy (0.00s)
+=== RUN   TestErrorWrappingPreservesKindAndUnwrap
+--- PASS: TestErrorWrappingPreservesKindAndUnwrap (0.00s)
+=== RUN   TestClassifyNil
+--- PASS: TestClassifyNil (0.00s)
+=== RUN   TestCanonicalCalloutPath
+--- PASS: TestCanonicalCalloutPath (0.00s)
+=== RUN   TestIsMacOSPseudoTerminal
+--- PASS: TestIsMacOSPseudoTerminal (0.00s)
+=== RUN   TestEnumerateNormalizesFiltersAndDedupes
+--- PASS: TestEnumerateNormalizesFiltersAndDedupes (0.00s)
+=== RUN   TestEnumerateProbeStatusesOnlyLockClassIsBusy
+--- PASS: TestEnumerateProbeStatusesOnlyLockClassIsBusy (0.00s)
+=== RUN   TestEnumerateReProbesEveryCall
+--- PASS: TestEnumerateReProbesEveryCall (0.00s)
+=== RUN   TestManagerOpenRejectsSecondOpenAndSkipsOwnProbe
+--- PASS: TestManagerOpenRejectsSecondOpenAndSkipsOwnProbe (0.00s)
+=== RUN   TestManagerOpenAliasesCollideOnDarwin
+--- PASS: TestManagerOpenAliasesCollideOnDarwin (0.00s)
+=== RUN   TestManagerOpenWrapsClassifiedErrors
+=== RUN   TestManagerOpenWrapsClassifiedErrors/busy
+=== RUN   TestManagerOpenWrapsClassifiedErrors/permission
+=== RUN   TestManagerOpenWrapsClassifiedErrors/not_found
+=== RUN   TestManagerOpenWrapsClassifiedErrors/invalid_port
+=== RUN   TestManagerOpenWrapsClassifiedErrors/invalid_baud
+=== RUN   TestManagerOpenWrapsClassifiedErrors/unsupported
+=== RUN   TestManagerOpenWrapsClassifiedErrors/io
+--- PASS: TestManagerOpenWrapsClassifiedErrors (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/busy (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/permission (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/not_found (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/invalid_port (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/invalid_baud (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/unsupported (0.00s)
+    --- PASS: TestManagerOpenWrapsClassifiedErrors/io (0.00s)
+=== RUN   TestManagerOpenRejectsInvalidConfigBeforeBackend
+--- PASS: TestManagerOpenRejectsInvalidConfigBeforeBackend (0.00s)
+=== RUN   TestManagerOpenHonorsCanceledContext
+--- PASS: TestManagerOpenHonorsCanceledContext (0.00s)
+=== RUN   TestManagerOpenEmptyPathRejected
+--- PASS: TestManagerOpenEmptyPathRejected (0.00s)
+=== RUN   TestEnumerateProbeTimeoutIsNotBusyAndClosesLatePort
+--- PASS: TestEnumerateProbeTimeoutIsNotBusyAndClosesLatePort (0.03s)
+=== RUN   TestEnumerateListErrorIsReported
+--- PASS: TestEnumerateListErrorIsReported (0.00s)
+=== RUN   TestManagerSatisfiesConnector
+--- PASS: TestManagerSatisfiesConnector (0.00s)
+=== RUN   TestPortReadAndWriteBytes
+--- PASS: TestPortReadAndWriteBytes (0.00s)
+=== RUN   TestPortWriteLoopsUntilAllBytesWritten
+--- PASS: TestPortWriteLoopsUntilAllBytesWritten (0.00s)
+=== RUN   TestPortReadReturnsTerminalErrorAfterQueuedData
+--- PASS: TestPortReadReturnsTerminalErrorAfterQueuedData (0.00s)
+=== RUN   TestPortContextCancelWakesBlockedRead
+--- PASS: TestPortContextCancelWakesBlockedRead (0.00s)
+=== RUN   TestPortCloseWakesBlockedRead
+--- PASS: TestPortCloseWakesBlockedRead (0.00s)
+=== RUN   TestPortContextCancelWakesBlockedWrite
+--- PASS: TestPortContextCancelWakesBlockedWrite (0.00s)
+=== RUN   TestPortQueuedWriteWithCanceledContextIsSkipped
+--- PASS: TestPortQueuedWriteWithCanceledContextIsSkipped (0.00s)
+=== RUN   TestPortCloseWakesBlockedWrite
+--- PASS: TestPortCloseWakesBlockedWrite (0.00s)
+=== RUN   TestPortNoWriteAfterCloseAndIdempotentClose
+--- PASS: TestPortNoWriteAfterCloseAndIdempotentClose (0.00s)
+=== RUN   TestPortConcurrentWritesAreSerialized
+--- PASS: TestPortConcurrentWritesAreSerialized (0.00s)
+=== RUN   TestPortSequentialWritesPreserveOrder
+--- PASS: TestPortSequentialWritesPreserveOrder (0.00s)
+=== RUN   TestPortSignalsAndModemStatus
+--- PASS: TestPortSignalsAndModemStatus (0.00s)
+=== RUN   TestPortBreakPulseIsSingle250msAndSerialized
+--- PASS: TestPortBreakPulseIsSingle250msAndSerialized (0.00s)
+=== RUN   TestPortCloseDuringBreakPulseReleasesBeforeRawClose
+--- PASS: TestPortCloseDuringBreakPulseReleasesBeforeRawClose (0.02s)
+=== RUN   TestPortBreakErrorAndContext
+--- PASS: TestPortBreakErrorAndContext (0.00s)
+=== RUN   TestPortBreakOnClosedReturnsClosed
+--- PASS: TestPortBreakOnClosedReturnsClosed (0.00s)
+=== RUN   TestPTYRoundTripWithParameters
+=== RUN   TestPTYRoundTripWithParameters/115200_8N1
+=== RUN   TestPTYRoundTripWithParameters/230400_8N1
+=== RUN   TestPTYRoundTripWithParameters/115200_7E2
+=== RUN   TestPTYRoundTripWithParameters/115200_5O1
+=== RUN   TestPTYRoundTripWithParameters/115200_6N2_hardware_flow
+--- PASS: TestPTYRoundTripWithParameters (0.01s)
+    --- PASS: TestPTYRoundTripWithParameters/115200_8N1 (0.00s)
+    --- PASS: TestPTYRoundTripWithParameters/230400_8N1 (0.00s)
+    --- PASS: TestPTYRoundTripWithParameters/115200_7E2 (0.00s)
+    --- PASS: TestPTYRoundTripWithParameters/115200_5O1 (0.00s)
+    --- PASS: TestPTYRoundTripWithParameters/115200_6N2_hardware_flow (0.00s)
+=== RUN   TestPTYInvalidStopBits15ReportsInvalidConfig
+--- PASS: TestPTYInvalidStopBits15ReportsInvalidConfig (0.00s)
+=== RUN   TestPTYRealCloseWakesBlockedRead
+--- PASS: TestPTYRealCloseWakesBlockedRead (0.03s)
+=== RUN   TestPTYRealCloseWakesBlockedWrite
+--- PASS: TestPTYRealCloseWakesBlockedWrite (0.11s)
+=== RUN   TestPTYRealContextCancelWakesBlockedWrite
+--- PASS: TestPTYRealContextCancelWakesBlockedWrite (0.10s)
+=== RUN   TestReconnectIntervalIsFixedTwoSeconds
+--- PASS: TestReconnectIntervalIsFixedTwoSeconds (0.00s)
+=== RUN   TestSessionDefaultAutoReconnectOff
+--- PASS: TestSessionDefaultAutoReconnectOff (0.00s)
+=== RUN   TestSessionConnectFailureDoesNotRetry
+--- PASS: TestSessionConnectFailureDoesNotRetry (0.00s)
+=== RUN   TestSessionActiveDisconnectDoesNotReconnect
+--- PASS: TestSessionActiveDisconnectDoesNotReconnect (0.00s)
+=== RUN   TestSessionUnexpectedReadErrorSchedulesFixedTwoSecondRetries
+--- PASS: TestSessionUnexpectedReadErrorSchedulesFixedTwoSecondRetries (0.00s)
+=== RUN   TestSessionReconnectRefreshesBeforeEachAttempt
+--- PASS: TestSessionReconnectRefreshesBeforeEachAttempt (0.00s)
+=== RUN   TestSessionRefreshErrorStillAttemptsOpen
+--- PASS: TestSessionRefreshErrorStillAttemptsOpen (0.00s)
+=== RUN   TestSessionWriteFailureImmediatelyReconnects
+=== RUN   TestSessionWriteFailureImmediatelyReconnects/auto_on
+=== RUN   TestSessionWriteFailureImmediatelyReconnects/auto_off
+--- PASS: TestSessionWriteFailureImmediatelyReconnects (0.00s)
+    --- PASS: TestSessionWriteFailureImmediatelyReconnects/auto_on (0.00s)
+    --- PASS: TestSessionWriteFailureImmediatelyReconnects/auto_off (0.00s)
+=== RUN   TestSessionCanceledWriteDoesNotDisconnect
+--- PASS: TestSessionCanceledWriteDoesNotDisconnect (0.00s)
+=== RUN   TestSessionReconnectReplaysDTRRTSButNotBreak
+--- PASS: TestSessionReconnectReplaysDTRRTSButNotBreak (0.00s)
+=== RUN   TestSessionSignalsSetWhileDisconnectedAppliedOnConnect
+--- PASS: TestSessionSignalsSetWhileDisconnectedAppliedOnConnect (0.00s)
+=== RUN   TestSessionSignalsSetWhileReconnectingAppliedAfterReconnect
+--- PASS: TestSessionSignalsSetWhileReconnectingAppliedAfterReconnect (0.00s)
+=== RUN   TestSessionSignalReplayFailureKeepsConnected
+--- PASS: TestSessionSignalReplayFailureKeepsConnected (0.00s)
+=== RUN   TestSessionSignalSetWhileConnectedFailureKeepsDesired
+--- PASS: TestSessionSignalSetWhileConnectedFailureKeepsDesired (0.00s)
+=== RUN   TestSessionDisableAutoReconnectCancelsPendingRetryImmediately
+--- PASS: TestSessionDisableAutoReconnectCancelsPendingRetryImmediately (0.00s)
+=== RUN   TestSessionDisableAutoReconnectWhileConnectedDoesNotDisconnect
+--- PASS: TestSessionDisableAutoReconnectWhileConnectedDoesNotDisconnect (0.00s)
+=== RUN   TestSessionDisableSwitchDuringInFlightAttemptClosesLatePort
+--- PASS: TestSessionDisableSwitchDuringInFlightAttemptClosesLatePort (0.00s)
+=== RUN   TestSessionDisconnectDuringInFlightAttemptCancelsIt
+--- PASS: TestSessionDisconnectDuringInFlightAttemptCancelsIt (0.00s)
+=== RUN   TestSessionNotConnectedOperations
+--- PASS: TestSessionNotConnectedOperations (0.00s)
+=== RUN   TestSessionBreakPulseDelegatesAndDoesNotTouchState
+--- PASS: TestSessionBreakPulseDelegatesAndDoesNotTouchState (0.00s)
+=== RUN   TestSessionConnectCanceledWhileOpening
+--- PASS: TestSessionConnectCanceledWhileOpening (0.00s)
+=== RUN   TestSessionEventsReportTransitions
+--- PASS: TestSessionEventsReportTransitions (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/serial	0.510s
