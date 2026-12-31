@@ -1,72 +1,75 @@
 == gofmt -l . ==
 == go test ./... ==
 ?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
-?   	github.com/kali20177/kart/native/cmd/probe-load	[no test files]
+ok  	github.com/kali20177/kart/native/cmd/probe-load	1.670s
 ?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
-ok  	github.com/kali20177/kart/native/e2e	11.916s
-ok  	github.com/kali20177/kart/native/internal/app	1.069s
-ok  	github.com/kali20177/kart/native/internal/m0probe	0.422s
-ok  	github.com/kali20177/kart/native/internal/m0probeui	0.734s
-ok  	github.com/kali20177/kart/native/internal/mcp	2.294s
-ok  	github.com/kali20177/kart/native/internal/proto	1.586s
-ok  	github.com/kali20177/kart/native/internal/serial	0.630s
-ok  	github.com/kali20177/kart/native/internal/terminal	0.852s
-ok  	github.com/kali20177/kart/native/internal/theme	0.314s
-ok  	github.com/kali20177/kart/native/internal/tiling	0.351s
-ok  	github.com/kali20177/kart/native/internal/tilingui	0.421s
-ok  	github.com/kali20177/kart/native/internal/ui	0.316s
-ok  	github.com/kali20177/kart/native/internal/waveform	0.730s
-ok  	github.com/kali20177/kart/native/internal/waveformui	2.040s
+ok  	github.com/kali20177/kart/native/e2e	11.292s
+ok  	github.com/kali20177/kart/native/internal/app	1.149s
+ok  	github.com/kali20177/kart/native/internal/m0probe	0.280s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.827s
+ok  	github.com/kali20177/kart/native/internal/m0soak	0.173s
+ok  	github.com/kali20177/kart/native/internal/mcp	1.952s
+ok  	github.com/kali20177/kart/native/internal/proto	1.263s
+ok  	github.com/kali20177/kart/native/internal/serial	0.395s
+ok  	github.com/kali20177/kart/native/internal/terminal	0.699s
+ok  	github.com/kali20177/kart/native/internal/theme	0.102s
+ok  	github.com/kali20177/kart/native/internal/tiling	0.121s
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.256s
+ok  	github.com/kali20177/kart/native/internal/ui	0.171s
+ok  	github.com/kali20177/kart/native/internal/waveform	0.542s
+ok  	github.com/kali20177/kart/native/internal/waveformui	1.763s
 == go vet ./... ==
 == go tool viva vet ./... ==
 == go test -tags vivahead ./... (default renderer) ==
 ?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
-?   	github.com/kali20177/kart/native/cmd/probe-load	[no test files]
+ok  	github.com/kali20177/kart/native/cmd/probe-load	1.659s
 ?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
-ok  	github.com/kali20177/kart/native/e2e	10.763s
-ok  	github.com/kali20177/kart/native/internal/app	1.020s
-ok  	github.com/kali20177/kart/native/internal/m0probe	0.408s
-ok  	github.com/kali20177/kart/native/internal/m0probeui	0.913s
-ok  	github.com/kali20177/kart/native/internal/mcp	2.189s
-ok  	github.com/kali20177/kart/native/internal/proto	1.476s
-ok  	github.com/kali20177/kart/native/internal/serial	0.651s
-ok  	github.com/kali20177/kart/native/internal/terminal	0.816s
-ok  	github.com/kali20177/kart/native/internal/theme	0.386s
-ok  	github.com/kali20177/kart/native/internal/tiling	0.366s
-ok  	github.com/kali20177/kart/native/internal/tilingui	0.742s
-ok  	github.com/kali20177/kart/native/internal/ui	0.347s
-ok  	github.com/kali20177/kart/native/internal/waveform	0.732s
-ok  	github.com/kali20177/kart/native/internal/waveformui	2.544s
+ok  	github.com/kali20177/kart/native/e2e	10.840s
+ok  	github.com/kali20177/kart/native/internal/app	0.958s
+ok  	github.com/kali20177/kart/native/internal/m0probe	0.155s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.601s
+ok  	github.com/kali20177/kart/native/internal/m0soak	0.189s
+ok  	github.com/kali20177/kart/native/internal/mcp	2.006s
+ok  	github.com/kali20177/kart/native/internal/proto	1.318s
+ok  	github.com/kali20177/kart/native/internal/serial	0.413s
+ok  	github.com/kali20177/kart/native/internal/terminal	0.601s
+ok  	github.com/kali20177/kart/native/internal/theme	0.099s
+ok  	github.com/kali20177/kart/native/internal/tiling	0.109s
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.581s
+ok  	github.com/kali20177/kart/native/internal/ui	0.118s
+ok  	github.com/kali20177/kart/native/internal/waveform	0.574s
+ok  	github.com/kali20177/kart/native/internal/waveformui	2.391s
 == go test -tags vivahead ./... (VIVA_SOFTWARE_RENDERING=1) ==
 ?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
-?   	github.com/kali20177/kart/native/cmd/probe-load	[no test files]
+ok  	github.com/kali20177/kart/native/cmd/probe-load	1.738s
 ?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
-ok  	github.com/kali20177/kart/native/e2e	10.710s
-ok  	github.com/kali20177/kart/native/internal/app	0.739s
-ok  	github.com/kali20177/kart/native/internal/m0probe	0.243s
-ok  	github.com/kali20177/kart/native/internal/m0probeui	0.692s
-ok  	github.com/kali20177/kart/native/internal/mcp	2.071s
-ok  	github.com/kali20177/kart/native/internal/proto	1.438s
-ok  	github.com/kali20177/kart/native/internal/serial	0.481s
-ok  	github.com/kali20177/kart/native/internal/terminal	0.652s
-ok  	github.com/kali20177/kart/native/internal/theme	0.094s
-ok  	github.com/kali20177/kart/native/internal/tiling	0.123s
-ok  	github.com/kali20177/kart/native/internal/tilingui	0.441s
-ok  	github.com/kali20177/kart/native/internal/ui	0.322s
-ok  	github.com/kali20177/kart/native/internal/waveform	0.482s
-ok  	github.com/kali20177/kart/native/internal/waveformui	2.283s
+ok  	github.com/kali20177/kart/native/e2e	10.455s
+ok  	github.com/kali20177/kart/native/internal/app	1.065s
+ok  	github.com/kali20177/kart/native/internal/m0probe	0.218s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.883s
+ok  	github.com/kali20177/kart/native/internal/m0soak	0.178s
+ok  	github.com/kali20177/kart/native/internal/mcp	1.927s
+ok  	github.com/kali20177/kart/native/internal/proto	1.319s
+ok  	github.com/kali20177/kart/native/internal/serial	0.398s
+ok  	github.com/kali20177/kart/native/internal/terminal	0.676s
+ok  	github.com/kali20177/kart/native/internal/theme	0.096s
+ok  	github.com/kali20177/kart/native/internal/tiling	0.104s
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.558s
+ok  	github.com/kali20177/kart/native/internal/ui	0.120s
+ok  	github.com/kali20177/kart/native/internal/waveform	0.572s
+ok  	github.com/kali20177/kart/native/internal/waveformui	2.550s
 == go build -tags vivahead ./cmd/kart ==
 == vivahead line protocol: default renderer (scale 2) ==
 == vivahead line protocol: CPU rasterizer (VIVA_SOFTWARE_RENDERING=1, scale 1) ==
@@ -74,55 +77,55 @@ ok  	github.com/kali20177/kart/native/internal/waveformui	2.283s
 verify-headless: PASS
 artifacts:
 total 6448
--rw-r--r--@ 1 kali  staff    48K Dec 31 23:25 01-empty.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 01-initial.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 02-dragged.png
--rw-r--r--@ 1 kali  staff    51K Dec 31 23:25 02-parse-error.png
--rw-r--r--@ 1 kali  staff    59K Dec 31 23:25 03-channels.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 03-waveform-closed.png
--rw-r--r--@ 1 kali  staff    61K Dec 31 23:25 04-cursor.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 04-waveform-reopened.png
--rw-r--r--@ 1 kali  staff    37K Dec 31 23:25 05-empty-state.png
--rw-r--r--@ 1 kali  staff    61K Dec 31 23:25 05-zoomed.png
--rw-r--r--@ 1 kali  staff    57K Dec 31 23:25 06-hidden-channel.png
--rw-r--r--@ 1 kali  staff    68K Dec 31 23:25 06-modal-open.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 07-modal-closed.png
--rw-r--r--@ 1 kali  staff    62K Dec 31 23:25 07-paused-pan.png
--rw-r--r--@ 1 kali  staff    62K Dec 31 23:25 08-resumed-break.png
--rw-r--r--@ 1 kali  staff    57K Dec 31 23:25 09-dense-200k.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-01-initial.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-02-dragged.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 e2e-03-waveform-closed.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-04-waveform-reopened.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 e2e-05-restart-restored.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-06-restart-reopened.png
--rw-r--r--@ 1 kali  staff    37K Dec 31 23:25 e2e-07-empty-state.png
--rw-r--r--@ 1 kali  staff    68K Dec 31 23:25 e2e-08-modal-open.png
--rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-09-modal-closed.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 font-0-system-default.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 font-1-family.png
--rw-r--r--@ 1 kali  staff    21B Dec 31 23:25 ime-raw.txt
--rw-r--r--@ 1 kali  staff   294K Dec 31 23:25 m0probe-page-row-2500.png
--rw-r--r--@ 1 kali  staff   286K Dec 31 23:25 m0probe-page-top.png
--rw-r--r--@ 1 kali  staff   7.3K Dec 31 23:25 proto-session1.log
--rw-r--r--@ 1 kali  staff   5.6K Dec 31 23:25 proto-session2.log
--rw-r--r--@ 1 kali  staff    26K Dec 31 23:25 terminal-alt-screen.png
--rw-r--r--@ 1 kali  staff    30K Dec 31 23:25 terminal-color.png
--rw-r--r--@ 1 kali  staff    32K Dec 31 23:25 terminal-selection.png
--rw-r--r--@ 1 kali  staff    30K Dec 31 23:25 terminal-underline-cursor.png
--rw-r--r--@ 1 kali  staff    40K Dec 31 23:25 theme-0-glass-industrial-dark.png
--rw-r--r--@ 1 kali  staff    40K Dec 31 23:25 theme-1-glass-industrial-light.png
--rw-r--r--@ 1 kali  staff    38K Dec 31 23:25 theme-2-mondrian.png
--rw-r--r--@ 1 kali  staff    38K Dec 31 23:25 theme-3-oled-hud.png
--rw-r--r--@ 1 kali  staff    40K Dec 31 23:25 theme-4-retro-console.png
--rw-r--r--@ 1 kali  staff    39K Dec 31 23:25 vivahead-cpu-raster.png
--rw-r--r--@ 1 kali  staff   1.3K Dec 31 23:25 vivahead-cpu.log
--rw-r--r--@ 1 kali  staff   3.2K Dec 31 23:25 vivahead-full.log
--rw-r--r--@ 1 kali  staff   101K Dec 31 23:25 vivahead-light-cycle.png
--rw-r--r--@ 1 kali  staff   100K Dec 31 23:25 vivahead-light-dark.png
--rw-r--r--@ 1 kali  staff    62K Dec 31 23:25 vivahead-terminal-after-vim.png
--rw-r--r--@ 1 kali  staff    40K Dec 31 23:25 vivahead-terminal-color.png
--rw-r--r--@ 1 kali  staff    83K Dec 31 23:25 vivahead-terminal-ime-compose.png
--rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 vivahead-terminal-nano.png
--rw-r--r--@ 1 kali  staff    31K Dec 31 23:25 vivahead-terminal-vim-insert.png
--rw-r--r--@ 1 kali  staff    34K Dec 31 23:25 vivahead-terminal-vim.png
+-rw-r--r--@ 1 kali  staff    48K Dec 31 23:28 01-empty.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 01-initial.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 02-dragged.png
+-rw-r--r--@ 1 kali  staff    51K Dec 31 23:28 02-parse-error.png
+-rw-r--r--@ 1 kali  staff    59K Dec 31 23:28 03-channels.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 03-waveform-closed.png
+-rw-r--r--@ 1 kali  staff    61K Dec 31 23:28 04-cursor.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 04-waveform-reopened.png
+-rw-r--r--@ 1 kali  staff    37K Dec 31 23:28 05-empty-state.png
+-rw-r--r--@ 1 kali  staff    61K Dec 31 23:28 05-zoomed.png
+-rw-r--r--@ 1 kali  staff    57K Dec 31 23:28 06-hidden-channel.png
+-rw-r--r--@ 1 kali  staff    68K Dec 31 23:28 06-modal-open.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 07-modal-closed.png
+-rw-r--r--@ 1 kali  staff    62K Dec 31 23:28 07-paused-pan.png
+-rw-r--r--@ 1 kali  staff    62K Dec 31 23:28 08-resumed-break.png
+-rw-r--r--@ 1 kali  staff    57K Dec 31 23:28 09-dense-200k.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 e2e-01-initial.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 e2e-02-dragged.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 e2e-03-waveform-closed.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 e2e-04-waveform-reopened.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 e2e-05-restart-restored.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 e2e-06-restart-reopened.png
+-rw-r--r--@ 1 kali  staff    37K Dec 31 23:28 e2e-07-empty-state.png
+-rw-r--r--@ 1 kali  staff    68K Dec 31 23:28 e2e-08-modal-open.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:28 e2e-09-modal-closed.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 font-0-system-default.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 font-1-family.png
+-rw-r--r--@ 1 kali  staff    21B Dec 31 23:28 ime-raw.txt
+-rw-r--r--@ 1 kali  staff   294K Dec 31 23:28 m0probe-page-row-2500.png
+-rw-r--r--@ 1 kali  staff   286K Dec 31 23:28 m0probe-page-top.png
+-rw-r--r--@ 1 kali  staff   7.3K Dec 31 23:28 proto-session1.log
+-rw-r--r--@ 1 kali  staff   5.6K Dec 31 23:28 proto-session2.log
+-rw-r--r--@ 1 kali  staff    26K Dec 31 23:28 terminal-alt-screen.png
+-rw-r--r--@ 1 kali  staff    30K Dec 31 23:28 terminal-color.png
+-rw-r--r--@ 1 kali  staff    32K Dec 31 23:28 terminal-selection.png
+-rw-r--r--@ 1 kali  staff    30K Dec 31 23:28 terminal-underline-cursor.png
+-rw-r--r--@ 1 kali  staff    40K Dec 31 23:28 theme-0-glass-industrial-dark.png
+-rw-r--r--@ 1 kali  staff    40K Dec 31 23:28 theme-1-glass-industrial-light.png
+-rw-r--r--@ 1 kali  staff    38K Dec 31 23:28 theme-2-mondrian.png
+-rw-r--r--@ 1 kali  staff    38K Dec 31 23:28 theme-3-oled-hud.png
+-rw-r--r--@ 1 kali  staff    40K Dec 31 23:28 theme-4-retro-console.png
+-rw-r--r--@ 1 kali  staff    39K Dec 31 23:28 vivahead-cpu-raster.png
+-rw-r--r--@ 1 kali  staff   1.3K Dec 31 23:28 vivahead-cpu.log
+-rw-r--r--@ 1 kali  staff   3.2K Dec 31 23:28 vivahead-full.log
+-rw-r--r--@ 1 kali  staff   101K Dec 31 23:28 vivahead-light-cycle.png
+-rw-r--r--@ 1 kali  staff   100K Dec 31 23:28 vivahead-light-dark.png
+-rw-r--r--@ 1 kali  staff    62K Dec 31 23:28 vivahead-terminal-after-vim.png
+-rw-r--r--@ 1 kali  staff    40K Dec 31 23:28 vivahead-terminal-color.png
+-rw-r--r--@ 1 kali  staff    83K Dec 31 23:28 vivahead-terminal-ime-compose.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:28 vivahead-terminal-nano.png
+-rw-r--r--@ 1 kali  staff    31K Dec 31 23:28 vivahead-terminal-vim-insert.png
+-rw-r--r--@ 1 kali  staff    34K Dec 31 23:28 vivahead-terminal-vim.png
