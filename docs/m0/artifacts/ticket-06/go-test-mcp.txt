@@ -1,0 +1,50 @@
+=== RUN   TestRedactHandlerStripsTokenFromMessagesAndAttrs
+--- PASS: TestRedactHandlerStripsTokenFromMessagesAndAttrs (0.00s)
+=== RUN   TestAuthRejectsMissingAndWrongBearerOnAllMethods
+--- PASS: TestAuthRejectsMissingAndWrongBearerOnAllMethods (0.01s)
+=== RUN   TestAuthorizedControlRequests
+--- PASS: TestAuthorizedControlRequests (0.00s)
+=== RUN   TestCrossOriginBrowserRequestsRejected
+--- PASS: TestCrossOriginBrowserRequestsRejected (0.00s)
+=== RUN   TestStartFailsOnBusyPortThenRetrySucceeds
+--- PASS: TestStartFailsOnBusyPortThenRetrySucceeds (0.00s)
+=== RUN   TestShutdownReleasesPortAndNoGoroutineLeak
+--- PASS: TestShutdownReleasesPortAndNoGoroutineLeak (0.00s)
+=== RUN   TestShutdownWithInFlightToolAndConnectedClient
+--- PASS: TestShutdownWithInFlightToolAndConnectedClient (0.16s)
+=== RUN   TestShutdownIsIdempotentAndConcurrent
+--- PASS: TestShutdownIsIdempotentAndConcurrent (0.00s)
+=== RUN   TestListenerNotReachableOnNonLoopbackInterface
+--- PASS: TestListenerNotReachableOnNonLoopbackInterface (0.00s)
+=== RUN   TestSlowHeaderAndOversizedHeaderRejected
+    lifecycle_test.go:291: slow-header connection ended after 152.178792ms: readErr=<nil> response=""
+--- PASS: TestSlowHeaderAndOversizedHeaderRejected (0.69s)
+=== RUN   TestRawClientDisconnectMidCall
+    lifecycle_test.go:345: raw disconnect outcome log: time=2026-12-31T16:18:30.628+08:00 level=INFO msg="mcp tool call" tool=echo duration=300.23ms result=ok
+--- PASS: TestRawClientDisconnectMidCall (0.31s)
+=== RUN   TestActiveSessionsCloseCleanly
+--- PASS: TestActiveSessionsCloseCleanly (0.01s)
+=== RUN   TestLogsIncludeToolAndRequestMetadataWithoutToken
+--- PASS: TestLogsIncludeToolAndRequestMetadataWithoutToken (0.13s)
+=== RUN   TestRawStreamableHTTPSessionWalkthrough
+    protocol_test.go:74: initialize response headers: Content-Type="text/event-stream" Mcp-Session-Id-present=true
+    protocol_test.go:91: initialize result: protocolVersion=2025-11-25 serverInfo=map[name:kart-mcp-prototype version:0.0.1] capabilities=map[tools:map[listChanged:true]]
+    protocol_test.go:137: tools/call ping raw SSE data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"note\":\"kart mcp prototype\",\"pong\":true}"}],"structuredContent":{"note":"kart mcp prototype","pong":true}}}
+    protocol_test.go:149: unknown tool call error: map[code:-32602 message:unknown tool "send_bytes"]
+    protocol_test.go:166: invalid echo argument response (SDK schema validation -> tool result isError): {"jsonrpc":"2.0","id":5,"result":{"content":[{"type":"text","text":"validating \"arguments\": validating root: validating /properties/text: type: 123 has type \"integer\", want \"string\""}],"isError":true}}
+--- PASS: TestRawStreamableHTTPSessionWalkthrough (0.16s)
+=== RUN   TestDNSRebindingHostHeaderRejected
+--- PASS: TestDNSRebindingHostHeaderRejected (0.00s)
+=== RUN   TestPingViaOfficialClient
+--- PASS: TestPingViaOfficialClient (0.00s)
+=== RUN   TestEchoRoundTripAndArgumentValidation
+--- PASS: TestEchoRoundTripAndArgumentValidation (0.04s)
+=== RUN   TestToolDeadlineReturnsToolError
+--- PASS: TestToolDeadlineReturnsToolError (0.16s)
+=== RUN   TestClientCancellationStopsTool
+    tools_test.go:151: client-canceled tool log: time=2026-12-31T16:18:31.236+08:00 level=INFO msg="mcp tool call" tool=echo duration=103.117ms result=error error="echo: canceled"
+--- PASS: TestClientCancellationStopsTool (0.12s)
+=== RUN   TestConcurrentToolCallsOnMultipleSessions
+--- PASS: TestConcurrentToolCallsOnMultipleSessions (0.03s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/mcp	2.202s
