@@ -6,9 +6,9 @@
 
 ## 结论摘要
 
-`native/` 下已建立独立 Go 模块 `github.com/kali20177/kart/native`，精确锁定 `github.com/vivaui/viva v0.7.3`（`go.sum` 与 `tool` 指令已提交）。`cmd/kart` 能拉起不依赖 WebView 的原生窗口：720×560 逻辑像素内容区，含两个带可访问名称的文本输入（“输入消息”“备注”）与三个按钮（“切换主题”“切换字体”“发送”）。5 套 KART 主题与界面字体切换在离屏渲染中改变了像素；`VIVA_SOFTWARE_RENDERING=1` 的 CPU 路径可运行并出图；Viva 无头驱动与 `vivahead` 行协议（`-tags vivahead` + `VIVA_HEADLESS=1`）全通并保存了 PNG 截图。中文/日文 IME 的组合、提交与焦点切换通过 headless/vivahead 的 `compose/type/keys` 通路验证；**真实系统输入法（候选窗、Esc 取消、组合下划线等）仍未认证**，详见下文与人工验证步骤。
+`native/` 下已建立独立 Go 模块 `github.com/kali20177/kart/native`，精确锁定 `github.com/vivaui/viva v0.7.3`（`go.sum` 与 `tool` 指令已提交）。`cmd/kart` 能拉起不依赖 WebView 的原生窗口：720×560 逻辑像素内容区，含两个带可访问名称的文本输入（“输入消息”“备注”）与三个按钮（“切换主题”“切换字体”“发送”）。5 套 KART 主题与界面字体切换在离屏渲染中改变了像素；`VIVA_SOFTWARE_RENDERING=1` 的 CPU 路径可运行并出图；Viva 无头驱动与 `vivahead` 行协议（`-tags vivahead` + `VIVA_HEADLESS=1`）全通并保存了 PNG 截图。中文/日文 IME 的组合、提交与焦点切换通过 headless/vivahead 的 `compose/type/keys` 通路验证；**真实系统中文输入法已在 macOS 简体拼音（SCIM ITABC）下完成解锁后实测**（组合、空格/数字选词、发送、Esc 取消、焦点切换、候选窗与下划线、Backspace/Enter/方向键）；**日语罗马字及 Windows/Linux 真实 IME 仍未认证**，详见下文与人工验证步骤。
 
-对本票 5 条验收项：第 1、3、4、5 条在本机 macOS arm64 上【已验证】；第 2 条的无头通路【已验证】，真实系统 IME【未认证】。本票不代替 M0 全局判定（平铺容器、终端、波形、串口、打包等由其他票负责），也不构成“M0 通过”的结论。
+对本票 5 条验收项：第 1、3、4、5 条在本机 macOS arm64 上【已验证】；第 2 条的无头通路【已验证】，macOS 简体拼音真实系统 IME 于 2026-12-31 解锁后复验【已验证】（仅中文简体拼音；日语罗马字与 Windows/Linux 真实 IME【未认证】）。本票不代替 M0 全局判定（平铺容器、终端、波形、串口、打包等由其他票负责），也不构成“M0 通过”的结论。
 
 ## 环境
 
@@ -191,20 +191,30 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 
 要点：Viva 的字符串绑定与无障碍 `Value` 在组合期间都包含可见 preedit（标记文本），只有提交/替换后才成为确定内容；本外壳的“发送”只在按钮被点击时读取 `Message`，组合本身不会自动发送。
 
-### 未认证：真实系统输入法
+### 真实系统输入法：macOS 简体拼音已实测，其余未认证
 
-本机具备 macOS 原生输入法，但本票 **没有** 用真实中文/日文输入法做自动化或人工候选窗验收，因此下列项目为【未认证】，不写成通过：
+**已实测（2026-12-31 19:24–19:35 CST，解锁后的 macOS 简体拼音 SCIM ITABC，真实系统 IME 事件）**【已验证】：
 
-- 真实候选窗出现、跟随光标/输入框定位，组合下划线/高亮的绘制；
-- 真实 IME 对组合中 Backspace、方向键、Enter 的消费（不误发到应用/按钮）；
-- 真实 IME 的 Esc 取消（`TextCancelComposition`，Viva 的 `text.Editor` 会移除标记文本）；
-- 真实焦点丢失/切换时的提交或取消行为、与系统剪贴板/编辑菜单的交互；
+- 真实候选窗出现（`1 你好 2 👋 3 你好吗 4 你号 5 你 6 你哈 7 尼 …`）、组合下划线绘制、候选窗跟随光标/焦点定位（`输入消息` 与 `备注` 两个字段均跟随；`CGWindowList` 观测到候选窗 owner=kart、layer=20、bounds `X=790 Y=422 W=397 H=28`，紧贴输入框下沿）；证据 [02-compose-nihao.png](artifacts/ticket-01/ime/unlocked/02-compose-nihao.png)、[crop-02-compose-preedit-and-candidates.png](artifacts/ticket-01/ime/unlocked/crop-02-compose-preedit-and-candidates.png)、[28-compose-window-probe.png](artifacts/ticket-01/ime/unlocked/28-compose-window-probe.png)。
+- 空格确认首候选 → 字段落为“你好”，状态仍“已发送 0 次”；数字选词（`nihao` + `3`）→ 备注落为“你好吗”；点“发送” → “已发送 1 次：你好”。证据 03、04、19、20 号截图与 `unlocked-attempts.log`。
+- Esc 取消组合：`你好ni hao` + 候选窗 → Esc 后字段回到“你好”，候选窗消失，状态不变。证据 05、06 号截图。
+- 组合中焦点切换：输入 `shijie` 候选可见时点“备注” → 输入消息保留为普通文本“你好shi jie”（Viva 将可见 preedit 以原始拼音提交，未转中文），备注为空、焦点在备注、未误发；在备注继续输入 `nihao` 空格确认得“你好”，切回输入消息输入 `ceshi` 空格确认得“测试”。证据 07–12 号截图。
+- 组合中 Backspace 只删组合末尾字母（`ni hao`→`ni ha`）、Enter 提交原始拼音 `nihao`（无空格、不发送）、方向键被 IME 消费（preedit 不变、不误发）、Tab 被 IME 消费（preedit 变 `nī hao`、候选换为“妮/呢/…”）；非组合时 Tab 把焦点移到“发送”按钮但不触发发送。证据 13–16、21–24 号截图。
+- 组合中点击“发送”：**真实 macOS 下首次点击不会被 IME 吞掉**——同一次点击把未确认的 preedit 以原始拼音 `ni hao` 作为普通文本提交并立即发送（输入框 `你好shi jie测试ni hao`，状态“已发送 2 次：…”）。证据 17、18 号截图。这是已记录的行为限制（与无头语义一致，但真实 IME 下是原始拼音而非候选中文），不是“未确认内容绝不发送”。
+
+**仍未认证**：
+
+- 日语罗马字 IME 的真实候选/取消/焦点切换（步骤 8 未执行）；
 - Windows 10/11 微软拼音、Linux IBus/Fcitx5 的上述全部行为；
+- 真实剪贴板的复制/粘贴、系统编辑菜单交互（仅验证了 `Cmd+A` 全选；未测复制/粘贴/菜单）；
+- 组合中当候选窗位于最左（空字段时）遮住“发送”按钮上部时，点击按钮是否会被候选窗拦截（本次“组合中点击发送”是在候选窗随长文本右移后进行）；
 - 终端/`RoleTerminal` 自绘控件的 IME preedit 路径（本票未实现终端控件）。
 
-2026-12-31 12:48–13:00 CST 曾尝试补做真实系统 IME 验证：当时 macOS 控制台会话处于锁屏（`CGSSessionScreenIsLocked=1`，前台为 `loginwindow`，CUA `sessionLocked=true`），KART 窗口虽在 WindowServer 上（layer 0、在屏）却不能成为前台/键盘焦点窗口，窗口截图与外部 AX 读取也不可用；`TISSelectInputSource` 切换简体拼音并恢复 ABC 可用。因此真实 IME 的上述各项仍为【未认证】。阻塞证据、逐项判定与解锁后的复验步骤见 [ticket-01-ime-verification.md](ticket-01-ime-verification.md) 与 [artifacts/ticket-01/ime/attempts.log](artifacts/ticket-01/ime/attempts.log)。
+完整环境、步骤、逐项判定与证据见 [ticket-01-ime-verification.md](ticket-01-ime-verification.md) 的“解锁后复验”一节与 [artifacts/ticket-01/ime/unlocked/](artifacts/ticket-01/ime/unlocked/)；12:48–13:00 锁屏时段的阻塞记录保留在 [artifacts/ticket-01/ime/attempts.log](artifacts/ticket-01/ime/attempts.log)。
 
 ### 人工验证步骤（macOS，真实中文/日文 IME）
+
+2026-12-31 解锁后已按本步骤 2–7 完成 macOS 简体拼音实测（步骤 8 日语未执行），结果见上文“真实系统输入法”；以下保留为人工/跨平台复验步骤。
 
 1. `cd native && go tool viva build`，运行 `./build/kart`（或先 `go tool viva package --format dmg --no-sign` 安装 DMG 后的 `.app`，打包不在本票验证范围）。
 2. 系统设置 → 键盘 → 输入法：添加“简体拼音”和“日语 - 罗马字”；用 🌐 或 Control+Space 切到拼音。
@@ -231,14 +241,14 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 | # | 票面验收项 | 结论 | 证据与边界 |
 | --- | --- | --- | --- |
 | 1 | Go 与 Viva 骨架能启动原生窗口，不依赖 WebView；窗口包含至少一个文本输入与一个控件 | ✓【已验证】macOS arm64 | `cmd/kart` + Viva v0.7.3；`go tool viva build` 成功；`measure.sh` 真实窗口启动并绘制；`check-window.sh` 见在屏 layer 0 窗口 `owner=kart name=KART`；可访问树有 `role=textfield label="输入消息"`、`role=textfield label="备注"`、`role=button label="发送"` 等；`go.mod` 只依赖 Viva（无 WebView/Electron/Tauri）。Windows/Linux 未认证 |
-| 2 | 文本框可通过中文 IME 组合输入、确认与取消；失败或焦点切换行为记录 | 无头通路 ✓【已验证】；真实系统 IME 未认证 | 组合/提交（中、日）、删除组合等效取消、焦点切换与 Tab 不泄漏/不误发均在 headless 与 vivahead 脚本中验证；真实候选窗/Esc 取消/组合按键拦截【未认证】，步骤与限制见上；空 `compose` 与无头 `esc` 的限制已记录。未发现功能失败，但真实取消路径尚未认证 |
+| 2 | 文本框可通过中文 IME 组合输入、确认与取消；失败或焦点切换行为记录 | 无头通路 ✓【已验证】；macOS 简体拼音真实系统 IME ✓【已验证】（2026-12-31 解锁后复验）；日语/Windows/Linux 真实 IME 未认证 | 组合/提交（中、日）、删除组合等效取消、焦点切换与 Tab 不泄漏/不误发均在 headless 与 vivahead 脚本中验证；真实 macOS 简体拼音下候选窗/下划线/空格与数字选词/Esc 取消/焦点切换/Backspace/Enter/方向键已实测（证据见“中文/日文 IME”与 [ticket-01-ime-verification.md](ticket-01-ime-verification.md)）；真实行为限制：组合中点击“发送”会以原始拼音提交并发送，焦点丢失时源字段保留原始拼音正常文本，候选窗在最左时遮住“发送”上部；日语/Windows/Linux/剪贴板未认证 |
 | 3 | 主题与字体切换即时可见；CPU 光栅回退路径可用，并记录无可用的硬件 GPU 时的启动方式 | ✓【已验证】（离屏像素） | 5 套主题背景像素逐一断言并截图；字体切换改变 14,879 像素并更新标签；`check layout` 0 问题；CPU：`VIVA_SOFTWARE_RENDERING=1` 下 24 用例通过、行协议 720×560 PNG、真实窗口启动/内存数据；启动命令见上。后端名称无日志可读【仅文档/源码】 |
 | 4 | Viva 无头驱动可加载真实页面、按可访问名称找到控件、执行点击与输入并保存截图；vivahead 行协议的通路已验证或明确记录不可用 | ✓【已验证】 | `headless.Open` 测试 + `e2e/vivahead_test.go` 构建 `-tags vivahead` 二进制，`VIVA_HEADLESS=1` 跑 `tree/texts/find/click/type/compose/key/editor/waitfor/focus/layout/shot/settle/quit`，输出归档日志与 PNG（1440×1120 与 720×560）；无标签构建的截图限制已记录 |
 | 5 | 记录冷启动、空闲内存、可访问性树与中文 IME 的已知限制，并连同测量数据交给 M0 判定 | ✓ | 本文档 + `artifacts/ticket-01/`（measure.md/json、行协议日志、截图）；口径与未认证项已分列。M0 全局判定仍需其它票与跨平台实测，本票不自行给出“M0 通过” |
 
 ## 风险、未认证项与对 M0 判定的建议输入
 
-1. **真实 IME 未认证**是第 2 条的唯一缺口。本机可自动化的是 headless 模拟；在进入 P0 前应按人工步骤在 macOS 真机、Windows 与 Ubuntu（X11/Wayland）实际验证中文/日文候选窗、取消与组合按键不误发。若 P0 要求“组合文本不得随按钮点击发送”，需先选 `ui.Field`/自绘输入控件的方案。
+1. **真实 IME 的剩余缺口**：macOS 简体拼音（中文）真实 IME 已于 2026-12-31 解锁后复验通过（组合/确认/取消/焦点切换/候选窗下划线/组合按键），但日语罗马字、Windows 10/11 与 Ubuntu（X11/Wayland）的真实 IME 仍未认证，交付前需在对应平台补测。已实测的真实行为限制：组合中点击“发送”会把未确认的 preedit 以原始拼音提交并发送，焦点丢失时源字段保留原始拼音普通文本；若 P0 要求“未确认组合不得随点击发送”，需先选 `ui.Field`/自绘输入控件的方案。
 2. **Linux 文本框限制**（issue #75）不在本票范围但属于 M0 必解项（`M0 必须解决或替换`）；本票没有实证，不能视为通过。
 3. `go tool viva build` 在 macOS 本机出现 ld 警告：链接目标 macOS 12.0，而 Go 标准库某对象按 13.0 构建；构建成功。macOS 12 真机运行未验证；浏览/打包产物也未在本票做（`package --format dmg` 未跑）。
 4. “冷启动”数字只到首次 `Paint` 回调（外部中位 12.29 ms，含首次冷盘离群 262.30 ms；内部中位 5.01 ms），不等于窗口在屏可见时间；`ps RSS` 86.4 MB 含共享页，物理足迹为 27 MB（默认）/26 MB（CPU），与规格“单会话空闲内存 ≤80 MiB”比较时应使用物理足迹口径。
