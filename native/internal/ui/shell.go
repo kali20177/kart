@@ -10,6 +10,7 @@ import (
 
 	vivaapp "github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/text"
 	vui "github.com/vivaui/viva/ui"
 
 	"github.com/kali20177/kart/native/internal/theme"
@@ -19,16 +20,37 @@ import (
 // status line overflow the window.
 const maxEchoRunes = 32
 
+// shellFocus names the fields bound to keyboard focus so the shell can tell
+// when the keyboard leaves 输入消息 for 备注.
+type shellFocus uint8
+
+const (
+	focusNone shellFocus = iota
+	focusMessage
+	focusNote
+)
+
 // Shell is the M0 window model. Every field except the font cache is read and
 // written on the window thread only, as Viva requires of page state.
 type Shell struct {
 	// Message is the draft bound to the "输入消息" field; Note is the second
 	// field used to check that an input-method composition never leaks across
-	// a focus change. Sent/LastSent report the "发送" control's effect.
+	// a focus change. Both mirror the fields' visible text on every paint,
+	// including an input method's marked preedit. Sent/LastSent report the
+	// "发送" control's effect.
 	Message  string
 	Note     string
 	Sent     int
 	LastSent string
+
+	// The editors behind the fields. ui.Field hides its editor, and the shell
+	// needs it to tell a confirmed draft from an input method's unconfirmed
+	// composition: only committed text is ever sent.
+	messageField  vui.Field
+	messageEditor *text.Editor
+	noteField     vui.Field
+	noteEditor    *text.Editor
+	focus         shellFocus
 
 	themeDef theme.Definition
 	theme    gfx.Theme
@@ -44,6 +66,10 @@ type Shell struct {
 // empty fields.
 func NewShell() *Shell {
 	shell := &Shell{}
+	shell.messageEditor = text.NewEditor("")
+	shell.messageField.Bind(shell.messageEditor)
+	shell.noteEditor = text.NewEditor("")
+	shell.noteField.Bind(shell.noteEditor)
 	shell.setTheme(theme.All()[0])
 	return shell
 }
@@ -66,6 +92,11 @@ func (shell *Shell) FontFamily() string { return shell.fontApplied }
 // Page declares the window content. Viva calls it on every frame; the
 // transient "Clicked" handlers below therefore register once per paint.
 func (shell *Shell) Page() {
+	// The editor owns the visible draft (preedit included); publish it before
+	// anything reads Message or Note in this paint.
+	shell.Message = shell.messageField.Text()
+	shell.Note = shell.noteField.Text()
+
 	vui.Column().Fill().Pad(24).Gap(12).Children(func() {
 		vui.Text("KART").FontSize(28).Bold()
 		vui.Text("Viva 原生外壳验证 · M0").FontSize(13)
@@ -81,17 +112,58 @@ func (shell *Shell) Page() {
 		vui.Text("主题：" + shell.themeDef.Name)
 		vui.Text("字体：" + shell.fontLabel())
 
-		vui.TextField(&shell.Message, "输入消息", "输入中文或日文，例如：你好 / こんにちは").Width(440)
+		vui.FocusBind(vui.TextField(&shell.messageField, "输入消息", "输入中文或日文，例如：你好 / こんにちは").Width(440), &shell.focus, focusMessage)
 		vui.Row().Gap(12).Children(func() {
 			if vui.Button("发送").Clicked() {
 				shell.send()
 			}
 			vui.Text(shell.statusText())
 		})
-		vui.TextField(&shell.Note, "备注", "用于焦点切换验证").Width(440)
+		vui.FocusBind(vui.TextField(&shell.noteField, "备注", "用于焦点切换验证").Width(440), &shell.focus, focusNote)
 
 		vui.Text("中文 · 日本語 · 한국어 · AaBbCc 0123456789").FontSize(13)
+
+		// A composition belongs to the field that owns the keyboard. Moving
+		// the keyboard from 输入消息 to the other text field commits the
+		// visible preedit as ordinary text, as a native focus change does,
+		// and ends the composition. Moving to 发送 deliberately does not:
+		// send() refuses that click and leaves the composition active.
+		if vui.FocusedValue(&shell.focus) == focusNote {
+			shell.commitMessageComposition()
+		}
 	})
+}
+
+// commitMessageComposition turns the visible preedit into ordinary text and
+// ends the composition, keeping what the user sees in the field.
+func (shell *Shell) commitMessageComposition() {
+	if _, composing := shell.messageEditor.Composition(); composing {
+		shell.messageEditor.Unmark()
+		shell.Message = shell.messageField.Text()
+	}
+}
+
+// MessageComposing reports whether an input method currently has an
+// unconfirmed composition in the 输入消息 field. A draft is only sent while
+// this is false.
+func (shell *Shell) MessageComposing() bool {
+	_, composing := shell.messageEditor.Composition()
+	return composing
+}
+
+// CancelComposition drops any unconfirmed input-method composition in either
+// field without keeping its raw preedit as text. The window uses it when it
+// loses the keyboard or activation, so a stale composition cannot be drawn
+// again or confirmed together with the next input. It reports whether there
+// was a composition to drop.
+func (shell *Shell) CancelComposition() bool {
+	message := shell.messageEditor.CancelComposition()
+	note := shell.noteEditor.CancelComposition()
+	if message || note {
+		shell.Message = shell.messageField.Text()
+		shell.Note = shell.noteField.Text()
+	}
+	return message || note
 }
 
 func (shell *Shell) setTheme(def theme.Definition) {
@@ -100,11 +172,18 @@ func (shell *Shell) setTheme(def theme.Definition) {
 }
 
 func (shell *Shell) send() {
-	if strings.TrimSpace(shell.Message) == "" {
+	// A marked preedit is not confirmed text. Refuse the send and leave the
+	// composition in place for the user to confirm or cancel, instead of
+	// committing raw pinyin into the draft and sending it.
+	if shell.MessageComposing() {
+		return
+	}
+	draft := shell.messageEditor.CommittedString()
+	if strings.TrimSpace(draft) == "" {
 		return
 	}
 	shell.Sent++
-	shell.LastSent = shell.Message
+	shell.LastSent = draft
 }
 
 func (shell *Shell) statusText() string {

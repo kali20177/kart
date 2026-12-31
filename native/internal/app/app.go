@@ -47,6 +47,17 @@ func NewConfig(shell *kartui.Shell) vivaapp.Config {
 		MinWidth:  MinWidth,
 		MinHeight: MinHeight,
 	})
+	// Losing the keyboard or the window activation drops an unconfirmed
+	// input-method composition: the raw preedit must not stay behind to be
+	// drawn again or confirmed together with the next input.
+	dropComposition := func() gfx.EventResult {
+		if shell.CancelComposition() {
+			return gfx.EventResult{Handled: true, Repaint: true}
+		}
+		return gfx.EventResult{}
+	}
+	config.OnFocusLost = dropComposition
+	config.OnDeactivate = dropComposition
 	if os.Getenv("KART_TRACE_STARTUP") != "" {
 		paint := config.Paint
 		var once sync.Once
