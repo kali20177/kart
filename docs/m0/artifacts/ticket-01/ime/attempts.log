@@ -1,0 +1,108 @@
+# Ticket 01 real-IME attempt log — 2026-12-31 12:57:37 CST
+# KART pid=14751; worktree go-viva-ime from go-viva-integration @ 401141c
+
+## 1. Host environment
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+arm64
+Mac14,3
+go version go1.27.5 darwin/arm64
+
+## 2. Desktop session state (CGSessionCopyCurrentDictionary)
+kCGSSessionOnConsoleKey = 1
+CGSSessionScreenIsLocked = 1
+CGSSessionScreenLockedTime = 1798691062
+kCGSSessionSecureInputPID = 424
+kCGSSessionUserNameKey = kali
+kCGSessionLoginDoneKey = 1
+lockedSince(local) = 2026-12-31 04:24:22 +0000
+
+## 3. Input sources at the start
+(
+        {
+        InputSourceKind = "Keyboard Layout";
+        "KeyboardLayout ID" = 252;
+        "KeyboardLayout Name" = ABC;
+    }
+)
+AppleCurrentKeyboardLayoutInputSourceID = com.apple.keylayout.ABC
+enabled sources (filtered):
+  source: com.apple.keylayout.ABC
+  source: com.apple.inputmethod.SCIM.ITABC
+  source: com.apple.inputmethod.SCIM
+
+## 4. KART window on WindowServer
+owner=kart pid=14751 name=KART id=2458 layer=0 onscreen=1 bounds={
+    Height = 580;
+    Width = 706;
+    X = 607;
+    Y = 151;
+}
+
+## 5. Foreground application / activation attempts
+frontmost before: DeepSeek Harness
+System Events UI scripting enabled: true
+after System Events set frontmost=true: DeepSeek Harness
+-- NSRunningApplication.activate --
+ 5 |     print("NSRunningApplication:", app.localizedName ?? "?", "policy=", app.activationPolicy.rawValue, "active=", app.isActive, "hidden=", app.isHidden, "finished=", app.isFinishedLaunching, "bundleID=", app.bundleIdentifier ?? "nil")
+ 6 |     print("activate:", app.activate(options: [.activateAllWindows, .activateIgnoringOtherApps]))
+NSRunningApplication: kart policy= 0 active= false hidden= false finished= true bundleID= nil
+activate: true
+frontmost: loginwindow 424
+
+## 6. CUA (computer-use) capability check
+cua.getCapabilities() -> { platform: "macos", permissions: { accessibility: true, screenRecording: true }, appLevelAccessibility: true, systemInput: true, keyboard: ["app"], sessionLocked: true, methods: [...] }
+cua.getApp("10966").getWindows() -> ToolCallError: SESSION_LOCKED: macOS is locked; unlock it and read fresh state before resuming
+
+## 7. Accessibility (System Events / AX) while locked
+System Events: {count of windows, count of UI elements, name of every UI element} = 0, 2, kart, missing value
+-- AXUIElementCopyAttributeValue(app, kAXWindowsAttribute) --
+err=0 value=Optional(<__NSArrayM 0x74f49dc450>(
+<AXUIElement Application 0x74f481c7b0> {pid=14751}
+)
+)
+  element role=Optional(AXApplication) title=Optional(kart) pos=nil size=nil
+AXUIElementCopyElementAtPosition(850,408) err=0 element=Optional(<AXUIElement Application 0x74f481c780> {pid=14751})
+  roleAttr err=0 role=Optional(AXApplication)
+
+## 8. Window screenshot attempt
+window id = 2458
+could not create image from window
+screencapture exit=0; output file exists: no
+
+## 9. Input-source switch via TIS (works while locked) and restore
+current-before: com.apple.keylayout.ABC
+select com.apple.inputmethod.SCIM.ITABC status= 0
+current-after: com.apple.inputmethod.SCIM.ITABC
+(
+        {
+        "Bundle ID" = "com.apple.inputmethod.SCIM";
+        "Input Mode" = "com.apple.inputmethod.SCIM.ITABC";
+        InputSourceKind = "Input Mode";
+    }
+)
+current-before: com.apple.inputmethod.SCIM.ITABC
+select com.apple.keylayout.ABC status= 0
+current-after: com.apple.keylayout.ABC
+restored: current-before: com.apple.keylayout.ABC
+
+## 10. PID-targeted event probe (CGEventPostToPid) while locked
+During this probe the worktree binary had a temporary env-gated KART_IME_TRACE state log;
+the hook was reverted before commit. State log before probe:
+1798692908485 message="" note="" sent=0 last=""
+-- plain 'a' key to pid --
+posted key 0 0 to pid 14751
+trace lines:        1
+1798692908485 message="" note="" sent=0 last=""
+-- Tab then 'a' to pid --
+trace lines:        1
+1798692908485 message="" note="" sent=0 last=""
+-- mouse click to pid at estimated 输入消息 field center (850,408), then 'a' --
+wid 2458
+trace lines:        1
+1798692908485 message="" note="" sent=0 last=""
+- also tried click points (850,395), (850,420), (850,380), (700,408), (1000,408): no state change
+-- menu key equivalent Cmd+Q to pid --
+posted key 12 1048576 to pid 14751
+process exited after Cmd+Q delivered to pid (NSApplication menu key equivalent was handled)

@@ -202,6 +202,8 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 - Windows 10/11 微软拼音、Linux IBus/Fcitx5 的上述全部行为；
 - 终端/`RoleTerminal` 自绘控件的 IME preedit 路径（本票未实现终端控件）。
 
+2026-12-31 12:48–13:00 CST 曾尝试补做真实系统 IME 验证：当时 macOS 控制台会话处于锁屏（`CGSSessionScreenIsLocked=1`，前台为 `loginwindow`，CUA `sessionLocked=true`），KART 窗口虽在 WindowServer 上（layer 0、在屏）却不能成为前台/键盘焦点窗口，窗口截图与外部 AX 读取也不可用；`TISSelectInputSource` 切换简体拼音并恢复 ABC 可用。因此真实 IME 的上述各项仍为【未认证】。阻塞证据、逐项判定与解锁后的复验步骤见 [ticket-01-ime-verification.md](ticket-01-ime-verification.md) 与 [artifacts/ticket-01/ime/attempts.log](artifacts/ticket-01/ime/attempts.log)。
+
 ### 人工验证步骤（macOS，真实中文/日文 IME）
 
 1. `cd native && go tool viva build`，运行 `./build/kart`（或先 `go tool viva package --format dmg --no-sign` 安装 DMG 后的 `.app`，打包不在本票验证范围）。
