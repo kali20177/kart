@@ -8,6 +8,8 @@
 //	probe-load combined [-out result.json]
 //	probe-load input [-duration 10m] [-interval 20ms] [-rate 1048576] [-out result.json]
 //	probe-load page [-out result.json]
+//	probe-load soak [-duration 8h] [-out-dir DIR] [-sample-every 60s]
+//	probe-load soak-summary [-dir DIR] [-alive true|false|unknown]
 package main
 
 import (
@@ -46,7 +48,7 @@ func runtimeEnv() envInfo {
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: probe-load <messages|combined|input|page> [flags]")
+		fmt.Fprintln(os.Stderr, "usage: probe-load <messages|combined|input|page|soak|soak-summary> [flags]")
 		os.Exit(2)
 	}
 	mode := os.Args[1]
@@ -61,8 +63,12 @@ func main() {
 		err = runInput(args)
 	case "page":
 		err = runPage(args)
+	case "soak":
+		err = runSoak(args)
+	case "soak-summary":
+		err = runSoakSummary(args)
 	default:
-		err = fmt.Errorf("unknown mode %q (want messages, combined, input or page)", mode)
+		err = fmt.Errorf("unknown mode %q (want messages, combined, input, page, soak or soak-summary)", mode)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "probe-load:", err)
