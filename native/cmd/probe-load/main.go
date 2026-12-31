@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"runtime/metrics"
 	"sync"
 	"time"
 
@@ -315,27 +316,23 @@ type runtimeSample struct {
 	TotalAlloc     uint64  `json:"total_alloc_bytes"`
 	NumGC          uint32  `json:"num_gc"`
 	Goroutines     int     `json:"goroutines"`
-	RSSBytes       int64   `json:"rss_bytes"`
-	FootprintBytes int64   `json:"footprint_bytes,omitempty"`
 }
 
 type sampler struct {
-	every          time.Duration
-	footprintEvery time.Duration
-	start          time.Time
-	mu             sync.Mutex
-	samples        []runtimeSample
-	stopCh         chan struct{}
-	doneCh         chan struct{}
+	every   time.Duration
+	start   time.Time
+	mu      sync.Mutex
+	samples []runtimeSample
+	stopCh  chan struct{}
+	doneCh  chan struct{}
 }
 
 func newSampler(every time.Duration, start time.Time) *sampler {
 	return &sampler{
-		every:          every,
-		footprintEvery: 30 * time.Second,
-		start:          start,
-		stopCh:         make(chan struct{}),
-		doneCh:         make(chan struct{}),
+		every:  every,
+		start:  start,
+		stopCh: make(chan struct{}),
+		doneCh: make(chan struct{}),
 	}
 }
 
@@ -346,7 +343,6 @@ func (s *sampler) run() {
 	}
 	ticker := time.NewTicker(s.every)
 	defer ticker.Stop()
-	lastFootprint := time.Now()
 	for {
 		select {
 		case <-s.stopCh:
@@ -363,15 +359,6 @@ func (s *sampler) run() {
 				NumGC:          ms.NumGC,
 				Goroutines:     runtime.NumGoroutine(),
 			}
-			if rss, ok := m0probe.ProcessRSS(os.Getpid()); ok {
-				sample.RSSBytes = rss
-			}
-			if now.Sub(lastFootprint) >= s.footprintEvery {
-				if fp, _, ok := m0probe.ProcessFootprint(os.Getpid()); ok {
-					sample.FootprintBytes = fp
-				}
-				lastFootprint = now
-			}
 			s.mu.Lock()
 			s.samples = append(s.samples, sample)
 			s.mu.Unlock()
@@ -385,6 +372,96 @@ func (s *sampler) result() []runtimeSample {
 	return append([]runtimeSample(nil), s.samples...)
 }
 
+// slowTick records one feed tick whose handler work or schedule lateness
+// occupied at least slowTickThreshold (4 ms). The GC cycle count before/after
+// shows whether a collection ran inside the handler.
+type slowTick struct {
+	Tick             int64   `json:"tick"`
+	ScheduledSeconds float64 `json:"scheduled_s"`
+	LatenessMs       float64 `json:"lateness_ms"`
+	HandlerMs        float64 `json:"handler_ms"`
+	GCBefore         uint64  `json:"gc_cycles_before"`
+	GCAfter          uint64  `json:"gc_cycles_after"`
+	HeapAllocBytes   uint64  `json:"heap_alloc_bytes"`
+}
+
+const slowTickThreshold = 4 * time.Millisecond
+
+func gcCycles() uint64 {
+	sample := []metrics.Sample{{Name: "/gc/cycles/total:gc-cycles"}}
+	metrics.Read(sample)
+	if sample[0].Value.Kind() == metrics.KindUint64 {
+		return sample[0].Value.Uint64()
+	}
+	return 0
+}
+
+type exceedThreshold struct {
+	Label string
+	After time.Duration
+}
+
+var exceedThresholds = []exceedThreshold{
+	{"over_0.5ms", 500 * time.Microsecond},
+	{"over_1ms", time.Millisecond},
+	{"over_2ms", 2 * time.Millisecond},
+	{"over_4ms", 4 * time.Millisecond},
+	{"over_8ms", 8 * time.Millisecond},
+	{"over_16ms", 16 * time.Millisecond},
+	{"over_100ms", 100 * time.Millisecond},
+}
+
+// exceedanceCounts reports how many samples are strictly above each
+// threshold. A sample above 16 ms is also counted above 8 ms, 4 ms, and so on.
+func exceedanceCounts(samples []time.Duration) map[string]int {
+	counts := make(map[string]int, len(exceedThresholds))
+	for _, th := range exceedThresholds {
+		for _, d := range samples {
+			if d > th.After {
+				counts[th.Label]++
+			}
+		}
+	}
+	return counts
+}
+
+// runtimeHistogram reads one runtime/metrics float64 histogram and returns its
+// nonzero buckets. Units are seconds for the latency/pause metrics.
+func runtimeHistogram(name string) map[string]any {
+	sample := []metrics.Sample{{Name: name}}
+	metrics.Read(sample)
+	out := map[string]any{"metric": name}
+	if sample[0].Value.Kind() != metrics.KindFloat64Histogram {
+		out["available"] = false
+		return out
+	}
+	h := sample[0].Value.Float64Histogram()
+	var total uint64
+	nonzero := make([]map[string]any, 0, len(h.Counts))
+	for i, count := range h.Counts {
+		total += count
+		if count == 0 {
+			continue
+		}
+		lower, upper := 0.0, 0.0
+		if i < len(h.Buckets) {
+			lower = h.Buckets[i]
+		}
+		if i+1 < len(h.Buckets) {
+			upper = h.Buckets[i+1]
+		}
+		nonzero = append(nonzero, map[string]any{
+			"lower_s": lower,
+			"upper_s": upper,
+			"count":   count,
+		})
+	}
+	out["available"] = true
+	out["count"] = total
+	out["buckets"] = nonzero
+	return out
+}
+
 type inputResult struct {
 	Probe          string                             `json:"probe"`
 	Env            envInfo                            `json:"env"`
@@ -393,6 +470,10 @@ type inputResult struct {
 	Throughput     map[string]any                     `json:"throughput"`
 	Framing        map[string]any                     `json:"framing"`
 	Latency        map[string]m0probe.DurationSummary `json:"latency_ms"`
+	Exceedances    map[string]map[string]int          `json:"exceedances"`
+	SlowTicks      []slowTick                         `json:"slow_ticks"`
+	MaxTick        map[string]any                     `json:"max_tick_positions"`
+	RuntimeMetrics map[string]any                     `json:"runtime_metrics"`
 	MemoryFinal    m0probe.MemSample                  `json:"memory_final"`
 	MemorySamples  []runtimeSample                    `json:"memory_samples"`
 	MemorySummary  map[string]any                     `json:"memory_summary"`
@@ -433,6 +514,9 @@ func runInput(args []string) error {
 	batch := make([]byte, maxBatch)
 	handlerSamples := make([]time.Duration, 0, ticks)
 	latenessSamples := make([]time.Duration, 0, ticks)
+	slowTicks := make([]slowTick, 0, 16)
+	maxHandlerDur, maxHandlerTick := time.Duration(0), int64(0)
+	maxLatenessDur, maxLatenessTick := time.Duration(0), int64(0)
 	var lastEmitted int64
 	nextProgress := start.Add(30 * time.Second)
 	timer := time.NewTimer(0)
@@ -443,7 +527,11 @@ func runInput(args []string) error {
 			timer.Reset(d)
 			<-timer.C
 		}
-		latenessSamples = append(latenessSamples, time.Since(scheduled))
+		latenessDur := time.Since(scheduled)
+		latenessSamples = append(latenessSamples, latenessDur)
+		if latenessDur > maxLatenessDur {
+			maxLatenessDur, maxLatenessTick = latenessDur, i
+		}
 		target := int64(*rate) * (time.Duration(i) * *interval).Nanoseconds() / int64(time.Second)
 		n := int(target - lastEmitted)
 		lastEmitted = target
@@ -452,9 +540,28 @@ func runInput(args []string) error {
 		}
 		chunk := batch[:n]
 		gen.Fill(chunk)
+		gcBefore := gcCycles()
 		frameStart := time.Now()
 		path.Feed(chunk, m0probe.SyntheticEpochMs+(time.Duration(i)**interval).Milliseconds())
-		handlerSamples = append(handlerSamples, time.Since(frameStart))
+		handlerDur := time.Since(frameStart)
+		gcAfter := gcCycles()
+		handlerSamples = append(handlerSamples, handlerDur)
+		if handlerDur > maxHandlerDur {
+			maxHandlerDur, maxHandlerTick = handlerDur, i
+		}
+		if handlerDur >= slowTickThreshold || latenessDur >= slowTickThreshold {
+			var ms runtime.MemStats
+			runtime.ReadMemStats(&ms)
+			slowTicks = append(slowTicks, slowTick{
+				Tick:             i,
+				ScheduledSeconds: (time.Duration(i) * *interval).Seconds(),
+				LatenessMs:       float64(latenessDur) / float64(time.Millisecond),
+				HandlerMs:        float64(handlerDur) / float64(time.Millisecond),
+				GCBefore:         gcBefore,
+				GCAfter:          gcAfter,
+				HeapAllocBytes:   ms.HeapAlloc,
+			})
+		}
 		if time.Now().After(nextProgress) {
 			fmt.Fprintf(os.Stderr, "input: %.0fs/%.0fs fed=%.1f MiB frames=%d evicted=%.1f MiB elapsed=%.2fs\n",
 				(time.Duration(i) * *interval).Seconds(), planned.Seconds(), float64(path.FedBytes())/(1<<20),
@@ -516,6 +623,22 @@ func runInput(args []string) error {
 			"handler_block_approximation": handler,
 			"feed_lateness_vs_schedule":   lateness,
 		},
+		Exceedances: map[string]map[string]int{
+			"handler_block_approximation": exceedanceCounts(handlerSamples),
+			"feed_lateness_vs_schedule":   exceedanceCounts(latenessSamples),
+		},
+		SlowTicks: slowTicks,
+		MaxTick: map[string]any{
+			"max_handler_ms":    float64(maxHandlerDur) / float64(time.Millisecond),
+			"max_handler_tick":  maxHandlerTick,
+			"max_lateness_ms":   float64(maxLatenessDur) / float64(time.Millisecond),
+			"max_lateness_tick": maxLatenessTick,
+		},
+		RuntimeMetrics: map[string]any{
+			"gc_pauses_seconds":           runtimeHistogram("/gc/pauses:seconds"),
+			"scheduler_latencies_seconds": runtimeHistogram("/sched/latencies:seconds"),
+			"stw_stopping_gc_seconds":     runtimeHistogram("/sched/pauses/stopping/gc:seconds"),
+		},
 		MemoryFinal:    final,
 		MemorySamples:  samples,
 		MemorySummary:  summarizeMemorySamples(samples),
@@ -525,9 +648,11 @@ func runInput(args []string) error {
 	if err := writeJSON(*out, result); err != nil {
 		return err
 	}
-	fmt.Fprintf(os.Stderr, "input: planned=%.0fs actual=%.2fs fed=%d B (%.4f MiB/s) frames=%d handler p95=%.4f ms max=%.4f ms lateness max=%.4f ms evicted=%.1f MiB overlong=%.1f MiB pending=%d conservation=%v unexpected=%d heap=%d B footprint=%d B peak=%d B rss=%d B\n",
+	fmt.Fprintf(os.Stderr, "input: planned=%.0fs actual=%.2fs fed=%d B (%.4f MiB/s) frames=%d handler p95=%.4f ms max=%.4f ms (>16ms: %d) lateness max=%.4f ms (>16ms: %d) evicted=%.1f MiB overlong=%.1f MiB pending=%d conservation=%v unexpected=%d heap=%d B footprint=%d B peak=%d B rss=%d B\n",
 		planned.Seconds(), actual.Seconds(), fed, rateMiB, path.Frames(),
-		handler.P95Ms, handler.MaxMs, lateness.MaxMs, float64(path.EvictedBytes())/(1<<20), float64(path.OverlongDropBytes())/(1<<20),
+		handler.P95Ms, handler.MaxMs, exceedanceCounts(handlerSamples)["over_16ms"],
+		lateness.MaxMs, exceedanceCounts(latenessSamples)["over_16ms"],
+		float64(path.EvictedBytes())/(1<<20), float64(path.OverlongDropBytes())/(1<<20),
 		path.PendingBytes(), path.ConservationOK(), path.UnexpectedLostBytes(),
 		final.HeapAlloc, final.FootprintBytes, final.FootprintPeakBytes, final.RSSBytes)
 	if !path.ConservationOK() || path.UnexpectedLostBytes() != 0 {
@@ -541,17 +666,10 @@ func summarizeMemorySamples(samples []runtimeSample) map[string]any {
 		return map[string]any{"samples": 0}
 	}
 	minHeap, maxHeap := samples[0].HeapAlloc, samples[0].HeapAlloc
-	minRSS, maxRSS := samples[0].RSSBytes, samples[0].RSSBytes
-	maxFoot := int64(0)
-	maxGC := samples[0].NumGC
 	maxG := samples[0].Goroutines
 	for _, s := range samples {
 		minHeap = min(minHeap, s.HeapAlloc)
 		maxHeap = max(maxHeap, s.HeapAlloc)
-		minRSS = min(minRSS, s.RSSBytes)
-		maxRSS = max(maxRSS, s.RSSBytes)
-		maxFoot = max(maxFoot, s.FootprintBytes)
-		maxGC = max(maxGC, s.NumGC)
 		maxG = max(maxG, s.Goroutines)
 	}
 	last := samples[len(samples)-1]
@@ -560,12 +678,9 @@ func summarizeMemorySamples(samples []runtimeSample) map[string]any {
 		"heap_alloc_min_bytes":  minHeap,
 		"heap_alloc_max_bytes":  maxHeap,
 		"heap_alloc_end_bytes":  last.HeapAlloc,
-		"rss_min_bytes":         minRSS,
-		"rss_max_bytes":         maxRSS,
-		"rss_end_bytes":         last.RSSBytes,
-		"footprint_max_bytes":   maxFoot,
 		"num_gc_end":            last.NumGC,
 		"goroutines_max":        maxG,
 		"total_alloc_end_bytes": last.TotalAlloc,
+		"note":                  "periodic samples are runtime.MemStats without forced GC; process RSS/footprint only in memory_final",
 	}
 }
