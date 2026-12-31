@@ -1,0 +1,25 @@
+size
+tree
+texts
+shot @OUT@/e2e-01-initial.png
+down 527.6 300
+move 627.6 300
+up 627.6 300
+frame
+tree
+layout
+shot @OUT@/e2e-02-dragged.png
+click "写入波形数据"
+click "关闭波形"
+frame
+texts
+shot @OUT@/e2e-03-waveform-closed.png
+click "重开波形"
+frame
+texts
+shot @OUT@/e2e-04-waveform-reopened.png
+click "关闭波形"
+click "终端内容"
+frame
+texts
+quit

@@ -1,0 +1,21 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/kali20177/kart/native/internal/tiling
+cpu: Apple M2
+BenchmarkGeometryDefault-8       	 5654115	       211.0 ns/op	     576 B/op	       5 allocs/op
+BenchmarkGeometryDefault-8       	 4878517	       218.2 ns/op	     576 B/op	       5 allocs/op
+BenchmarkGeometryDefault-8       	 5656032	       212.6 ns/op	     576 B/op	       5 allocs/op
+BenchmarkGeometryDefault-8       	 5726228	       216.2 ns/op	     576 B/op	       5 allocs/op
+BenchmarkGeometryDefault-8       	 5748523	       209.5 ns/op	     576 B/op	       5 allocs/op
+BenchmarkDragRatio-8             	27084698	        45.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDragRatio-8             	26648259	        44.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDragRatio-8             	26342868	        45.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDragRatio-8             	26268264	        45.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDragRatio-8             	25890176	        45.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDragStepAndGeometry-8   	 4278109	       282.7 ns/op	     576 B/op	       5 allocs/op
+BenchmarkDragStepAndGeometry-8   	 4239682	       284.3 ns/op	     576 B/op	       5 allocs/op
+BenchmarkDragStepAndGeometry-8   	 4241794	       283.0 ns/op	     576 B/op	       5 allocs/op
+BenchmarkDragStepAndGeometry-8   	 4326237	       280.7 ns/op	     576 B/op	       5 allocs/op
+BenchmarkDragStepAndGeometry-8   	 4244696	       314.0 ns/op	     576 B/op	       5 allocs/op
+PASS
+ok  	github.com/kali20177/kart/native/internal/tiling	18.162s
