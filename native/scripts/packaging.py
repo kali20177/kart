@@ -189,17 +189,28 @@ def collect_notices(binary: Path, license_path: Path, output: Path) -> None:
         directory = dirs.get(key, "")
         if not directory:
             local = Path(target)
-            if local.is_absolute() and local.is_dir():
+            # `go version -m` reports a local `replace` (e.g. the vendored cvt
+            # patch) as "./third_party/cvt (devel)". Resolve relative paths
+            # against native/, not the caller's working directory.
+            if not local.is_absolute():
+                local = NATIVE_DIR / local
+            if local.is_dir():
                 directory = str(local)
         if not directory or not Path(directory).is_dir():
             missing_dir.append(f"{target} {target_version}")
             continue
         if path == "github.com/vivaui/viva":
             viva_dir = Path(directory)
-        lines.append(f"## {target} {target_version}")
+        heading_path, heading_version = target, target_version
+        if module["replace"] and target_version == "(devel)":
+            heading_path, heading_version = path, version
+        lines.append(f"## {heading_path} {heading_version}")
         if module["replace"]:
             lines.append("")
-            lines.append(f"Replaces {path} {version}.")
+            if target_version == "(devel)":
+                lines.append(f"Vendored at {target} with local modifications (see PATCHES.md beside the source).")
+            else:
+                lines.append(f"Replaces {path} {version}.")
         files = license_files(Path(directory))
         if not files:
             lines.append("")
