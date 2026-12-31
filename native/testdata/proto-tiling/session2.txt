@@ -1,0 +1,29 @@
+size
+texts
+tree
+shot @OUT@/e2e-05-restart-restored.png
+click "重开波形"
+frame
+texts
+shot @OUT@/e2e-06-restart-reopened.png
+click "关闭消息"
+click "关闭波形"
+click "关闭终端"
+frame
+texts
+shot @OUT@/e2e-07-empty-state.png
+click "重开消息"
+click "重置布局"
+click "关于平铺"
+wait 400
+frame
+focus
+shot @OUT@/e2e-08-modal-open.png
+key esc
+wait 400
+frame
+focus
+layout
+texts
+shot @OUT@/e2e-09-modal-closed.png
+quit
