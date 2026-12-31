@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Record what macOS actually does with the unsigned DMG and app: a
-# LaunchServices launch of a freshly copied bundle (no quarantine) and, on a
-# second copy carrying com.apple.quarantine, the Gatekeeper assessment and an
-# attempted LaunchServices open. Nothing here forges a result: if Gatekeeper
-# blocks the quarantined copy, the log says so; if it launches, the log says
-# that and the process is terminated.
+# Record what macOS actually does with the ad-hoc signed DMG and app: the
+# bundle's codesign facts, a LaunchServices launch of a freshly copied bundle
+# (no quarantine) and, on a second copy carrying com.apple.quarantine, the
+# Gatekeeper assessment and an attempted LaunchServices open. Nothing here
+# forges a result: if Gatekeeper blocks the quarantined copy, the log says so;
+# if it launches, the log says that and the process is terminated. The ad-hoc
+# signature is local only; approving the first launch is interactive.
 #
 # The "Open Anyway" / right-click override is an interactive GUI action and is
 # NOT performed by this script; see docs/m0/ticket-07-platform-packaging.md
@@ -19,7 +20,7 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SELF_DIR/package-lib.sh"
 
 [[ "$(uname -s)" == "Darwin" ]] || package_die "Gatekeeper checks need macOS"
-package_require_tools python3 hdiutil xattr spctl open pgrep
+package_require_tools python3 hdiutil xattr codesign spctl open pgrep
 mkdir -p "$PACKAGE_EVIDENCE"
 
 VERSION="$(toml_value app version)"
@@ -46,6 +47,12 @@ ditto "$MOUNT/KART.app" "$QUAR"
 OUT="$PACKAGE_EVIDENCE"
 package_record "$OUT/macos-gatekeeper-dmg-xattr.txt" xattr -l "$DMG"
 package_record "$OUT/macos-gatekeeper-dmg-spctl.txt" spctl --assess --type open --context context:primary-signature --verbose=4 "$DMG"
+# Signature facts for the shipped bundle: a valid ad-hoc signature (Identifier
+# dev.kart.native, hardened runtime) is what turns the "damaged" dialog into
+# the "unidentified developer / Open Anyway" path. spctl still rejects it
+# because there is no Developer ID certificate.
+package_record "$OUT/macos-gatekeeper-codesign-app.txt" codesign -dv --verbose=4 "$PLAIN"
+package_record "$OUT/macos-gatekeeper-codesign-verify.txt" codesign --verify --deep --strict --verbose=2 "$PLAIN"
 
 # kart_pids lists this app's processes. /var is a symlink to /private/var on
 # macOS and a quarantined copy runs from AppTranslocation, so match the bundle
@@ -86,6 +93,7 @@ launch_and_record "$OUT/macos-gatekeeper-plain-open.txt" "opened with open -n, n
 # 2. A downloaded bundle carries com.apple.quarantine; Gatekeeper evaluates it.
 xattr -w com.apple.quarantine "0083;$(date +%s);KART-ticket07;" "$QUAR"
 package_record "$OUT/macos-gatekeeper-quarantined-xattr.txt" xattr -l "$QUAR"
+package_record "$OUT/macos-gatekeeper-quarantined-codesign-verify.txt" codesign --verify --deep --strict --verbose=2 "$QUAR"
 package_record "$OUT/macos-gatekeeper-quarantined-spctl.txt" spctl --assess --type execute --verbose=4 "$QUAR"
 : > "$OUT/macos-gatekeeper-quarantined-open.txt"
 launch_and_record "$OUT/macos-gatekeeper-quarantined-open.txt" "quarantined copy opened with open -n" "$QUAR"

@@ -52,15 +52,15 @@ sed "s|@OUT@|$OUT|g" testdata/headless/cpu-raster.txt \
 1440×1120 PNG）。`-tags vivahead` 构建才导入 `headless/auto`，**不要**把 `vivahead` 写进
 `viva.toml [build] tags`，否则发布产物也带行协议入口。
 
-## 未签名打包（ticket 07）
+## 打包（ticket 07）
 
 ```sh
 ./scripts/package-macos.sh            # macOS arm64 DMG（需 macOS arm64 + Xcode CLT）
 ./scripts/package-linux.sh            # Ubuntu amd64 deb（macOS/Linux 均可交叉构建）
 ./scripts/package-windows.sh          # Windows x64 NSIS（需 Linux/Windows + makensis；Apple Silicon 上会拒绝）
-./scripts/verify-macos-gatekeeper.sh  # 记录 spctl 结果与隔离副本的 open 行为（不伪造首次放行）
+./scripts/verify-macos-gatekeeper.sh  # 记录 codesign/spctl 结果与隔离副本的 open 行为（交互「仍要打开」不脚本伪造）
 ./scripts/measure-package.sh          # 从 DMG 复制 KART.app 后测冷/热启动→窗口在屏、空闲足迹、CPU、窗口尺寸
-./scripts/test-packaging.sh           # 元数据断言 + 打包助手自测（快速，不构建包）
+./scripts/test-packaging.sh           # 元数据断言 + 打包助手自测（macOS 上含 ad-hoc 签名自测；快速，不构建包）
 ```
 
 - 产物默认写到 `build/packages/`，manifest/日志/哈希写到 `build/packages/evidence/`；
@@ -74,8 +74,12 @@ sed "s|@OUT@|$OUT|g" testdata/headless/cpu-raster.txt \
   再把 `LICENSE` 与声明注入 `.app/Contents/Resources` 或 `.deb` 的 `/usr/share/doc/kart/`（含
   `copyright`）；DMG 用 `hdiutil` 从注入后的 bundle 生成，`.deb` 用 `packaging.py inject-deb`
   重写 ar 归档并更新 `Installed-Size` 与 `md5sums`。
-- 全部产物**未签名、不公证**：macOS `spctl` 会拒绝，Windows 会显示 SmartScreen 警告。不要把
-  `vivahead` 放进 `viva.toml`；也不要在 Apple Silicon 上用 Homebrew `makensis` 出 Windows 包。
+- macOS DMG 在注入 LICENSE/声明之后、生成 DMG 之前用 `codesign --force --timestamp=none
+  --options runtime --sign -` 对最终 `.app` 做 **ad-hoc 重签**（`package_sign_adhoc_app`，仅本机
+  有效；不是开发者证书签名、不公证）。隔离后的首次打开走系统标准「无法验证 → 仍要打开」路径
+  （先点弹窗的「完成」，再到「系统设置 → 隐私与安全性 → 安全性」点「仍要打开」）；`spctl` 仍会
+  拒绝，需要用户手动放行。Windows/Linux 产物仍未签名、不公证，Windows 会显示 SmartScreen 警告。
+  不要把 `vivahead` 放进 `viva.toml`；也不要在 Apple Silicon 上用 Homebrew `makensis` 出 Windows 包。
 - `cmd/probe-linux-deps`（仅 `linux` build tag，不进入发布二进制）用于在 Ubuntu 上手工核对
   portal / zenity / kdialog / notify-send 的有无：`go run ./cmd/probe-linux-deps -what open`、
   `-what save`、`-what dir`、`-what notify`。预期行为与测试矩阵见 ticket 07 文档（本机未认证）。
