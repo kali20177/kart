@@ -9,8 +9,8 @@
 - 建立了独立于 `cmd/kart` 的终端原型：`internal/terminal`（`charm.land/cvt` v1.1.0 内核 + `github.com/aymanbagabas/go-pty` v0.2.3 PTY 会话）、`internal/ui/terminalview.go`（Viva Canvas 自绘单元格网格、SGR/256/真彩、宽字符、光标、选区、IME 预编辑与剪贴板）、`internal/proto`（页面与工具条）和 `cmd/proto-terminal` 入口。`cmd/kart` 与 ticket 01 的页面、测试未改动。
 - 真实 `/bin/sh` PTY 的启动、输入、输出、退出码、`resize`（`stty size` 观察 cols/rows）全部【已验证】；真实 **vim 9.1** 与 **`/usr/bin/nano`**（本机实际是 `pico` 符号链接，UW PICO 5.09）在 PTY 中进入/退出 alt-screen、退出后恢复主屏并继续接受 shell 命令【已验证】。
 - cvt 解析基准覆盖光标、滚动区、IL/DL、SGR、256/真彩、反显、粗体、下划线、OSC 标题、宽字符/中文/emoji/组合字符、alt-screen、5000 行 scrollback、回滚与新输出跟随、跨行/宽字符选区；Canvas 无头像素快照覆盖彩色输出、全角中文/emoji、块/下划线光标、选区与 alt-screen【已验证】。
-- 中文/日文 IME 在终端聚焦时的组合→提交路径用 headless `compose/type/keys` 与 vivahead 行协议验证：**组合中按键（Backspace/Left/Right/Enter/Esc）不进入 PTY**，提交文本进入 PTY；组合文本只出现在 Viva preedit/editor 状态【已验证，仅无头】。**真实系统 IME（候选窗、组合下划线、真实按键拦截）【未认证】**。
-- 选区拖选、Cmd+C 复制、Cmd+V/右键/工具条粘贴、复制全部走 Viva 剪贴板接口（headless 私有剪贴板）【已验证】；**真实 macOS 系统剪贴板与真实鼠标右键粘贴【未认证】**。
+- 中文/日文 IME 在终端聚焦时的组合→提交路径用 headless `compose/type/keys` 与 vivahead 行协议验证：headless 路径下组合中 Backspace/Left/Right/Enter/Esc 不进入 PTY，提交文本进入 PTY【已验证，仅无头】。**macOS 真实窗口 + 简体拼音（SCIM ITABC）已复验【已验证（macOS 实机）】**：候选窗、空格/数字选词、Esc 取消、组合中 Backspace/方向键不泄漏、点击应用内控件不残留均通过；真实 IME 下 Enter 不发送回车而提交原始拼音字母（5 B `nihao`），属于系统 IME 语义。仍存限制：终端内嵌 preedit 只显示首字符（Viva v0.7.3 按单格 `Bounds` 裁剪，候选窗正常）；组合中切到其它应用再返回会残留旧组合，下一次确认时把旧候选一并提交（未改代码）。Windows/Linux 真实 IME 与日文真实输入法仍未认证。
+- 选区拖选、Cmd+C 复制、Cmd+V/右键/工具条粘贴、复制全部在 macOS 真实窗口复验通过：真实鼠标拖选高亮、系统 `pbpaste` 与选区字节一致（中文不裂字、无多余换行）、Cmd+V/右键/工具条粘贴到 PTY 的字节与剪贴板精确一致【已验证（macOS 实机）】；Windows/Linux 真实系统剪贴板、系统菜单复制粘贴与其它应用/输入法仍未认证。
 - **发现并报告 cvt v1.1.0 一个真实缺陷**：滚动区顶边不为 1 时，CSI L/M（插入/删除行）会把光标向下移动“顶边行数”；行内容操作正确。详见“缺失 API、适配与已知缺陷”。没有删掉 vim/alt-screen 或滚动区要求。
 
 ## 环境与依赖
@@ -123,7 +123,7 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 
 - Windows PowerShell + ConPTY 的启动、UTF-8、resize、vim/nano；代码仅交叉编译通过（`GOOS=windows` `internal/terminal`、`internal/proto`）。
 - Linux 运行、终端 resize/窗口管理器行为、Linux 剪贴板与 IME（Viva issue #75 对原生文本框的影响不因本自绘终端自动解决，仍需按 M0 要求处理）。
-- macOS 真实 GUI 窗口内的 vim/nano/鼠标/输入法操作：本票的自动化都经 headless/vivahead 同一页面与渲染管线；真实窗口仅做了启动与 footprint 测量，没有 computer-use 或人工点按取证。
+- macOS 真实 GUI 窗口内的 vim/nano 交互：本票的 vim/nano/alt-screen 自动化仍经真实 PTY + headless/vivahead 同一页面与渲染管线验证；真实窗口内的鼠标选区/输入法/剪贴板已在本页“解锁后真机复验”一节复验，但真实窗口内驱动 vim/nano 未单独人工取证。
 
 ## Canvas 渲染与像素快照
 
@@ -163,17 +163,67 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 ### 已验证的无头/行协议路径
 
 - 终端控件用 `RoleTerminal` + `Handlers.Text` 返回 `window.TextInput`，`Bounds` 设为光标格（随光标位置/滚动换算），`AltSendsEscape:true`、`CopyOverride:true`、`CopyText` 返回选区文本。`OnEvent` 把 `TextSetMarked` 记为 preedit，`TextInsert/TextPaste` 才送 PTY，`TextUnmark/TextCancelComposition` 只清 preedit；返回的 `TextState` 带 `Value`/`Composing`，因此 `editor` 能看到正在组合的 `nihao`/`にほん`。
-- **组合按键不透传**：headless 驱动在终端模式会把命名键作为原始 `gfx.KeyEvent` 交给 `Handlers.Key`，即使 `State.Composing` 为真；`TerminalView.onKey` 在 `state.Composing || preedit != ""` 时吞掉所有原始按键（不编码）。真实平台上 Viva 原生文本系统在组合期间会把按键交给 IME；这个守卫让无头行为与目标一致。结果：`Compose("nihao")` 后 `backspace/left/right/enter/esc` 期间 PTY 录制文件为空；`Compose("")`（无提交结束）也不发送；`Type("日本語")`/`Type("你好")` 提交后文件精确为 `日本語你好`。
+- **组合按键不透传**：headless 驱动在终端模式会把命名键作为原始 `gfx.KeyEvent` 交给 `Handlers.Key`，即使 `State.Composing` 为真；`TerminalView.onKey` 在 `state.Composing || preedit != ""` 时吞掉所有原始按键（不编码）。真实平台上 Viva 原生文本系统在组合期间会把按键交给 IME；这个守卫让无头行为与目标一致。结果：`Compose("nihao")` 后 `backspace/left/right/enter/esc` 期间 PTY 录制文件为空；`Compose("")`（无提交结束）也不发送；`Type("日本語")`/`Type("你好")` 提交后文件精确为 `日本語你好`。真实系统拼音 IME 中 Enter 的组合语义不同（提交原始拼音字母，不发送 CR/LF），见下节实测。
 - 纯中文/日文提交均按 UTF-8 送给 PTY；PTY 固定 UTF-8，不沿用串口 GBK 设置。
 - 选区拖选：真实 shell 输出 `COPY-中文-123` 后按格坐标 `Press → Move → Release`，`SelectionText()` 精确得到整串（含两个宽字符不裂），状态行出现 `选中 11 字符`；`cmd+c` 后 headless 驱动私有剪贴板等于该串；`cmd+v` 经 `TextPaste` 事件走 `Session.Paste` 并在屏幕回显 `PASTED-中文`；右键粘贴 `RIGHT-CLICK-中文` 回显；`复制全部` 的剪贴板包含三类输出；`粘贴` 按钮把 `BUTTON-PASTE` 送入 PTY。
 - 工具条状态 `已复制…/已粘贴…/已回到底部` 作为可访问文案反馈；纯点击终端光标会清空旧选区，拖选才建立选区。
 
-### 【未认证】及限制
+### 限制与跨平台未认证（macOS 实机复验见下一节）
 
-- **真实系统 IME**：macOS/Windows/Linux 上真实中文/日文候选窗位置跟随、组合下划线、组合中真实 Backspace/方向键/Enter/Esc 的拦截与候选提交、失焦时组合提交/取消、Windows 微软拼音、Linux IBus/Fcitx。无头只能证明事件接线与“组合态不编码按键”；真实系统 IME 仍需人工/computer-use 验证。建议人工步骤：构建 `go build -o build/proto-terminal ./cmd/proto-terminal` 运行；点击终端；切换系统拼音/日文罗马字；输入拼音观察候选窗是否在光标格附近、候选窗是否遮挡/跟随；组合中按 Backspace/方向键/Esc/Enter 确认 PTY 里没有这些字母或控制字节（可在终端里先运行 `stty raw -echo; cat > /tmp/ime-check` 再操作，最后检查文件只含提交文本）；再在 Windows 10/11 与 Ubuntu X11/Wayland 重复。
-- **真实系统剪贴板**：headless 使用 Viva driver 私有剪贴板；`app.SetClipboardText`/`app.ClipboardText` 的真实 macOS/Windows/Linux 剪贴板、系统菜单复制粘贴、鼠标拖选真实窗口手势未人工验证（代码路径同一 `TerminalView`，但未经真实 OS 验收）。Linux Viva issue #75 对普通文本框的影响不在本票解决范围，自绘终端的选区不依赖原生文本框，但 Linux 菜单/剪贴板与 IME 未认证。
-- **IME preedit 绘制**：`vivahead-terminal-ime-compose.png` 为组合中截图；无头 `editor` 已断言状态为 `nihao`，截图供人工/视觉复核；真实候选窗样式仍需真机确认。
+- **真实系统 IME（跨平台）**：Windows 微软拼音、Linux IBus/Fcitx、日文/韩文真实输入法本次未验证；macOS 简体拼音的实测结果、候选窗/提交/取消/焦点行为与两项限制见下一节。真实系统 IME 的 preedit 裁剪与失焦残留是本机实测发现，不能再用无头结果代替。
+- **真实系统剪贴板（跨平台）**：Windows/Linux 真实剪贴板、系统菜单复制粘贴、macOS 系统菜单复制粘贴与其它应用仍未验证；macOS 真实窗口的鼠标拖选/快捷键/右键/工具条已复验（下一节）。Linux Viva issue #75 对普通文本框的影响不在本票解决范围，自绘终端的选区不依赖原生文本框，但 Linux 菜单/剪贴板与 IME 未认证。
+- **IME preedit 绘制**：无头 `vivahead-terminal-ime-compose.png` 由无头编辑器绘制；macOS 真实窗口中 Viva v0.7.3 的原生 preedit 只显示首字符（见下一节），真实候选窗和提交路径已确认可用。
 - 选区仅支持鼠标拖选（无双击选词、无键盘扩展选区、拖选越界无自动滚动）；滚动条未绘制（工具条“回到底部”+ 状态行 `回滚 n/5000` 提供替代）；`Handlers.TextSelection` 未接线，无障碍值不包含终端网格或选区文本（角色/标签/按钮可读，完整逐格语义不在 P0 承诺范围）；终端聚焦时 Tab 作为 `\t` 送给程序，不能用 Tab 移出焦点（可用鼠标或 Shift+Tab？本实现 Shift+Tab 编码为 CSI Z 也送 PTY，因此键盘移出终端焦点未实现，需 P0 补无障碍替代）。
+
+## 解锁后真机复验：终端 IME 与剪贴板
+
+复验日期：2026-12-31 19:43–20:06 CST，macOS 桌面已解锁（无锁屏）。机器 Apple M2 arm64，macOS 27.3.1（Darwin 27.3.0，build 26C91），Go 1.27.5 darwin/arm64，Viva v0.7.3；基线为 `go-viva-integration` `cfee6c2`，工作分支 `go-viva-ime3`（未改代码）。在 `native/` 下 `go build -o build/proto-terminal ./cmd/proto-terminal`，以 `KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i ./build/proto-terminal` 启动真实窗口（900×672，屏幕位置 (510,125)，终端 98×34 格）。预制条件：输入源 ABC 与简体拼音 `com.apple.inputmethod.SCIM.ITABC` 已启用；测试前前台为 Google Chrome（pid 1236）。操作通道：CGEvent（HID tap）做点击、按键与鼠标拖拽，`screencapture` 截图，`pbpaste`/`pbcopy` 核对系统剪贴板，TIS API 切换/读取输入源；未使用 CUA 授权或其它 GUI 代理。收尾已退出原型、恢复输入源 ABC、恢复 Chrome 前台并把剪贴板置空（`baseline.txt`、`cleanup.log`）。
+
+复现提示：本次先把输入源切到简体拼音再启动原型，候选窗立即生效；原型已运行时从 ABC 切到拼音，当前窗口仍把字母直接送给 shell，重启原型后才进入组合（原因未深入定位）。复现时请先选拼音再启动/重开窗口。
+
+### 真实中文 IME（简体拼音，SCIM ITABC）
+
+PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -echo -icanon min 1 time 0; echo RAW2-READY; cat > /tmp/.../raw2.txt`，再在终端聚焦时做 IME 操作；`cat` 把 PTY 收到的字节原样落盘，所以能区分“IME 组合/取消”与“真正写入 PTY”。
+
+| 项目 | 结果 | 实测证据与行为 |
+| --- | --- | --- |
+| 组合与候选窗 | ✓ | 在终端聚焦输入 `nihao`：候选窗出现（`1 你好 2 👋 3 你好吗 4 你号 5 你 6 你哈 …`），为原型进程的独立 layer-20 窗口；实测窗口位置 X=574,Y=253（首行光标）及 X=502,Y=349（下移后的光标），随光标格移动。截图 `01-compose-nihao-candidates.png`、`04-raw-compose-nihao.png`、`02-compose-preedit-zoom.png`。 |
+| 空格确认第一候选 | ✓ | `nihao` + 空格：`raw2.txt` 增加 6 字节 `e4bda0e5a5bd` = `你好`；正常 echo 模式下提示符回显 `sh-3.2$ 你好`（截图 `03-confirmed-nihao-shell-echo.png`）。 |
+| 数字选词 | ✓ | `shijie` 的候选序号会随使用频次重排：较早会话候选第 4 项为 `师姐`，按 `4` 写入 6 字节 `e5b888e5a790`（截图 `08-compose-shijie-candidates.png`）；干净录制 raw2 中候选已变为 `1 师姐 2 世界 3 🔎 4 时节 …`（截图 `09-compose-shijie-reordered-candidates.png`），按 `4` 写入 `时节` 的 6 字节 `e697b6e88a82`。数字键按当前显示序号选词。 |
+| Esc 取消组合 | ✓ | `ceshi` 组合中按 Esc：候选窗关闭、`raw2.txt` 长度不变；随后重新输入 `nihao` + 空格又能正确写入 `你好`（`ime-raw2.log`，截图 `07-raw-after-esc.png`、`23-raw-clean-capture-displayed.png`）。 |
+| 组合中 Backspace / 方向键 | ✓ | `nihao` 组合中按 Backspace：候选变为 `你哈` 等（`niha`），`raw2.txt` 仍 0 字节；补回 `o` 后再按 Left×2、Right、Up、Down：候选窗仍在（箭头可切换/展开候选网格），`raw2.txt` 始终 0 字节，没有 `0x7f`、`ESC [` 等控制序列进入 PTY。截图 `05-raw-after-backspace.png`、`06-raw-after-arrows-candidate-grid.png`；`ime-raw2.log`。 |
+| 组合中 Enter | ✓（语义与无头不同） | `nihao` 组合中按 Enter：`raw2.txt` 增加 5 字节 `6e6968616f` = ASCII `nihao`，候选窗关闭；没有 `0x0a`/`0x0d`。即真实系统 IME 把原始拼音字母提交给 PTY，而不是向 shell 发送回车。无头脚本中“Enter 不改变 PTY 文件”的结论不适用于真实 IME。 |
+| 点击应用内其它控件（“回到底部”） | ✓ | `shijie` 组合中点击工具条“回到底部”：候选窗消失、PTY 0 字节、状态显示“已回到底部”；重新点击终端并输入 `nihao` + 空格时只写入 `你好` 6 字节，没有旧组合残留（`ime-session.log` F 段；截图 `10-toolbar-click-before.png`、`11-toolbar-click-after.png`）。 |
+| 组合中切到其它应用 | ✗ 残留（未修复） | `ceshi` 组合中激活 Chrome：候选窗隐藏、PTY 仍 0 字节；重新激活原型窗口（不点击）后光标格仍显示旧 preedit 首字母 `c`（截图 `13-app-reactivated-no-click.png`、`13b-app-reactivated-preedit-zoom.png`）；点击终端后再输入 `nihao` + 空格，PTY 一次写入 12 字节 = `测试`（`e6b58be8af95`）+ `你好`（`e4bda0e5a5bd`），即旧组合的首候选在下一次确认时一并提交。两次独立复验结果相同（`ime-session.log` G、G2 段；`ime-raw-focus-residue.bin` 的 `测试` 段）。 |
+| 内嵌 preedit 绘制 | ✗ 仅显示首字符（未修复） | 组合 `nihao`/`shijie`/`ceshi` 时，终端光标格只显示首字符（`n`/`s`/`c`，蓝底白字），其余组合字母不可见；候选窗只列候选词，不显示完整拼音串。根因核对：Viva v0.7.3 `internal/platform/darwin/core_text.m` 的 `viva_text_input_bitmap` 以 `frameSize.width * scale` 作为纹理宽，而 `TerminalView.textInput` 按 Viva 终端约定把 `Bounds` 设为单格光标（`cellW×cellH`），故组合串被裁到一个格；无头编辑器按多格绘制，未暴露此问题。提交、取消与候选窗本身不受影响（截图 `02-compose-preedit-zoom.png`、`08-compose-shijie-candidates.png`、`04-raw-compose-nihao.png`）。 |
+
+真实窗口内未观察到组合下划线单独绘制：preedit 首字符直接覆盖在终端块光标上（蓝底白字）。纯中文、混合 ASCII+中文的提交均按 UTF-8 到达 PTY；raw2 干净录制 23 字节为 `nihao你好时节你好`（`6e6968616f e4bda0e5a5bd e697b6e88a82 e4bda0e5a5bd`），与操作日志逐项对应（`ime-raw-clean.bin`、`ime-raw-clean.hex`、`ime-raw2.log`）。
+
+### 真实 macOS 选区、复制与粘贴
+
+终端清屏后用 `printf 'KART复制测试 ABC 123\n' | tee ...` 输出一行可读文本（`clip-source.txt` 25 B，含换行）。用 CGEvent 左键从该行第 0 列中心拖到第 19 列中心，选区蓝底高亮，状态行显示“选中 16 字符”（16 个 Unicode 标量、20 个显示列；宽字符占位格一起高亮）。
+
+| 操作 | 结果 | 实测证据与行为 |
+| --- | --- | --- |
+| 鼠标拖拽选区 | ✓ | 拖选 `KART复制测试 ABC 123`；状态行“选中 16 字符”，截图 `16-drag-selection-highlight.png`。中文两列宽字符未被拆开。 |
+| Cmd+C 复制 | ✓ | 系统 `pbpaste` 为 24 字节 `4b415254 e5a48de588b6 e6b58be8af95 20414243 20313233`，与选区逐字节相同（无换行、复/制/测/试 的 UTF-8 均完整）；状态行“已复制选中 16 字符”，截图 `17-after-cmd-c.png`、`clipboard-checks.log`。 |
+| 工具条“复制选中” | ✓ | 先把剪贴板覆盖为哨兵串，点击后 `pbpaste` 仍为上述 24 字节选区文本；状态行“已复制选中 16 字符”，截图 `18-copy-selected-button.png`。 |
+| 工具条“复制全部” | ✓ | 状态行“已复制全部 553 字符”；`pbpaste` 共 605 字节（`all.txt`），包含整屏/回滚文本，`KART复制测试 ABC 123` 出现 2 次（粘贴的命令行与输出行），中文未裂；截图 `19-copy-all-button.png`。 |
+| Cmd+V 粘贴 | ✓ | 剪贴板设为 `PASTED-中文-你好-789\n`，在 `cat > cmdv.txt` 运行时按 Cmd+V，Ctrl+D 结束；`cmdv.txt` 与该剪贴板字节完全一致（`cmp` 相同，25 字节）；截图 `20-cmd-v-paste-into-cat.png`。Cmd+V 经 Viva `TextPaste` 事件走 `Session.Paste`，不更新工具条“已粘贴”状态。 |
+| 右键粘贴 | ✓ | 剪贴板设为 `RIGHT-中文-你好-321\n`，在终端空区右键：直接粘贴（不弹右键菜单），状态行“已粘贴 16 字符”；`rightclick.txt` 与该剪贴板字节完全一致（24 字节）；截图 `21-rightclick-paste.png`。 |
+| 工具条“粘贴” | ✓ | 剪贴板设为 `BUTTON-中文-粘贴-654\n`，点击“粘贴”按钮：状态行“已粘贴 17 字符”；`buttonpaste.txt` 与该剪贴板字节完全一致（25 字节）；截图 `22-toolbar-paste-button.png`。 |
+
+即真实 macOS 系统剪贴板与终端选区是双向打通的：拖选→Cmd+C/按钮→`pbpaste` 字节一致；`pbcopy` 写入 UTF-8 文本→Cmd+V/右键/按钮→shell/cat 收到逐字节相同的内容。点终端空白处会清空旧选区；右键没有上下文菜单，固定走“直接粘贴”路径。
+
+### 仍未认证与仍存限制
+
+- 【未认证】Windows 微软拼音/ConPTY、Linux IBus/Fcitx（X11/Wayland）的真实 IME；日文/韩文真实输入法（本次仅简体拼音）；Windows/Linux 与 macOS 系统“编辑”菜单的复制/粘贴路径（本次走终端快捷键、右键、工具条）；不同缩放比/多显示器下候选窗位置；真实 `vim`/nano 内的 IME 组合与粘贴（本次 IME/剪贴板在 shell 与 `cat` 录制会话中验证）。
+- 【限制，未修复】终端内嵌 preedit 只显示首字符：Viva v0.7.3 原生编辑器纹理宽等于 `TextInput.Bounds.Width`，而 `TerminalView.textInput` 传 `cellW×cellH` 单格光标（上游注释也建议终端传光标格）。候选窗与最终提交正常，但长拼音的 inline 组合过程不可见。P0 需在原型侧按组合宽度扩展 `Bounds` 或请上游按终端网格绘制完整 preedit；本票未改代码。
+- 【限制，未修复】组合中切到其它应用再返回：候选窗隐藏但组合未取消，旧 preedit 首字符仍显示；下一次确认会把旧组合与本次组合一起提交（实测 `ceshi` 残留后输入 `nihao`，PTY 收到 `测试你好`）。点击应用内工具条不会触发该问题；失焦处理（结束/取消 marked text）需在 Viva 或原型侧补，本票未改代码。
+- 【行为】真实系统 IME 的组合中 Enter 是“提交原始拼音字母”（ASCII，无 CR/LF），不是无头环境中的“丢弃且不写入 PTY”；组合中空格/数字提交候选，Esc 取消，Backspace/方向键只作用于 IME，不向 PTY 泄漏字节。
+- 【行为】右键直接粘贴、无上下文菜单；Cmd+V 走 TextPaste 不更新工具条状态，右键/工具条粘贴会显示“已粘贴 N 字符”；输入源需在原型启动前选为拼音（运行中切换后重开窗口才生效）。
+
+证据目录：`docs/m0/artifacts/ticket-03/ime-clipboard/`（`00-initial-window.png` … `24-focus-residue-clean-display.png`，`ime-raw-clean.bin`/`.hex`/`.txt`、`ime-raw-focus-residue.bin`/`.hex`/`.txt`、`baseline.txt`、`cleanup.log`、`ime-session.log`、`ime-raw2.log`、`clipboard-checks.log`、`clip-source.txt`/`all.txt`/`cmdv.txt`/`rightclick.txt`/`buttonpaste.txt`）。证据中的原始字节与文件哈希/内容见 `clipboard-checks.log`；截图来自 `screencapture -x -R` 或 `-l`，未裁剪原图（放大图仅用于目视首字符，文件名含 `zoom`）。
 
 ## 性能与内存测量
 
@@ -248,22 +298,23 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 | --- | --- | --- | --- |
 | 1 | PTY 可启动 Unix shell，Windows 可验证 PowerShell 与 ConPTY，输出进入 cvt 并显示在 Viva Canvas 网格 | Unix macOS arm64 ✓【已验证】；Windows PowerShell/ConPTY【未认证】 | `/bin/sh -i` 真实 PTY 输入输出/退出码 7、resize `stty size` 6 20→11 37；PTY 输出经 `Kernel.Feed` 进入 cvt，Canvas `LabelRuns` 绘制并经像素快照/`vivahead` 截图验证；Windows 仅 `GOOS=windows` 交叉编译通过，未运行 PowerShell/ConPTY |
 | 2 | vim 与 nano 可进入和退出 alt-screen，画面恢复；颜色与 SGR、宽字符与中文显示正确，滚动区、插入删除行与光标行为通过基准 | vim/nano/颜色/宽字符/中文/光标基准 ✓【已验证】；cvt 偏移滚动区 IL/DL 光标缺陷已报告；GNU nano 未安装 | 真实 vim 9.1 与 `/usr/bin/nano`（UW PICO 5.09）PTY 进出 alt-screen、主屏标记恢复、退出后 shell 可继续；内核解析基准覆盖光标/滚动区/IL-DL/SGR/256/真彩/反显/粗体/下划线/OSC 标题/宽字符中文/emoji/组合字符；像素快照覆盖彩色/中文/光标/选区/alt-screen；**cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷**有可复现测试与说明，未修复/未换内核。GNU nano 与真实 GUI 视觉未认证 |
-| 3 | 中文和日文 IME 组合输入可以在终端聚焦时完成，组合按键不误发到 shell；选区与复制粘贴可用 | 无头/行协议路径 ✓【已验证】；真实系统 IME【未认证】；真实系统剪贴板/鼠标粘贴【未认证】 | headless 测试与 vivahead：中文/日文 preedit 经 `editor` 可见，组合中 backspace/left/right/enter/esc 不进入 PTY（raw 文件为空），提交后 raw 文件精确 `日本語你好`/`你好日本語`；拖选中文不裂、Cmd+C/Cmd+V/右键/复制全部/粘贴按钮通过 headless 私有剪贴板验证；真实系统 IME 候选窗/组合按键拦截、真实系统剪贴板/右键粘贴需人工/computer-use，未认证 |
+| 3 | 中文和日文 IME 组合输入可以在终端聚焦时完成，组合按键不误发到 shell；选区与复制粘贴可用 | 无头/行协议路径 ✓【已验证】；macOS 真实简体拼音 IME 与真实系统剪贴板/鼠标选区 ✓【已验证（macOS 实机），附限制】；Windows/Linux 与日文真实 IME【未认证】 | headless 测试与 vivahead：中文/日文 preedit 经 `editor` 可见，组合中 backspace/left/right/enter/esc 不进入 PTY（raw 文件为空），提交后 raw 文件精确 `日本語你好`/`你好日本語`；拖选中文不裂、Cmd+C/Cmd+V/右键/复制全部/粘贴按钮通过 headless 私有剪贴板验证。真实窗口（macOS 27.3.1，SCIM ITABC）：候选窗、空格/数字选词、Esc 取消、Backspace/方向键不泄漏、点击工具条取消无残留、Enter 提交原始拼音（无 CR/LF）；真实鼠标拖选 `KART复制测试 ABC 123` 高亮，Cmd+C/复制选中/复制全部/Cmd+V/右键/粘贴按钮经 `pbpaste` 与落盘文件字节校验一致。限制：终端内嵌 preedit 只显示首字符；切到其它应用再返回会残留旧组合并在下次确认时一并提交（见“解锁后真机复验”）。Windows/Linux、日文真实 IME、系统菜单复制粘贴未认证 |
 | 4 | 测试包含解析基准与可选的无头像素快照；记录帧耗时、内存与缺失 API 的适配或替代方案 | ✓【已验证】 | 解析基准/内核测试、benchmark（table）、`-tags vivahead` 像素快照与断言（4+6 张 PNG）、e2e 行协议脚本；帧耗时（headless paint p95 约 0.55–1.0 ms，feed+frame p95 约 0.91–1.25 ms）、heap（5000 行 delta 约 19.8 MiB）、真实窗口 footprint（空闲 33 MB、5000 行后 57 MB，peak 36/66 MB）；缺失 API 见上一节（标题 getter、滚动视图 cell、主题调色板、IME 守卫、TERM、go-pty 竞态、cvt IL/DL 缺陷、OSC52/鼠标/Kitty/同步输出/闪烁/图形/无障碍缺项） |
-| 5 | 任何关键能力缺失都被报告，不悄悄删掉 vim 或 alt-screen 要求 | ✓【已验证】 | 本页“已知缺陷/能力缺项”逐项列出；vim/nano/alt-screen 真实 PTY 与 vivahead 像素均保留；cvt IL/DL 光标缺陷、真实 IME/剪贴板/跨平台未认证均明确标注；未用删除能力的方式通过测试 |
+| 5 | 任何关键能力缺失都被报告，不悄悄删掉 vim 或 alt-screen 要求 | ✓【已验证】 | 本页“已知缺陷/能力缺项”逐项列出；vim/nano/alt-screen 真实 PTY 与 vivahead 像素均保留；cvt IL/DL 光标缺陷、macOS 真实 IME/剪贴板的两项限制与跨平台未认证均明确标注；未用删除能力的方式通过测试 |
 
 ## 风险、未决与对 M0 判定的建议输入
 
 1. **cvt v1.1.0 IL/DL 偏移滚动区光标缺陷**是当前唯一发现会影响正确性的内核缺陷，需要 lead/上游决定修复路径（等 cvt 修复或适配层补丁）；建议在 M0 判定文档中单列，别让它隐没在“基准通过”里。
-2. **真实系统 IME 与真实系统剪贴板**仍是第 3 条的两个缺口；无头证明事件接线与不泄漏，但必须按上文人工步骤在 macOS、Windows 10/11、Ubuntu X11/Wayland 验证；Linux 原生文本框 issue #75 也仍需按 M0 要求解决/替换（本票未处理）。
-3. **Windows/Linux 未运行**：仅交叉编译通过；PowerShell + ConPTY 的 UTF-8/TERM/resize/vim/nano 未认证，Linux 运行与剪贴板/IME 未认证。
+2. **真实系统 IME 与真实系统剪贴板**：macOS 简体拼音与真实剪贴板/鼠标选区已在真实窗口复验（见“解锁后真机复验”），第 3 条在 macOS 上不再只是 headless 证据；仍须在 Windows 10/11、Ubuntu X11/Wayland 复验 IME/剪贴板，并处理本次发现的两项 macOS 限制（终端内嵌 preedit 单格裁剪、失焦残留旧组合）；Linux 原生文本框 issue #75 仍需按 M0 要求解决/替换（本票未处理）。
+3. **Windows/Linux 未运行**：仅交叉编译通过；PowerShell + ConPTY 的 UTF-8/TERM/resize/vim/nano 未认证，Linux 运行与剪贴板/IME 未认证（Windows/Linux 真实 IME/剪贴板同样未认证）。
 4. **GNU nano 未安装**：本机 `/usr/bin/nano` 是 macOS 的 UW PICO 5.09 符号链接；如果验收特指 GNU nano，需要另装后重跑 `TestPTYNanoEntersLeavesAltScreenAndRestoresMain` 与 `testdata/headless/terminal.txt` 的 nano 段（协议同为 CSI ?1049h/l，预期成立但未实测）。
 5. **性能口径**：帧耗时是 headless `Frame()`（声明/布局/Canvas 绘制），不是真实窗口在屏呈现/GPU 光栅时间；内存为单次 `footprint` 采样与 GC 后 heap，未做长时间、1 MiB/s 串口持续流、或多会话压力测试；快照每帧约 380 KB 分配是 P0 优化点。
 6. **未接线能力**：OSC 52、鼠标上报、Kitty 键盘协议/KeyReleases、同步输出重绘定时器、光标闪烁、图形/超链接、终端网格无障碍/键盘移出焦点；均记录在上一节，P0 应按需要补齐，本票未声称支持。
-7. 真实窗口只做了启动 + footprint 测量；没有 computer-use 逐次点击/真实系统 IME/剪贴板/鼠标拖选取证；真实窗口与 headless/vivahead 共用同一页面与渲染路径，但若 M0 要求真实窗口人工基线，应另行人工验收。
+7. 真实窗口已完成启动、footprint 及真实 IME/剪贴板/鼠标拖选复验（见“解锁后真机复验”）；真实窗口内的 vim/nano 交互未单独人工取证，本票 vim/nano/alt-screen 自动化仍为真实 PTY + headless/vivahead 同一页面与渲染路径；若 M0 要求真实窗口 vim/nano 人工基线，应另行人工验收。
 
 ### 归档证据（`docs/m0/artifacts/ticket-03/`）
 
 - `terminal-color.png`、`terminal-underline-cursor.png`、`terminal-selection.png`、`terminal-alt-screen.png`：`-tags vivahead` 离屏像素快照（900×640，Scale=1；新增无头像素测试生成）。
 - `vivahead-terminal-color.png`、`vivahead-terminal-vim.png`、`vivahead-terminal-vim-insert.png`、`vivahead-terminal-after-vim.png`、`vivahead-terminal-nano.png`、`vivahead-terminal-ime-compose.png`：`cmd/proto-terminal` 经 vivahead 行协议驱动真实 PTY/vim/nano 的截图（900×640，Scale=1）。
 - `vivahead-terminal.log`（脚本完整应答，无 `error`，`ok bye`）、`ime-raw.txt`（PTY 原始 15 字节 `你好日本語`）、`metrics.txt`（帧/堆/基准/footprint 原始输出）、`verify-terminal.log`（`verify-terminal.sh` 全量输出）。
+- `ime-clipboard/`：解锁后真实窗口的简体拼音 IME 与 macOS 选区/剪贴板复验（26 张 PNG，以及原始 PTY 字节、操作日志、系统剪贴板/文件 `cmp` 检查 `clipboard-checks.log`）；索引与结论见“解锁后真机复验：终端 IME 与剪贴板”。
