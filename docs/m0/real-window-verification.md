@@ -114,7 +114,7 @@ KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal
 ### 200k 演示数据、60 Hz 重绘与缩放/平移
 
 1. **载入 200000 点**：点 `载入演示数据` → 状态行 `点数：200000 / 200000 丢弃：0 窗口：5000 点`，三通道 `Sin`/`Cos`/`Pressure` 自动出现复选框，孤立 `Pressure=1400` 尖峰可见（`wave-02-demo200k.png`）。
-   - **首帧一次性卡顿**：`VIVA_TRACE` frame 7 `paint=167.276 ms publish=4.369 ms present=22.272 ms input-to-present=194.155 ms`，实例数由 13 增至 21,116（`changed=21108`）。这是把选中的 5000 点窗口（3 通道）首帧建实例/上传一次的成本；之后同负载的重绘回到 1 ms 级。对用户可见为约 0.2 s 的载入停顿；**这是真实窗口发现，headless `Driver.Paint`（约 1.5 ms）没有包含 Viva 的实例建立与 GPU 提交**。P0 若要求 200k 载入无感，应分批/分帧建立或降低首帧实例数。
+   - **首帧一次性卡顿（已修复，见 [waveform-first-frame-fix.md](waveform-first-frame-fix.md)）**：`VIVA_TRACE` frame 7 `paint=167.276 ms publish=4.369 ms present=22.272 ms input-to-present=194.155 ms`，实例数由 13 增至 21,116（`changed=21108`），`passes=2`。后续定位表明 `paint` 是 event pass 与图表重绘两次页面绘制之和，且 event pass 的 `Clicked()` 回调内同步执行了 200,000 行演示文本的生成与解析：headless 实测 `LoadDemoData()` 单独耗时 132.6–136.2 ms（文本生成 54.3–61.0 ms、解析+追加 87.6–90.7 ms、200 次 refresh 约 0.05 ms），而载入后首次图表 `Driver.Paint` 仅 6.7–7.4 ms、`present` 4.0–6.8 ms；因此“这是把选中的 5000 点窗口首帧建实例/上传一次的成本”的归因不完整，主因是窗口线程上的同步文本往返。后续修复把演示数据直接写入已解码列（`Stream.AppendSamples`），同一驱动脚本、960×640 真实窗口 5 次复验：首帧 `paint` 11.2–20.9 ms（中位 14.6）、`input-to-present` 22.5–35.4 ms（中位 23.5）、`present` 3.5–9.5 ms，无 >100 ms 帧；稳态 60 Hz 指针重绘与缩放/暂停拖拽亦未退化（详见该文与 `artifacts/waveform-fix/`）。
 2. **60 Hz 指针移动重绘**（移动 240 步，每步约 16 ms，覆盖 200k 环上的绘图区；每帧仍执行 `drawChart`，Viva 保留图表路径，仅游标/读值变化）：变化 238 帧（frame 9–246）
 
    | 指标 | p50 | p95 | max | mean |
@@ -158,7 +158,7 @@ KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal
 
 说明：footprint 采样有波动（同一进程 69–83 MB），以峰值 90 MB 为准；200k × 3 通道环形缓冲理论内存 6.4 MB（ticket 04 已测），其余为 Viva/Metal/追踪开销。无 8 小时长稳/泄漏结论。
 
-均满足 60 Hz 预算（16.6 ms/帧）：最重的稳态改变路径帧（缩放/平移重建 ~9k 实例）`paint+publish+present` 中位约 0.8–3.7 ms，`present-interval` 稳定在注入节奏（14–18 ms 中位、p95 19–22 ms）。
+均满足 60 Hz 预算（16.6 ms/帧）：最重的稳态改变路径帧（缩放/平移重建 ~9k 实例）`paint+publish+present` 中位约 0.8–3.7 ms，`present-interval` 稳定在注入节奏（14–18 ms 中位、p95 19–22 ms）。注：`present-interval` 是相邻非空帧呈现时刻之差，包含输入注入/空闲等待与 V-Sync/显示刷新，不等同纯帧渲染成本；G10 指标映射与统一帧口径（`paint`/`publish`/`present`/`input-to-present` 的定义与建议）见 [waveform-first-frame-fix.md](waveform-first-frame-fix.md)。
 
 ## Ticket 07：交互式 Gatekeeper 首次放行复验
 
@@ -186,7 +186,7 @@ KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal
 
 - 三个原型进程均已退出（`pgrep proto-*` 无结果），`System Settings` 已退出，前台已恢复为 Google Chrome。
 - `native/build/` 为 git 忽略目录，保留构建产物（三个原型二进制、`build/packages/` 的 DMG 与 evidence、`build/realwin/` 原始截图与完整 trace）；可复核的长期证据已复制到 `docs/m0/artifacts/real-window/`。未删除不被允许的工作树或 ticket 状态。
-- 未改产品代码；唯一代码/行为相关发现（tiling 键盘焦点活动块滞后一帧、波形载入首帧 167 ms）已记录在本文，供 P0 处理。
+- 未改产品代码；唯一代码/行为相关发现（tiling 键盘焦点活动块滞后一帧、波形载入首帧 167 ms）已记录在本文，供 P0 处理。其中波形载入首帧已在后续 [waveform-first-frame-fix.md](waveform-first-frame-fix.md) 修复（真实窗口首帧 paint 11–21 ms / input-to-present 22–35 ms）。
 - 完成前已 `git merge go-viva-integration`（合入 `92e467a` 的 m0-load-probe 基线，合并提交 `48f802b`），合并后在 `native/` 重跑 `go test ./... -count=1`：全部包通过（e2e 13.2 s，含 m0probe/m0probeui 等 14 个 ok）。
 
 ## 证据索引（`docs/m0/artifacts/real-window/`）

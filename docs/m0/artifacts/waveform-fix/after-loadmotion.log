@@ -1,0 +1,488 @@
+viva trace: w1 open "KART 波形原型" 960x640
+viva trace: w1 frame 1 reason=open passes=1 retries=0 paint=59.260ms publish=0.023ms instances=13 changed=all labels=11 accessibility nodes=4
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 2 reason=resize,scale passes=1 retries=0 paint=0.053ms publish=0.012ms instances=13 changed=8 present=0.060ms
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 3 reason=resize passes=1 retries=0 paint=0.061ms publish=0.010ms instances=13 changed=0 empty present=0.001ms
+viva trace: w1 event visibility shown
+viva trace: w1 event focus activate
+viva trace: w1 frame 4 reason=focus passes=1 retries=0 paint=0.042ms publish=0.009ms instances=13 changed=0 empty present=0.002ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 5 reason=pointer passes=1 retries=0 paint=0.084ms publish=0.023ms input-age=0.427ms instances=13 changed=1 present=0.171ms input-to-present=0.601ms present-interval=1761.780ms
+viva trace: w1 event pointer down
+viva trace: w1 frame 6 reason=pointer passes=1 retries=0 paint=0.043ms publish=0.017ms input-age=30.985ms instances=13 changed=1 accessibility nodes=4 present=0.124ms input-to-present=31.111ms present-interval=122.380ms
+viva trace: w1 event pointer up
+viva trace: w1 frame 7 reason=pointer passes=2 retries=0 paint=11.157ms publish=4.774ms input-age=16.111ms instances=21160 changed=21152 labels=25 accessibility nodes=8 present=7.359ms input-to-present=23.473ms present-interval=37.408ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 8 reason=pointer passes=1 retries=0 paint=2.544ms publish=1.940ms input-age=5.790ms instances=21164 changed=21156 labels=25 present=2.950ms input-to-present=8.742ms present-interval=1187.859ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 9 reason=pointer passes=1 retries=0 paint=2.409ms publish=1.072ms input-age=3.637ms instances=21164 changed=4 labels=25 present=0.570ms input-to-present=4.209ms present-interval=18.146ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 10 reason=pointer passes=1 retries=0 paint=1.840ms publish=0.647ms input-age=2.656ms instances=21164 changed=4 labels=25 present=0.937ms input-to-present=3.594ms present-interval=12.556ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 11 reason=pointer passes=1 retries=0 paint=1.786ms publish=0.716ms input-age=2.675ms instances=21164 changed=4 labels=25 present=0.571ms input-to-present=3.248ms present-interval=13.927ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 12 reason=pointer passes=1 retries=0 paint=1.960ms publish=0.673ms input-age=2.775ms instances=21164 changed=4 labels=25 present=0.414ms input-to-present=3.190ms present-interval=15.979ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 13 reason=pointer passes=1 retries=0 paint=1.666ms publish=0.663ms input-age=2.506ms instances=21164 changed=4 labels=25 present=0.803ms input-to-present=3.310ms present-interval=15.658ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 14 reason=pointer passes=1 retries=0 paint=1.759ms publish=0.690ms input-age=2.592ms instances=21164 changed=4 labels=25 present=0.393ms input-to-present=2.987ms present-interval=22.132ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 15 reason=pointer passes=1 retries=0 paint=1.690ms publish=0.734ms input-age=2.557ms instances=21164 changed=4 labels=25 present=0.376ms input-to-present=2.934ms present-interval=12.034ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 16 reason=pointer passes=1 retries=0 paint=1.772ms publish=0.670ms input-age=2.625ms instances=21164 changed=4 labels=25 present=0.333ms input-to-present=2.959ms present-interval=15.069ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 17 reason=pointer passes=1 retries=0 paint=1.832ms publish=0.663ms input-age=2.638ms instances=21164 changed=4 labels=25 present=0.375ms input-to-present=3.014ms present-interval=15.090ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 18 reason=pointer passes=1 retries=0 paint=1.654ms publish=0.661ms input-age=2.479ms instances=21164 changed=4 labels=25 present=0.318ms input-to-present=2.799ms present-interval=15.038ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 19 reason=pointer passes=1 retries=0 paint=1.709ms publish=0.645ms input-age=2.462ms instances=21164 changed=4 labels=25 present=0.302ms input-to-present=2.765ms present-interval=16.095ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 20 reason=pointer passes=1 retries=0 paint=1.906ms publish=0.813ms input-age=2.845ms instances=21164 changed=4 labels=25 present=0.349ms input-to-present=3.197ms present-interval=19.661ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 21 reason=pointer passes=1 retries=0 paint=1.737ms publish=0.729ms input-age=2.619ms instances=21164 changed=4 labels=25 present=0.447ms input-to-present=3.068ms present-interval=12.174ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 22 reason=pointer passes=1 retries=0 paint=1.649ms publish=0.639ms input-age=2.550ms instances=21164 changed=4 labels=25 present=0.339ms input-to-present=2.890ms present-interval=16.945ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 23 reason=pointer passes=1 retries=0 paint=1.547ms publish=0.618ms input-age=2.330ms instances=21164 changed=4 labels=25 present=0.293ms input-to-present=2.624ms present-interval=16.152ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 24 reason=pointer passes=1 retries=0 paint=1.611ms publish=0.567ms input-age=2.293ms instances=21164 changed=4 labels=25 present=0.302ms input-to-present=2.596ms present-interval=14.836ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 25 reason=pointer passes=1 retries=0 paint=1.568ms publish=0.658ms input-age=2.339ms instances=21164 changed=4 labels=25 present=0.342ms input-to-present=2.683ms present-interval=20.236ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 26 reason=pointer passes=1 retries=0 paint=1.714ms publish=0.824ms input-age=2.634ms instances=21164 changed=4 labels=25 present=0.442ms input-to-present=3.078ms present-interval=14.042ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 27 reason=pointer passes=1 retries=0 paint=1.719ms publish=0.674ms input-age=2.607ms instances=21164 changed=4 labels=25 present=0.319ms input-to-present=2.927ms present-interval=15.097ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 28 reason=pointer passes=1 retries=0 paint=1.702ms publish=0.648ms input-age=2.535ms instances=21164 changed=4 labels=25 present=0.401ms input-to-present=2.937ms present-interval=15.360ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 29 reason=pointer passes=1 retries=0 paint=1.741ms publish=0.703ms input-age=2.627ms instances=21164 changed=4 labels=25 present=0.373ms input-to-present=3.002ms present-interval=16.260ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 30 reason=pointer passes=1 retries=0 paint=1.736ms publish=0.677ms input-age=2.543ms instances=21164 changed=4 labels=25 present=0.326ms input-to-present=2.870ms present-interval=13.138ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 31 reason=pointer passes=1 retries=0 paint=1.831ms publish=0.708ms input-age=2.710ms instances=21164 changed=4 labels=25 present=0.392ms input-to-present=3.104ms present-interval=19.407ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 32 reason=pointer passes=1 retries=0 paint=1.840ms publish=0.656ms input-age=2.655ms instances=21164 changed=4 labels=25 present=0.357ms input-to-present=3.013ms present-interval=15.391ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 33 reason=pointer passes=1 retries=0 paint=1.675ms publish=0.610ms input-age=2.441ms instances=21164 changed=4 labels=25 present=0.305ms input-to-present=2.748ms present-interval=14.823ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 34 reason=pointer passes=1 retries=0 paint=1.702ms publish=0.772ms input-age=2.667ms instances=21164 changed=4 labels=25 present=0.524ms input-to-present=3.194ms present-interval=22.518ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 35 reason=pointer passes=1 retries=0 paint=1.616ms publish=0.841ms input-age=2.642ms instances=21164 changed=4 labels=25 present=0.375ms input-to-present=3.019ms present-interval=13.451ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 36 reason=pointer passes=1 retries=0 paint=1.641ms publish=0.655ms input-age=2.410ms instances=21164 changed=4 labels=25 present=0.325ms input-to-present=2.736ms present-interval=13.626ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 37 reason=pointer passes=1 retries=0 paint=1.613ms publish=0.587ms input-age=2.364ms instances=21164 changed=4 labels=25 present=0.291ms input-to-present=2.657ms present-interval=15.652ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 38 reason=pointer passes=1 retries=0 paint=1.589ms publish=0.599ms input-age=2.322ms instances=21164 changed=4 labels=25 present=0.306ms input-to-present=2.629ms present-interval=14.057ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 39 reason=pointer passes=1 retries=0 paint=1.759ms publish=0.662ms input-age=2.689ms instances=21164 changed=4 labels=25 present=0.341ms input-to-present=3.032ms present-interval=24.433ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 40 reason=pointer passes=1 retries=0 paint=1.847ms publish=0.662ms input-age=2.633ms instances=21164 changed=4 labels=25 present=0.331ms input-to-present=2.966ms present-interval=12.476ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 41 reason=pointer passes=1 retries=0 paint=1.715ms publish=0.663ms input-age=2.495ms instances=21164 changed=4 labels=25 present=0.290ms input-to-present=2.786ms present-interval=12.368ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 42 reason=pointer passes=1 retries=0 paint=1.601ms publish=0.618ms input-age=2.435ms instances=21164 changed=4 labels=25 present=0.326ms input-to-present=2.763ms present-interval=16.482ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 43 reason=pointer passes=1 retries=0 paint=1.647ms publish=0.601ms input-age=2.403ms instances=21164 changed=4 labels=25 present=0.301ms input-to-present=2.705ms present-interval=14.510ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 44 reason=pointer passes=1 retries=0 paint=1.823ms publish=0.832ms input-age=2.835ms instances=21164 changed=4 labels=25 present=0.381ms input-to-present=3.218ms present-interval=23.082ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 45 reason=pointer passes=1 retries=0 paint=1.740ms publish=0.684ms input-age=2.568ms instances=21164 changed=4 labels=25 present=0.294ms input-to-present=2.864ms present-interval=12.861ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 46 reason=pointer passes=1 retries=0 paint=1.602ms publish=0.671ms input-age=2.415ms instances=21164 changed=4 labels=25 present=0.356ms input-to-present=2.772ms present-interval=14.065ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 47 reason=pointer passes=1 retries=0 paint=1.694ms publish=0.658ms input-age=2.523ms instances=21164 changed=4 labels=25 present=0.316ms input-to-present=2.840ms present-interval=15.807ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 48 reason=pointer passes=1 retries=0 paint=1.553ms publish=0.622ms input-age=2.318ms instances=21164 changed=4 labels=25 present=0.299ms input-to-present=2.618ms present-interval=16.141ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 49 reason=pointer passes=1 retries=0 paint=1.530ms publish=0.618ms input-age=2.291ms instances=21164 changed=4 labels=25 present=0.313ms input-to-present=2.606ms present-interval=15.637ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 50 reason=pointer passes=1 retries=0 paint=1.652ms publish=0.649ms input-age=2.463ms instances=21164 changed=4 labels=25 present=0.311ms input-to-present=2.776ms present-interval=17.259ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 51 reason=pointer passes=1 retries=0 paint=1.707ms publish=0.694ms input-age=2.592ms instances=21164 changed=4 labels=25 present=0.334ms input-to-present=2.927ms present-interval=15.491ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 52 reason=pointer passes=1 retries=0 paint=1.732ms publish=0.660ms input-age=2.512ms instances=21164 changed=4 labels=25 present=0.336ms input-to-present=2.848ms present-interval=15.285ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 53 reason=pointer passes=1 retries=0 paint=1.713ms publish=0.643ms input-age=2.472ms instances=21164 changed=4 labels=25 present=0.303ms input-to-present=2.776ms present-interval=14.177ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 54 reason=pointer passes=1 retries=0 paint=1.956ms publish=0.772ms input-age=2.940ms instances=21164 changed=4 labels=25 present=0.324ms input-to-present=3.266ms present-interval=23.744ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 55 reason=pointer passes=1 retries=0 paint=1.945ms publish=0.774ms input-age=2.867ms instances=21164 changed=4 labels=25 present=0.483ms input-to-present=3.352ms present-interval=13.729ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 56 reason=pointer passes=1 retries=0 paint=1.893ms publish=0.827ms input-age=2.845ms instances=21164 changed=4 labels=25 present=0.352ms input-to-present=3.198ms present-interval=13.643ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 57 reason=pointer passes=1 retries=0 paint=1.989ms publish=0.735ms input-age=2.861ms instances=21164 changed=4 labels=25 present=0.338ms input-to-present=3.200ms present-interval=15.099ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 58 reason=pointer passes=1 retries=0 paint=1.669ms publish=0.694ms input-age=2.520ms instances=21164 changed=4 labels=25 present=0.318ms input-to-present=2.839ms present-interval=14.669ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 59 reason=pointer passes=1 retries=0 paint=1.728ms publish=0.662ms input-age=2.525ms instances=21164 changed=4 labels=25 present=0.334ms input-to-present=2.860ms present-interval=16.117ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 60 reason=pointer passes=1 retries=0 paint=1.897ms publish=0.726ms input-age=2.961ms instances=21164 changed=4 labels=25 present=0.329ms input-to-present=3.292ms present-interval=19.957ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 61 reason=pointer passes=1 retries=0 paint=1.960ms publish=0.678ms input-age=2.755ms instances=21164 changed=4 labels=25 present=0.573ms input-to-present=3.330ms present-interval=13.857ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 62 reason=pointer passes=1 retries=0 paint=1.681ms publish=0.659ms input-age=2.489ms instances=21164 changed=4 labels=25 present=0.312ms input-to-present=2.802ms present-interval=14.810ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 63 reason=pointer passes=1 retries=0 paint=1.920ms publish=0.721ms input-age=2.760ms instances=21164 changed=4 labels=25 present=0.336ms input-to-present=3.097ms present-interval=17.042ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 64 reason=pointer passes=1 retries=0 paint=1.865ms publish=0.741ms input-age=2.717ms instances=21164 changed=4 labels=25 present=0.352ms input-to-present=3.071ms present-interval=14.713ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 65 reason=pointer passes=1 retries=0 paint=1.967ms publish=0.903ms input-age=3.018ms instances=21164 changed=4 labels=25 present=0.393ms input-to-present=3.413ms present-interval=19.635ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 66 reason=pointer passes=1 retries=0 paint=1.968ms publish=0.754ms input-age=2.865ms instances=21164 changed=4 labels=25 present=0.415ms input-to-present=3.288ms present-interval=13.419ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 67 reason=pointer passes=1 retries=0 paint=2.116ms publish=0.719ms input-age=3.017ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=3.355ms present-interval=16.552ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 68 reason=pointer passes=1 retries=0 paint=2.151ms publish=0.822ms input-age=3.097ms instances=21164 changed=4 labels=25 present=0.356ms input-to-present=3.454ms present-interval=15.481ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 69 reason=pointer passes=1 retries=0 paint=2.191ms publish=0.928ms input-age=3.321ms instances=21164 changed=4 labels=25 present=0.357ms input-to-present=3.680ms present-interval=20.984ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 70 reason=pointer passes=1 retries=0 paint=1.881ms publish=0.800ms input-age=2.861ms instances=21164 changed=4 labels=25 present=0.349ms input-to-present=3.212ms present-interval=12.361ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 71 reason=pointer passes=1 retries=0 paint=1.876ms publish=0.910ms input-age=2.917ms instances=21164 changed=4 labels=25 present=0.369ms input-to-present=3.287ms present-interval=14.794ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 72 reason=pointer passes=1 retries=0 paint=1.965ms publish=0.722ms input-age=2.839ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=3.177ms present-interval=15.478ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 73 reason=pointer passes=1 retries=0 paint=1.858ms publish=0.726ms input-age=2.746ms instances=21164 changed=4 labels=25 present=0.351ms input-to-present=3.098ms present-interval=14.478ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 74 reason=pointer passes=1 retries=0 paint=1.805ms publish=0.718ms input-age=2.628ms instances=21164 changed=4 labels=25 present=0.308ms input-to-present=2.936ms present-interval=14.701ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 75 reason=pointer passes=1 retries=0 paint=2.277ms publish=0.839ms input-age=3.322ms instances=21164 changed=4 labels=25 present=0.376ms input-to-present=3.699ms present-interval=23.001ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 76 reason=pointer passes=1 retries=0 paint=1.897ms publish=0.725ms input-age=2.742ms instances=21164 changed=4 labels=25 present=0.305ms input-to-present=3.049ms present-interval=12.460ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 77 reason=pointer passes=1 retries=0 paint=1.883ms publish=0.731ms input-age=2.747ms instances=21164 changed=4 labels=25 present=0.320ms input-to-present=3.069ms present-interval=15.391ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 78 reason=pointer passes=1 retries=0 paint=2.091ms publish=0.716ms input-age=2.921ms instances=21164 changed=4 labels=25 present=0.325ms input-to-present=3.247ms present-interval=16.723ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 79 reason=pointer passes=1 retries=0 paint=1.833ms publish=0.719ms input-age=2.652ms instances=21164 changed=4 labels=25 present=0.315ms input-to-present=2.968ms present-interval=14.639ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 80 reason=pointer passes=1 retries=0 paint=2.147ms publish=0.779ms input-age=3.087ms instances=21164 changed=4 labels=25 present=0.369ms input-to-present=3.458ms present-interval=20.118ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 81 reason=pointer passes=1 retries=0 paint=1.907ms publish=0.814ms input-age=2.833ms instances=21164 changed=4 labels=25 present=0.339ms input-to-present=3.174ms present-interval=13.511ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 82 reason=pointer passes=1 retries=0 paint=1.859ms publish=0.733ms input-age=2.720ms instances=21164 changed=4 labels=25 present=0.352ms input-to-present=3.074ms present-interval=15.330ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 83 reason=pointer passes=1 retries=0 paint=1.862ms publish=0.743ms input-age=2.725ms instances=21164 changed=4 labels=25 present=0.310ms input-to-present=3.036ms present-interval=15.618ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 84 reason=pointer passes=1 retries=0 paint=1.828ms publish=0.662ms input-age=2.665ms instances=21164 changed=4 labels=25 present=0.296ms input-to-present=2.962ms present-interval=15.042ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 85 reason=pointer passes=1 retries=0 paint=1.865ms publish=0.738ms input-age=2.802ms instances=21164 changed=4 labels=25 present=0.324ms input-to-present=3.128ms present-interval=18.402ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 86 reason=pointer passes=1 retries=0 paint=1.898ms publish=0.693ms input-age=2.728ms instances=21164 changed=4 labels=25 present=0.483ms input-to-present=3.212ms present-interval=15.154ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 87 reason=pointer passes=1 retries=0 paint=2.051ms publish=0.663ms input-age=3.015ms instances=21164 changed=4 labels=25 present=0.324ms input-to-present=3.340ms present-interval=15.726ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 88 reason=pointer passes=1 retries=0 paint=1.815ms publish=0.661ms input-age=2.652ms instances=21164 changed=4 labels=25 present=0.347ms input-to-present=3.000ms present-interval=16.004ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 89 reason=pointer passes=1 retries=0 paint=1.720ms publish=0.923ms input-age=2.845ms instances=21164 changed=4 labels=25 present=0.350ms input-to-present=3.197ms present-interval=21.017ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 90 reason=pointer passes=1 retries=0 paint=1.753ms publish=0.644ms input-age=2.521ms instances=21164 changed=4 labels=25 present=0.288ms input-to-present=2.810ms present-interval=11.552ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 91 reason=pointer passes=1 retries=0 paint=1.699ms publish=0.644ms input-age=2.518ms instances=21164 changed=4 labels=25 present=0.341ms input-to-present=2.860ms present-interval=14.263ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 92 reason=pointer passes=1 retries=0 paint=1.597ms publish=0.613ms input-age=2.392ms instances=21164 changed=4 labels=25 present=0.327ms input-to-present=2.720ms present-interval=17.027ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 93 reason=pointer passes=1 retries=0 paint=1.603ms publish=0.613ms input-age=2.383ms instances=21164 changed=4 labels=25 present=0.326ms input-to-present=2.710ms present-interval=15.889ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 94 reason=pointer passes=1 retries=0 paint=1.407ms publish=0.592ms input-age=2.180ms instances=21164 changed=4 labels=25 present=0.323ms input-to-present=2.506ms present-interval=15.952ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 95 reason=pointer passes=1 retries=0 paint=1.473ms publish=0.521ms input-age=2.206ms instances=21164 changed=4 labels=25 present=0.319ms input-to-present=2.527ms present-interval=12.869ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 96 reason=pointer passes=1 retries=0 paint=1.377ms publish=0.853ms input-age=2.372ms instances=21164 changed=4 labels=25 present=0.369ms input-to-present=2.746ms present-interval=19.813ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 97 reason=pointer passes=1 retries=0 paint=1.472ms publish=0.540ms input-age=2.135ms instances=21164 changed=4 labels=25 present=0.288ms input-to-present=2.424ms present-interval=14.528ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 98 reason=pointer passes=1 retries=0 paint=1.355ms publish=0.530ms input-age=2.019ms instances=21164 changed=4 labels=25 present=0.263ms input-to-present=2.282ms present-interval=15.655ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 99 reason=pointer passes=1 retries=0 paint=1.384ms publish=0.562ms input-age=2.058ms instances=21164 changed=4 labels=25 present=0.288ms input-to-present=2.347ms present-interval=16.644ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 100 reason=pointer passes=1 retries=0 paint=1.441ms publish=0.542ms input-age=2.152ms instances=21164 changed=4 labels=25 present=0.311ms input-to-present=2.464ms present-interval=17.156ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 101 reason=pointer passes=1 retries=0 paint=1.534ms publish=0.686ms input-age=2.412ms instances=21164 changed=4 labels=25 present=0.308ms input-to-present=2.722ms present-interval=15.488ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 102 reason=pointer passes=1 retries=0 paint=1.466ms publish=0.542ms input-age=2.185ms instances=21164 changed=4 labels=25 present=0.297ms input-to-present=2.482ms present-interval=15.243ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 103 reason=pointer passes=1 retries=0 paint=1.478ms publish=0.568ms input-age=2.196ms instances=21164 changed=4 labels=25 present=0.296ms input-to-present=2.493ms present-interval=16.566ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 104 reason=pointer passes=1 retries=0 paint=1.587ms publish=0.563ms input-age=2.264ms instances=21164 changed=4 labels=25 present=0.278ms input-to-present=2.543ms present-interval=14.912ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 105 reason=pointer passes=1 retries=0 paint=1.755ms publish=0.622ms input-age=2.527ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=2.865ms present-interval=20.558ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 106 reason=pointer passes=1 retries=0 paint=1.687ms publish=0.732ms input-age=2.545ms instances=21164 changed=4 labels=25 present=0.321ms input-to-present=2.867ms present-interval=13.205ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 107 reason=pointer passes=1 retries=0 paint=1.740ms publish=0.647ms input-age=2.513ms instances=21164 changed=4 labels=25 present=0.311ms input-to-present=2.825ms present-interval=15.143ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 108 reason=pointer passes=1 retries=0 paint=1.550ms publish=0.636ms input-age=2.341ms instances=21164 changed=4 labels=25 present=0.323ms input-to-present=2.665ms present-interval=16.216ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 109 reason=pointer passes=1 retries=0 paint=1.557ms publish=0.615ms input-age=2.330ms instances=21164 changed=4 labels=25 present=0.300ms input-to-present=2.630ms present-interval=15.867ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 110 reason=pointer passes=1 retries=0 paint=1.629ms publish=0.603ms input-age=2.411ms instances=21164 changed=4 labels=25 present=0.307ms input-to-present=2.720ms present-interval=17.194ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 111 reason=pointer passes=1 retries=0 paint=1.567ms publish=0.890ms input-age=2.626ms instances=21164 changed=4 labels=25 present=0.341ms input-to-present=2.969ms present-interval=14.849ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 112 reason=pointer passes=1 retries=0 paint=1.590ms publish=0.623ms input-age=2.497ms instances=21164 changed=4 labels=25 present=0.317ms input-to-present=2.815ms present-interval=15.675ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 113 reason=pointer passes=1 retries=0 paint=1.591ms publish=0.606ms input-age=2.383ms instances=21164 changed=4 labels=25 present=0.300ms input-to-present=2.684ms present-interval=13.904ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 114 reason=pointer passes=1 retries=0 paint=1.711ms publish=0.833ms input-age=2.712ms instances=21164 changed=4 labels=25 present=0.340ms input-to-present=3.054ms present-interval=24.242ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 115 reason=pointer passes=1 retries=0 paint=1.732ms publish=0.641ms input-age=2.502ms instances=21164 changed=4 labels=25 present=0.304ms input-to-present=2.808ms present-interval=11.904ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 116 reason=pointer passes=1 retries=0 paint=1.695ms publish=0.938ms input-age=2.754ms instances=21164 changed=4 labels=25 present=0.342ms input-to-present=3.098ms present-interval=14.678ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 117 reason=pointer passes=1 retries=0 paint=1.516ms publish=0.560ms input-age=2.222ms instances=21164 changed=4 labels=25 present=0.322ms input-to-present=2.545ms present-interval=15.160ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 118 reason=pointer passes=1 retries=0 paint=1.265ms publish=0.489ms input-age=1.907ms instances=21164 changed=4 labels=25 present=0.352ms input-to-present=2.261ms present-interval=16.277ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 119 reason=pointer passes=1 retries=0 paint=1.292ms publish=0.494ms input-age=1.895ms instances=21164 changed=4 labels=25 present=0.266ms input-to-present=2.163ms present-interval=14.972ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 120 reason=pointer passes=1 retries=0 paint=1.572ms publish=0.567ms input-age=2.269ms instances=21164 changed=4 labels=25 present=0.296ms input-to-present=2.567ms present-interval=20.341ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 121 reason=pointer passes=1 retries=0 paint=1.438ms publish=0.617ms input-age=2.175ms instances=21164 changed=4 labels=25 present=0.318ms input-to-present=2.494ms present-interval=12.558ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 122 reason=pointer passes=1 retries=0 paint=1.480ms publish=0.558ms input-age=2.174ms instances=21164 changed=4 labels=25 present=0.308ms input-to-present=2.483ms present-interval=15.589ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 123 reason=pointer passes=1 retries=0 paint=1.386ms publish=0.549ms input-age=2.086ms instances=21164 changed=4 labels=25 present=0.276ms input-to-present=2.363ms present-interval=15.830ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 124 reason=pointer passes=1 retries=0 paint=1.398ms publish=0.536ms input-age=2.073ms instances=21164 changed=4 labels=25 present=0.286ms input-to-present=2.361ms present-interval=20.508ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 125 reason=pointer passes=1 retries=0 paint=1.435ms publish=0.550ms input-age=2.106ms instances=21164 changed=4 labels=25 present=0.274ms input-to-present=2.381ms present-interval=13.582ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 126 reason=pointer passes=1 retries=0 paint=1.394ms publish=0.596ms input-age=2.104ms instances=21164 changed=4 labels=25 present=0.330ms input-to-present=2.435ms present-interval=14.020ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 127 reason=pointer passes=1 retries=0 paint=1.598ms publish=0.598ms input-age=2.354ms instances=21164 changed=4 labels=25 present=0.309ms input-to-present=2.664ms present-interval=16.714ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 128 reason=pointer passes=1 retries=0 paint=1.603ms publish=0.565ms input-age=2.298ms instances=21164 changed=4 labels=25 present=0.286ms input-to-present=2.585ms present-interval=14.495ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 129 reason=pointer passes=1 retries=0 paint=1.712ms publish=0.798ms input-age=2.737ms instances=21164 changed=4 labels=25 present=0.348ms input-to-present=3.087ms present-interval=23.254ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 130 reason=pointer passes=1 retries=0 paint=1.609ms publish=0.724ms input-age=2.456ms instances=21164 changed=4 labels=25 present=0.321ms input-to-present=2.779ms present-interval=12.362ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 131 reason=pointer passes=1 retries=0 paint=1.620ms publish=0.901ms input-age=2.640ms instances=21164 changed=4 labels=25 present=0.328ms input-to-present=2.969ms present-interval=15.349ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 132 reason=pointer passes=1 retries=0 paint=1.700ms publish=0.616ms input-age=2.456ms instances=21164 changed=4 labels=25 present=0.322ms input-to-present=2.780ms present-interval=14.466ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 133 reason=pointer passes=1 retries=0 paint=1.591ms publish=0.618ms input-age=2.341ms instances=21164 changed=4 labels=25 present=0.303ms input-to-present=2.645ms present-interval=16.178ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 134 reason=pointer passes=1 retries=0 paint=1.549ms publish=0.619ms input-age=2.333ms instances=21164 changed=4 labels=25 present=0.330ms input-to-present=2.665ms present-interval=15.890ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 135 reason=pointer passes=1 retries=0 paint=1.591ms publish=0.600ms input-age=2.374ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=2.713ms present-interval=17.030ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 136 reason=pointer passes=1 retries=0 paint=1.584ms publish=0.692ms input-age=2.424ms instances=21164 changed=4 labels=25 present=0.317ms input-to-present=2.742ms present-interval=15.598ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 137 reason=pointer passes=1 retries=0 paint=1.597ms publish=0.740ms input-age=2.457ms instances=21164 changed=4 labels=25 present=0.283ms input-to-present=2.740ms present-interval=14.143ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 138 reason=pointer passes=1 retries=0 paint=1.564ms publish=0.626ms input-age=2.316ms instances=21164 changed=4 labels=25 present=0.309ms input-to-present=2.626ms present-interval=17.751ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 139 reason=pointer passes=1 retries=0 paint=1.577ms publish=0.612ms input-age=2.314ms instances=21164 changed=4 labels=25 present=0.314ms input-to-present=2.630ms present-interval=15.339ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 140 reason=pointer passes=1 retries=0 paint=1.603ms publish=0.601ms input-age=2.375ms instances=21164 changed=4 labels=25 present=0.295ms input-to-present=2.672ms present-interval=17.060ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 141 reason=pointer passes=1 retries=0 paint=1.586ms publish=0.637ms input-age=2.382ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=2.721ms present-interval=14.586ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 142 reason=pointer passes=1 retries=0 paint=1.727ms publish=0.600ms input-age=2.480ms instances=21164 changed=4 labels=25 present=0.345ms input-to-present=2.826ms present-interval=16.193ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 143 reason=pointer passes=1 retries=0 paint=1.569ms publish=0.589ms input-age=2.300ms instances=21164 changed=4 labels=25 present=0.300ms input-to-present=2.601ms present-interval=14.466ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 144 reason=pointer passes=1 retries=0 paint=1.472ms publish=0.579ms input-age=2.196ms instances=21164 changed=4 labels=25 present=0.294ms input-to-present=2.492ms present-interval=14.798ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 145 reason=pointer passes=1 retries=0 paint=1.615ms publish=0.598ms input-age=2.342ms instances=21164 changed=4 labels=25 present=0.312ms input-to-present=2.655ms present-interval=15.952ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 146 reason=pointer passes=1 retries=0 paint=1.618ms publish=0.765ms input-age=2.527ms instances=21164 changed=4 labels=25 present=0.340ms input-to-present=2.869ms present-interval=20.086ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 147 reason=pointer passes=1 retries=0 paint=1.807ms publish=0.617ms input-age=2.598ms instances=21164 changed=4 labels=25 present=0.316ms input-to-present=2.915ms present-interval=14.889ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 148 reason=pointer passes=1 retries=0 paint=1.591ms publish=0.603ms input-age=2.370ms instances=21164 changed=4 labels=25 present=0.319ms input-to-present=2.691ms present-interval=14.955ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 149 reason=pointer passes=1 retries=0 paint=1.754ms publish=0.712ms input-age=2.669ms instances=21164 changed=4 labels=25 present=0.375ms input-to-present=3.045ms present-interval=22.026ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 150 reason=pointer passes=1 retries=0 paint=1.739ms publish=0.667ms input-age=2.529ms instances=21164 changed=4 labels=25 present=0.315ms input-to-present=2.845ms present-interval=12.684ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 151 reason=pointer passes=1 retries=0 paint=1.706ms publish=0.654ms input-age=2.491ms instances=21164 changed=4 labels=25 present=0.309ms input-to-present=2.802ms present-interval=13.264ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 152 reason=pointer passes=1 retries=0 paint=1.820ms publish=0.676ms input-age=2.642ms instances=21164 changed=4 labels=25 present=0.357ms input-to-present=3.001ms present-interval=17.313ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 153 reason=pointer passes=1 retries=0 paint=1.737ms publish=0.614ms input-age=2.485ms instances=21164 changed=4 labels=25 present=0.310ms input-to-present=2.796ms present-interval=13.791ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 154 reason=pointer passes=1 retries=0 paint=1.397ms publish=0.562ms input-age=2.123ms instances=21164 changed=4 labels=25 present=0.338ms input-to-present=2.462ms present-interval=22.202ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 155 reason=pointer passes=1 retries=0 paint=1.472ms publish=0.657ms input-age=2.367ms instances=21164 changed=4 labels=25 present=0.350ms input-to-present=2.719ms present-interval=9.209ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 156 reason=pointer passes=1 retries=0 paint=1.806ms publish=0.779ms input-age=2.756ms instances=21164 changed=4 labels=25 present=0.356ms input-to-present=3.113ms present-interval=19.849ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 157 reason=pointer passes=1 retries=0 paint=1.343ms publish=0.478ms input-age=2.011ms instances=21164 changed=4 labels=25 present=0.264ms input-to-present=2.276ms present-interval=14.117ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 158 reason=pointer passes=1 retries=0 paint=1.254ms publish=0.506ms input-age=1.916ms instances=21164 changed=4 labels=25 present=0.344ms input-to-present=2.262ms present-interval=16.633ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 159 reason=pointer passes=1 retries=0 paint=1.426ms publish=0.535ms input-age=2.159ms instances=21164 changed=4 labels=25 present=0.330ms input-to-present=2.490ms present-interval=15.909ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 160 reason=pointer passes=1 retries=0 paint=1.397ms publish=0.577ms input-age=2.192ms instances=21164 changed=4 labels=25 present=0.369ms input-to-present=2.562ms present-interval=17.142ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 161 reason=pointer passes=1 retries=0 paint=1.282ms publish=0.776ms input-age=2.194ms instances=21164 changed=4 labels=25 present=0.360ms input-to-present=2.556ms present-interval=14.930ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 162 reason=pointer passes=1 retries=0 paint=1.382ms publish=0.525ms input-age=2.179ms instances=21164 changed=4 labels=25 present=0.355ms input-to-present=2.536ms present-interval=16.002ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 163 reason=pointer passes=1 retries=0 paint=1.246ms publish=0.488ms input-age=1.940ms instances=21164 changed=4 labels=25 present=0.296ms input-to-present=2.238ms present-interval=14.921ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 164 reason=pointer passes=1 retries=0 paint=1.376ms publish=0.893ms input-age=2.446ms instances=21164 changed=4 labels=25 present=0.429ms input-to-present=2.876ms present-interval=17.231ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 165 reason=pointer passes=1 retries=0 paint=2.188ms publish=1.220ms input-age=3.597ms instances=21164 changed=4 labels=25 present=0.381ms input-to-present=3.979ms present-interval=18.318ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 166 reason=pointer passes=1 retries=0 paint=1.306ms publish=0.554ms input-age=2.114ms instances=21164 changed=4 labels=25 present=0.362ms input-to-present=2.478ms present-interval=13.568ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 167 reason=pointer passes=1 retries=0 paint=1.547ms publish=0.601ms input-age=2.472ms instances=21164 changed=4 labels=25 present=0.325ms input-to-present=2.799ms present-interval=16.021ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 168 reason=pointer passes=1 retries=0 paint=1.246ms publish=0.493ms input-age=1.925ms instances=21164 changed=4 labels=25 present=0.319ms input-to-present=2.245ms present-interval=15.752ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 169 reason=pointer passes=1 retries=0 paint=1.334ms publish=0.502ms input-age=2.020ms instances=21164 changed=4 labels=25 present=0.355ms input-to-present=2.377ms present-interval=19.517ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 170 reason=pointer passes=1 retries=0 paint=1.274ms publish=0.499ms input-age=1.915ms instances=21164 changed=4 labels=25 present=0.303ms input-to-present=2.220ms present-interval=12.901ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 171 reason=pointer passes=1 retries=0 paint=1.218ms publish=0.539ms input-age=1.897ms instances=21164 changed=4 labels=25 present=0.311ms input-to-present=2.210ms present-interval=14.597ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 172 reason=pointer passes=1 retries=0 paint=1.367ms publish=0.520ms input-age=2.071ms instances=21164 changed=4 labels=25 present=0.315ms input-to-present=2.388ms present-interval=16.658ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 173 reason=pointer passes=1 retries=0 paint=1.233ms publish=0.501ms input-age=1.956ms instances=21164 changed=4 labels=25 present=0.306ms input-to-present=2.264ms present-interval=15.649ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 174 reason=pointer passes=1 retries=0 paint=1.720ms publish=0.546ms input-age=2.588ms instances=21164 changed=4 labels=25 present=0.571ms input-to-present=3.161ms present-interval=20.911ms
+viva trace: w1 event pointer move
+viva trace: w1 event pointer move
+viva trace: w1 frame 175 reason=pointer passes=1 retries=0 paint=1.481ms publish=0.504ms input-age=2.078ms instances=21164 changed=4 labels=25 present=0.361ms input-to-present=2.441ms present-interval=79.719ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 176 reason=pointer passes=1 retries=0 paint=1.236ms publish=0.529ms input-age=3.732ms instances=21164 changed=4 labels=25 present=0.287ms input-to-present=4.020ms present-interval=4.193ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 177 reason=pointer passes=1 retries=0 paint=1.960ms publish=0.570ms input-age=3.040ms instances=21164 changed=4 labels=25 present=0.331ms input-to-present=3.373ms present-interval=5.864ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 178 reason=pointer passes=1 retries=0 paint=1.348ms publish=0.581ms input-age=2.129ms instances=21164 changed=4 labels=25 present=0.352ms input-to-present=2.484ms present-interval=24.067ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 179 reason=pointer passes=1 retries=0 paint=1.386ms publish=0.568ms input-age=2.166ms instances=21164 changed=4 labels=25 present=0.340ms input-to-present=2.507ms present-interval=9.069ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 180 reason=pointer passes=1 retries=0 paint=1.230ms publish=0.434ms input-age=1.819ms instances=21164 changed=4 labels=25 present=0.272ms input-to-present=2.092ms present-interval=15.055ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 181 reason=pointer passes=1 retries=0 paint=1.283ms publish=0.535ms input-age=1.986ms instances=21164 changed=4 labels=25 present=0.267ms input-to-present=2.254ms present-interval=21.074ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 182 reason=pointer passes=1 retries=0 paint=1.229ms publish=0.465ms input-age=1.810ms instances=21164 changed=4 labels=25 present=0.238ms input-to-present=2.049ms present-interval=12.805ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 183 reason=pointer passes=1 retries=0 paint=1.214ms publish=0.474ms input-age=1.790ms instances=21164 changed=4 labels=25 present=0.241ms input-to-present=2.032ms present-interval=13.739ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 184 reason=pointer passes=1 retries=0 paint=1.480ms publish=0.528ms input-age=2.174ms instances=21164 changed=4 labels=25 present=0.329ms input-to-present=2.504ms present-interval=19.024ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 185 reason=pointer passes=1 retries=0 paint=1.298ms publish=0.495ms input-age=1.909ms instances=21164 changed=4 labels=25 present=0.254ms input-to-present=2.164ms present-interval=13.455ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 186 reason=pointer passes=1 retries=0 paint=1.283ms publish=0.516ms input-age=1.903ms instances=21164 changed=4 labels=25 present=0.268ms input-to-present=2.171ms present-interval=16.102ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 187 reason=pointer passes=1 retries=0 paint=1.354ms publish=0.535ms input-age=2.014ms instances=21164 changed=4 labels=25 present=0.296ms input-to-present=2.313ms present-interval=18.128ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 188 reason=pointer passes=1 retries=0 paint=1.363ms publish=0.532ms input-age=2.011ms instances=21164 changed=4 labels=25 present=0.243ms input-to-present=2.255ms present-interval=13.076ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 189 reason=pointer passes=1 retries=0 paint=1.419ms publish=0.537ms input-age=2.134ms instances=21164 changed=4 labels=25 present=0.285ms input-to-present=2.420ms present-interval=17.967ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 190 reason=pointer passes=1 retries=0 paint=1.453ms publish=0.553ms input-age=2.107ms instances=21164 changed=4 labels=25 present=0.254ms input-to-present=2.362ms present-interval=16.527ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 191 reason=pointer passes=1 retries=0 paint=1.411ms publish=0.580ms input-age=2.083ms instances=21164 changed=4 labels=25 present=0.271ms input-to-present=2.355ms present-interval=14.644ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 192 reason=pointer passes=1 retries=0 paint=1.589ms publish=0.611ms input-age=2.341ms instances=21164 changed=4 labels=25 present=0.299ms input-to-present=2.642ms present-interval=14.402ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 193 reason=pointer passes=1 retries=0 paint=1.804ms publish=0.588ms input-age=2.709ms instances=21164 changed=4 labels=25 present=0.305ms input-to-present=3.016ms present-interval=20.313ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 194 reason=pointer passes=1 retries=0 paint=1.669ms publish=0.623ms input-age=2.444ms instances=21164 changed=4 labels=25 present=0.323ms input-to-present=2.768ms present-interval=14.482ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 195 reason=pointer passes=1 retries=0 paint=1.620ms publish=0.607ms input-age=2.345ms instances=21164 changed=4 labels=25 present=0.286ms input-to-present=2.632ms present-interval=13.336ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 196 reason=pointer passes=1 retries=0 paint=1.727ms publish=0.654ms input-age=2.562ms instances=21164 changed=4 labels=25 present=0.321ms input-to-present=2.884ms present-interval=22.842ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 197 reason=pointer passes=1 retries=0 paint=1.664ms publish=0.649ms input-age=2.441ms instances=21164 changed=4 labels=25 present=0.301ms input-to-present=2.743ms present-interval=13.123ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 198 reason=pointer passes=1 retries=0 paint=1.742ms publish=0.690ms input-age=2.564ms instances=21164 changed=4 labels=25 present=0.351ms input-to-present=2.917ms present-interval=13.663ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 199 reason=pointer passes=1 retries=0 paint=1.858ms publish=0.630ms input-age=2.649ms instances=21164 changed=4 labels=25 present=0.349ms input-to-present=3.000ms present-interval=17.557ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 200 reason=pointer passes=1 retries=0 paint=1.544ms publish=0.603ms input-age=2.307ms instances=21164 changed=4 labels=25 present=0.281ms input-to-present=2.589ms present-interval=15.675ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 201 reason=pointer passes=1 retries=0 paint=1.549ms publish=0.595ms input-age=2.240ms instances=21164 changed=4 labels=25 present=0.291ms input-to-present=2.533ms present-interval=14.739ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 202 reason=pointer passes=1 retries=0 paint=1.630ms publish=0.598ms input-age=2.317ms instances=21164 changed=4 labels=25 present=0.266ms input-to-present=2.584ms present-interval=14.308ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 203 reason=pointer passes=1 retries=0 paint=1.960ms publish=0.660ms input-age=2.756ms instances=21164 changed=4 labels=25 present=0.332ms input-to-present=3.089ms present-interval=20.877ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 204 reason=pointer passes=1 retries=0 paint=1.742ms publish=0.653ms input-age=2.515ms instances=21164 changed=4 labels=25 present=0.319ms input-to-present=2.835ms present-interval=14.043ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 205 reason=pointer passes=1 retries=0 paint=1.676ms publish=0.662ms input-age=2.477ms instances=21164 changed=4 labels=25 present=0.306ms input-to-present=2.783ms present-interval=16.647ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 206 reason=pointer passes=1 retries=0 paint=1.683ms publish=0.660ms input-age=2.464ms instances=21164 changed=4 labels=25 present=0.309ms input-to-present=2.775ms present-interval=12.979ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 207 reason=pointer passes=1 retries=0 paint=1.830ms publish=0.698ms input-age=2.676ms instances=21164 changed=4 labels=25 present=0.330ms input-to-present=3.008ms present-interval=21.964ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 208 reason=pointer passes=1 retries=0 paint=1.651ms publish=0.651ms input-age=2.414ms instances=21164 changed=4 labels=25 present=0.293ms input-to-present=2.708ms present-interval=11.137ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 209 reason=pointer passes=1 retries=0 paint=1.947ms publish=0.669ms input-age=2.775ms instances=21164 changed=4 labels=25 present=0.340ms input-to-present=3.117ms present-interval=17.659ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 210 reason=pointer passes=1 retries=0 paint=1.856ms publish=0.647ms input-age=2.625ms instances=21164 changed=4 labels=25 present=0.334ms input-to-present=2.960ms present-interval=13.460ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 211 reason=pointer passes=1 retries=0 paint=1.656ms publish=0.651ms input-age=2.430ms instances=21164 changed=4 labels=25 present=0.317ms input-to-present=2.748ms present-interval=16.201ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 212 reason=pointer passes=1 retries=0 paint=1.636ms publish=0.801ms input-age=2.607ms instances=21164 changed=4 labels=25 present=0.323ms input-to-present=2.932ms present-interval=21.329ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 213 reason=pointer passes=1 retries=0 paint=1.874ms publish=0.718ms input-age=2.713ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=3.051ms present-interval=13.480ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 214 reason=pointer passes=1 retries=0 paint=1.871ms publish=0.636ms input-age=2.679ms instances=21164 changed=4 labels=25 present=0.351ms input-to-present=3.032ms present-interval=15.740ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 215 reason=pointer passes=1 retries=0 paint=1.662ms publish=0.607ms input-age=2.418ms instances=21164 changed=4 labels=25 present=0.309ms input-to-present=2.729ms present-interval=15.320ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 216 reason=pointer passes=1 retries=0 paint=1.629ms publish=0.863ms input-age=2.684ms instances=21164 changed=4 labels=25 present=0.364ms input-to-present=3.051ms present-interval=22.471ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 217 reason=pointer passes=1 retries=0 paint=1.543ms publish=0.596ms input-age=2.245ms instances=21164 changed=4 labels=25 present=0.249ms input-to-present=2.495ms present-interval=10.614ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 218 reason=pointer passes=1 retries=0 paint=1.691ms publish=0.596ms input-age=2.714ms instances=21164 changed=4 labels=25 present=0.337ms input-to-present=3.052ms present-interval=18.551ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 219 reason=pointer passes=1 retries=0 paint=1.698ms publish=0.614ms input-age=2.472ms instances=21164 changed=4 labels=25 present=0.320ms input-to-present=2.793ms present-interval=12.923ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 220 reason=pointer passes=1 retries=0 paint=1.374ms publish=0.537ms input-age=2.047ms instances=21164 changed=4 labels=25 present=0.313ms input-to-present=2.361ms present-interval=15.401ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 221 reason=pointer passes=1 retries=0 paint=1.299ms publish=0.486ms input-age=1.955ms instances=21164 changed=4 labels=25 present=0.264ms input-to-present=2.220ms present-interval=19.466ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 222 reason=pointer passes=1 retries=0 paint=1.212ms publish=0.486ms input-age=1.797ms instances=21164 changed=4 labels=25 present=0.260ms input-to-present=2.058ms present-interval=9.028ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 223 reason=pointer passes=1 retries=0 paint=1.591ms publish=0.542ms input-age=2.259ms instances=21164 changed=4 labels=25 present=0.322ms input-to-present=2.582ms present-interval=20.465ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 224 reason=pointer passes=1 retries=0 paint=1.494ms publish=0.529ms input-age=2.185ms instances=21164 changed=4 labels=25 present=0.272ms input-to-present=2.458ms present-interval=15.077ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 225 reason=pointer passes=1 retries=0 paint=1.368ms publish=0.518ms input-age=2.014ms instances=21164 changed=4 labels=25 present=0.253ms input-to-present=2.268ms present-interval=15.566ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 226 reason=pointer passes=1 retries=0 paint=1.349ms publish=0.543ms input-age=1.992ms instances=21164 changed=4 labels=25 present=0.259ms input-to-present=2.252ms present-interval=14.568ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 227 reason=pointer passes=1 retries=0 paint=1.548ms publish=0.836ms input-age=2.541ms instances=21164 changed=4 labels=25 present=0.315ms input-to-present=2.857ms present-interval=21.101ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 228 reason=pointer passes=1 retries=0 paint=1.466ms publish=0.688ms input-age=2.253ms instances=21164 changed=4 labels=25 present=0.297ms input-to-present=2.552ms present-interval=12.817ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 229 reason=pointer passes=1 retries=0 paint=1.510ms publish=0.587ms input-age=2.251ms instances=21164 changed=4 labels=25 present=0.312ms input-to-present=2.563ms present-interval=15.652ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 230 reason=pointer passes=1 retries=0 paint=1.493ms publish=0.563ms input-age=2.206ms instances=21164 changed=4 labels=25 present=0.273ms input-to-present=2.479ms present-interval=15.194ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 231 reason=pointer passes=1 retries=0 paint=1.594ms publish=0.613ms input-age=2.329ms instances=21164 changed=4 labels=25 present=0.303ms input-to-present=2.633ms present-interval=16.785ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 232 reason=pointer passes=1 retries=0 paint=1.547ms publish=0.598ms input-age=2.267ms instances=21164 changed=4 labels=25 present=0.294ms input-to-present=2.562ms present-interval=13.745ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 233 reason=pointer passes=1 retries=0 paint=1.610ms publish=0.669ms input-age=2.470ms instances=21164 changed=4 labels=25 present=0.381ms input-to-present=2.853ms present-interval=18.156ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 234 reason=pointer passes=1 retries=0 paint=1.592ms publish=0.611ms input-age=2.339ms instances=21164 changed=4 labels=25 present=0.304ms input-to-present=2.644ms present-interval=17.169ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 235 reason=pointer passes=1 retries=0 paint=1.564ms publish=0.617ms input-age=2.348ms instances=21164 changed=4 labels=25 present=0.312ms input-to-present=2.661ms present-interval=14.736ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 236 reason=pointer passes=1 retries=0 paint=1.457ms publish=0.655ms input-age=2.317ms instances=21164 changed=4 labels=25 present=0.434ms input-to-present=2.752ms present-interval=21.636ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 237 reason=pointer passes=1 retries=0 paint=1.374ms publish=0.547ms input-age=2.018ms instances=21164 changed=4 labels=25 present=0.232ms input-to-present=2.251ms present-interval=11.569ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 238 reason=pointer passes=1 retries=0 paint=1.619ms publish=0.733ms input-age=2.482ms instances=21164 changed=4 labels=25 present=0.451ms input-to-present=2.935ms present-interval=15.536ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 239 reason=pointer passes=1 retries=0 paint=1.524ms publish=0.605ms input-age=2.354ms instances=21164 changed=4 labels=25 present=0.321ms input-to-present=2.676ms present-interval=15.734ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 240 reason=pointer passes=1 retries=0 paint=2.081ms publish=0.606ms input-age=2.856ms instances=21164 changed=4 labels=25 present=0.317ms input-to-present=3.174ms present-interval=14.252ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 241 reason=pointer passes=1 retries=0 paint=1.662ms publish=0.644ms input-age=2.506ms instances=21164 changed=4 labels=25 present=0.386ms input-to-present=2.893ms present-interval=21.849ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 242 reason=pointer passes=1 retries=0 paint=1.586ms publish=0.601ms input-age=2.340ms instances=21164 changed=4 labels=25 present=0.340ms input-to-present=2.681ms present-interval=12.650ms
+viva trace: w1 event pointer move
+viva trace: w1 frame 243 reason=pointer passes=1 retries=0 paint=1.493ms publish=0.598ms input-age=2.322ms instances=21164 changed=4 labels=25 present=0.379ms input-to-present=2.702ms present-interval=15.024ms

@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/kali20177/kart/native/internal/waveformui
+cpu: Apple M2
+BenchmarkDrawChartWindow5000-8     	    1102	   1085650 ns/op	      72 B/op	      10 allocs/op
+BenchmarkDrawChartFullSpan200k-8   	     310	   3805499 ns/op	      72 B/op	      10 allocs/op
+BenchmarkLoadDemoData-8            	       8	 147479318 ns/op	89067516 B/op	  815530 allocs/op
+PASS
+ok  	github.com/kali20177/kart/native/internal/waveformui	5.034s

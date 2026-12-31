@@ -1,0 +1,14 @@
+=== RUN   TestDrawChartAllocationsAndCost
+    draw_perf_test.go:106: drawChart 200k buffer / 5000-sample window: time=1.098448ms allocs=10.0 bytes=72
+    draw_perf_test.go:134: drawChart full 200k-sample span: time=3.807245ms allocs=10.0 bytes=72
+--- PASS: TestDrawChartAllocationsAndCost (0.47s)
+=== RUN   TestMeasureDriverPaint
+    perf_test.go:83: driver.Paint 200k ring / 5000-window: frames=60 mean=1.71ms p50=1.595ms p95=2.495ms max=2.932ms bytes/frame=96 allocs/frame=11
+    perf_test.go:91: driver.Paint 5000 ring / 5000-window: frames=60 mean=1.754ms p50=1.638ms p95=2.483ms max=2.835ms bytes/frame=96 allocs/frame=11
+    perf_test.go:106: driver.Paint full 200k-sample span: frames=30 mean=5.089ms p50=4.924ms p95=6.164ms max=6.227ms bytes/frame=96 allocs/frame=11
+--- PASS: TestMeasureDriverPaint (0.57s)
+=== RUN   TestDemoLoadFirstFrameBudget
+    perf_test.go:157: demo click + first painted chart frame: 13.475ms
+--- PASS: TestDemoLoadFirstFrameBudget (0.01s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/waveformui	1.436s

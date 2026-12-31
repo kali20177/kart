@@ -1,0 +1,7 @@
+=== RUN   TestDemoLoadFirstFrameBudget
+    perf_test.go:157: demo click + first painted chart frame: 153.455ms
+    perf_test.go:161: demo click + first frame took 153.454792ms, want <= 80ms (old text round-trip was ~134ms)
+--- FAIL: TestDemoLoadFirstFrameBudget (0.15s)
+FAIL
+FAIL	github.com/kali20177/kart/native/internal/waveformui	0.554s
+FAIL

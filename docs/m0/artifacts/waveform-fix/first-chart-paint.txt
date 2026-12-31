@@ -1,0 +1,6 @@
+BEFORE:
+LoadDemoData=136.231166ms first-chart-Driver.Paint=7.420334ms warm-Driver.Paint=1.466291ms
+AFTER:
+LoadDemoData=9.313666ms first-chart-Driver.Paint=9.080458ms warm-Driver.Paint=1.970417ms
+LoadDemoData=7.547333ms first-chart-Driver.Paint=8.510041ms warm-Driver.Paint=1.674083ms
+LoadDemoData=8.121584ms first-chart-Driver.Paint=7.551125ms warm-Driver.Paint=1.700417ms

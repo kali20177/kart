@@ -1,0 +1,9 @@
+=== RUN   TestBreakdownOldDemoPath
+old demo path: text generation: 60.958041ms
+old demo path: parse only: 84.344709ms
+old demo path: parse+append: 87.641167ms (dropped=0 len=200000)
+old demo path: 200x refresh: 49.292µs
+old demo path: LoadDemoData total: 134.6495ms
+--- PASS: TestBreakdownOldDemoPath (0.37s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/waveformui	0.753s
