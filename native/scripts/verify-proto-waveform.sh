@@ -9,6 +9,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 OUT="${KART_ARTIFACT_DIR:-$ROOT/build/verification/ticket-04}"
+# Other tickets' vivahead tests use the same KART_ARTIFACT_DIR variable; keep
+# it out of their environment so only this ticket's snapshots land in $OUT.
+unset KART_ARTIFACT_DIR
 mkdir -p "$OUT"
 
 echo '== go test ./... =='
