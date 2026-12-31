@@ -1,0 +1,4 @@
+go test fuzz v1
+byte('\x05')
+byte('\x04')
+[]byte("日a\x1b[99999999X")

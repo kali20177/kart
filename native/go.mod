@@ -42,3 +42,7 @@ require (
 )
 
 tool github.com/vivaui/viva/cmd/viva
+
+// Local patch for charm.land/cvt v1.1.0 (IL/DL cursor in offset scroll
+// regions and pending-wrap clearing). See third_party/cvt/PATCHES.md.
+replace charm.land/cvt => ./third_party/cvt
