@@ -185,6 +185,7 @@ KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal
 - 三个原型进程均已退出（`pgrep proto-*` 无结果），`System Settings` 已退出，前台已恢复为 Google Chrome。
 - `native/build/` 为 git 忽略目录，保留构建产物（三个原型二进制、`build/packages/` 的 DMG 与 evidence、`build/realwin/` 原始截图与完整 trace）；可复核的长期证据已复制到 `docs/m0/artifacts/real-window/`。未删除不被允许的工作树或 ticket 状态。
 - 未改产品代码；唯一代码/行为相关发现（tiling 键盘焦点活动块滞后一帧、波形载入首帧 167 ms）已记录在本文，供 P0 处理。
+- 完成前已 `git merge go-viva-integration`（合入 `92e467a` 的 m0-load-probe 基线，合并提交 `48f802b`），合并后在 `native/` 重跑 `go test ./... -count=1`：全部包通过（e2e 13.2 s，含 m0probe/m0probeui 等 14 个 ok）。
 
 ## 证据索引（`docs/m0/artifacts/real-window/`）
 
