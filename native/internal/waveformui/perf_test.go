@@ -112,3 +112,63 @@ func TestMeasureDriverPaint(t *testing.T) {
 		t.Fatalf("full 200k-span p95 frame time %v exceeds the 16.6ms 60Hz budget", span.p95)
 	}
 }
+
+// TestDemoLoadFirstFrameBudget locks in the fix for the 200k demo-load stall.
+// Clicking the "载入演示数据" button used to generate and parse 200000 text
+// lines on the window thread before the next frame could paint, so the first
+// frame after the click took ~140 ms of CPU work. This measures the same
+// click-to-first-chart-frame path through app.Driver (page declaration, layout,
+// canvas recording and the demo data load, without GPU present).
+func TestDemoLoadFirstFrameBudget(t *testing.T) {
+	proto := waveformui.New()
+	driver, err := vivaapp.NewDriver(waveformui.NewConfig(proto), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer driver.Close()
+	if err := driver.Paint(); err != nil {
+		t.Fatal(err)
+	}
+
+	var bx, by, bw, bh float32
+	for _, hit := range driver.Snapshot().Hits {
+		if hit.Label == "载入演示数据" && !hit.IsLabel {
+			bx, by, bw, bh = hit.Bounds.X, hit.Bounds.Y, hit.Bounds.Width, hit.Bounds.Height
+			break
+		}
+	}
+	if bw == 0 || bh == 0 {
+		t.Fatal("demo load button not hit-testable in the painted toolbar")
+	}
+
+	// Cold path: no chart frame has been painted yet, so this includes the
+	// first chart layout and path tessellation as well as the data load.
+	start := time.Now()
+	if err := driver.Click(bx+bw/2, by+bh/2); err != nil {
+		t.Fatal(err)
+	}
+	if err := driver.Paint(); err != nil {
+		t.Fatal(err)
+	}
+	elapsed := time.Since(start)
+	if proto.Buffer().Len() != waveform.DefaultMaxHistoryPoints {
+		t.Fatalf("buffer len=%d after demo click, want %d", proto.Buffer().Len(), waveform.DefaultMaxHistoryPoints)
+	}
+	t.Logf("demo click + first painted chart frame: %v", elapsed.Round(time.Microsecond))
+	// The real-window G10 budget is 100 ms input-to-present. Leave headroom
+	// for the platform present; the old text round-trip alone was ~134 ms.
+	if elapsed > 80*time.Millisecond {
+		t.Fatalf("demo click + first frame took %v, want <= 80ms (old text round-trip was ~134ms)", elapsed)
+	}
+}
+
+// BenchmarkLoadDemoData measures the synthetic 200k-sample demo load itself,
+// independent of Viva layout and rendering.
+func BenchmarkLoadDemoData(b *testing.B) {
+	proto := waveformui.New()
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		proto.LoadDemoData()
+	}
+}

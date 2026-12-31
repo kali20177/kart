@@ -140,3 +140,46 @@ func TestStreamDefaultHistoryCapacity(t *testing.T) {
 		t.Fatalf("default stream cap=%d, want %d", s.Buffer().Cap(), waveform.DefaultMaxHistoryPoints)
 	}
 }
+
+func TestStreamAppendSamplesKeepsLabelsAndAnchor(t *testing.T) {
+	cfg := wireClock(nil)
+	s := waveform.NewStream(10, func() waveform.WireClockConfig { return cfg }, nil)
+	s.AppendSamples(
+		[]float64{1000, 1001, 1002},
+		[][]float64{{1, 2, 3}, {4, 5, 6}},
+		[]string{"A", "B"},
+	)
+	if s.Buffer().Len() != 3 || s.ChannelCount() != 2 {
+		t.Fatalf("after AppendSamples len=%d channels=%d, want 3/2", s.Buffer().Len(), s.ChannelCount())
+	}
+	if labels := s.Labels(); len(labels) != 2 || labels[0] != "A" || labels[1] != "B" {
+		t.Fatalf("labels=%v, want [A B]", labels)
+	}
+	snap := s.Buffer().Snapshot()
+	if len(snap.Labels) != 2 || snap.Labels[0] != "A" || snap.Labels[1] != "B" {
+		t.Fatalf("buffer labels=%v, want [A B]", snap.Labels)
+	}
+	checkChannels(t, snap.Channels, [][]float64{{1, 2, 3}, {4, 5, 6}})
+
+	// A later text ingest reuses the appended labels and continues after the
+	// appended X anchor even when its arrival time is older.
+	r := s.Ingest([]byte("A:10\n"), 1000)
+	if len(r.Xs) != 1 || !(r.Xs[0] > 1002) {
+		t.Fatalf("ingest X=%v, want continuation after appended anchor 1002", r.Xs)
+	}
+	snap = s.Buffer().Snapshot()
+	last := len(snap.X) - 1
+	if snap.Channels[0][last] != 10 || !math.IsNaN(snap.Channels[1][last]) {
+		t.Fatalf("ingested last sample = %v/%v, want A=10 B=NaN", snap.Channels[0][last], snap.Channels[1][last])
+	}
+	if labels := s.Labels(); len(labels) != 2 || labels[0] != "A" || labels[1] != "B" {
+		t.Fatalf("labels after ingest=%v, want [A B]", labels)
+	}
+
+	// An empty append is a no-op.
+	before := s.Buffer().Len()
+	s.AppendSamples(nil, nil, nil)
+	if s.Buffer().Len() != before {
+		t.Fatalf("empty AppendSamples changed len %d -> %d", before, s.Buffer().Len())
+	}
+}

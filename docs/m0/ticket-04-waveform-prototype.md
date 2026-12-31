@@ -11,7 +11,7 @@
 1. 批内步长、批间空档、半行跨批字节归属、单调 epoch 毫秒：**【已验证】**（纯函数与解析器表驱动测试；真实串口硬件突发与约 1 秒空档未复跑，见“未认证”）。
 2. 串口/模拟串口合成、TCP/RTT/PTY 到达、域切换单调、波特率下一批生效、空批不推进锚点：**【已验证】**（`ResolveClockDomain` + wire/arrival 解析器测试）；真实 TCP/RTT/PTY 传输接线属于后续会话运行时票，本票未做端到端传输认证。
 3. 每通道 200000 点环形缓冲有界；min/max 包络与暴力参考一致且保留尖峰；60 Hz 重绘不出现每帧大分配：**【已验证】**（随机/边界/尖峰用例、内存与分配测量）。
-4. 空数据、解析错误与通道自动检测的显示通过原型测试；记录内存、查询延迟与绘制耗时：**【已验证】**（headless/app.Driver 状态不变量与 `-tags vivahead` 像素快照）。“真实窗口 60 Hz 的 GPU 呈现节奏”已在 2026-12-31 用真实 Metal 窗口 + VIVA_TRACE 补充复验（见 [real-window-verification.md](real-window-verification.md)：缩放/拖拽重建 ~9k 实例时 paint p50 0.81–1.03 ms、present p50 0.90–1.21 ms、present-interval p50 14.0–17.9 ms；载入 200k 首帧 paint 167 ms 的一次性卡顿已记录）。
+4. 空数据、解析错误与通道自动检测的显示通过原型测试；记录内存、查询延迟与绘制耗时：**【已验证】**（headless/app.Driver 状态不变量与 `-tags vivahead` 像素快照）。“真实窗口 60 Hz 的 GPU 呈现节奏”已在 2026-12-31 用真实 Metal 窗口 + VIVA_TRACE 补充复验（见 [real-window-verification.md](real-window-verification.md)：缩放/拖拽重建 ~9k 实例时 paint p50 0.81–1.03 ms、present p50 0.90–1.21 ms、present-interval p50 14.0–17.9 ms；载入 200k 首帧 paint 167 ms 的一次性卡顿已记录）。该 200k 首帧卡顿已由后续 [waveform-first-frame-fix.md](waveform-first-frame-fix.md) 修复：根因是点击回调内同步生成/解析 200k 行文本（`LoadDemoData()` 约 134.7 ms），不是实例建立/上传本身；改为直接写入已解码列后真实窗口首帧 paint 11–21 ms、input-to-present 22–35 ms（5 次，稳态未退化）。
 
 本票不代替 M0 全局判定（终端、真实串口、打包等由其他票负责）。
 
@@ -192,7 +192,7 @@ go build -o build/proto-waveform ./cmd/proto-waveform
 
 `go build -o build/proto-waveform ./cmd/proto-waveform` + `VIVA_TRACE=1 ./build/proto-waveform`，960×640 真实 Metal 窗口，CGEvent 鼠标/滚轮：
 
-- 点 `载入演示数据` → 200000/200000、丢弃 0、窗口 5000 点、三通道 Sin/Cos/Pressure 与孤立尖峰可见。**首帧代价**：`paint=167.276 ms / publish=4.369 ms / present=22.272 ms / input-to-present=194.155 ms`，实例 13→21,116（一次性的实例建立/上传；headless `Driver.Paint` 约 1.5 ms 不含该成本，P0 需评估分帧载入）。
+- 点 `载入演示数据` → 200000/200000、丢弃 0、窗口 5000 点、三通道 Sin/Cos/Pressure 与孤立尖峰可见。**首帧代价（历史记录，已由后续修复）**：`paint=167.276 ms / publish=4.369 ms / present=22.272 ms / input-to-present=194.155 ms`，实例 13→21,116（`changed=21108`）。后续定位（[waveform-first-frame-fix.md](waveform-first-frame-fix.md)）表明该帧 `passes=2`，`paint` 主要来自点击回调内同步生成并解析 200,000 行文本（`LoadDemoData()` 134.7 ms：文本生成约 61 ms、解析+追加约 87.6 ms），而非 Viva 首帧实例建立/上传本身（载入后首次 `Driver.Paint` 约 7 ms、`present` 4–7 ms）；修复为直接写入已解码样本后，真实窗口首帧 `paint` 11–21 ms、`input-to-present` 22–35 ms（5 次），稳态指标未退化。
 - 60 Hz 指针移动重绘 238 帧：paint p50 1.662 / p95 2.009 ms、publish p50 0.637 ms、present p50 0.340 / p95 0.500 ms、input-to-present p50 2.848 / p95 3.493 ms、present-interval p50 18.532 / p95 24.596 ms（每帧仍执行 drawChart；图表路径被 Viva 保留，仅游标/读值变化）。
 - 滚轮放大 20 次（每帧重建 ~9k 实例）19 个变化帧：paint p50 1.026 ms、publish p50 1.468 ms、present p50 1.211 ms、input-to-present p50 3.981 ms、present-interval p50 17.906 ms。
 - 暂停回看 + 向右拖拽平移 60 步（回看 386 点，59 帧）：paint p50 0.812 ms、publish p50 0.964 ms、present p50 0.901 ms、input-to-present p50 2.842 ms、present-interval p50 13.982 ms；恢复实时后 `恢复断点` 虚线显示。
@@ -200,7 +200,7 @@ go build -o build/proto-waveform ./cmd/proto-waveform
 
 ## 未认证项与边界（诚实标注）
 
-- **真实窗口 GPU/呈现 60 Hz（2026-12-31 已复验）**：真实 Metal 窗口的滚轮缩放、暂停拖拽平移、60 Hz 指针重绘与 200k 演示数据已实测，数值见上；口径为 `VIVA_TRACE` 应用侧逐帧追踪（paint/publish/present/present-interval），不是屏幕光学测量。发现载入 200k 首帧 paint 167 ms / input-to-present 194 ms 的一次性卡顿（后续帧 1 ms 级），列为本票遗留性能项。
+- **真实窗口 GPU/呈现 60 Hz（2026-12-31 已复验）**：真实 Metal 窗口的滚轮缩放、暂停拖拽平移、60 Hz 指针重绘与 200k 演示数据已实测，数值见上；口径为 `VIVA_TRACE` 应用侧逐帧追踪（paint/publish/present/present-interval），不是屏幕光学测量。发现载入 200k 首帧 paint 167 ms / input-to-present 194 ms 的一次性卡顿（后续帧 1 ms 级），列为本票遗留性能项；该卡顿已由后续 [waveform-first-frame-fix.md](waveform-first-frame-fix.md) 修复（根因为点击回调内同步文本生成/解析，非实例建立/上传；修复后真实窗口首帧 paint 11–21 ms、input-to-present 22–35 ms，帧口径统一定义见该文）。
 - **真机串口时钟**：【未认证】。没有连接 CH340/CP210x/FTDI 真机复跑“串口突发与约 1 秒空档”12 项；本票仅用表驱动单测验证批内步长/批间空档/半行归属/域切换/波特率热更新/空批锚点规则。真实 `serialport`、`webserial`、TCP、RTT、PTY 与会话运行时的接线属于后续票，本票用 `ResolveClockDomain` 与 wire/arrival 解析器测试验证规则。
 - **Windows/Linux**：【未认证】。只在 macOS arm64 实测；Viva 的 CPU 回退/线程要求等沿用 ticket 01 结论。
 - **长稳与内存泄漏浸泡**：未做 8 小时录制/运行；本票只证明 200k 环形缓冲有界、每帧小分配且结果稳定。

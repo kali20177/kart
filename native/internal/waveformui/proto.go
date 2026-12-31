@@ -320,32 +320,77 @@ func (p *Proto) SetMaxPoints(n int) {
 	p.refresh()
 }
 
+// demoBaseNow is the fixed epoch-ms anchor of the generated demo samples.
+const demoBaseNow = 1_710_000_000_000.0
+
+// demoLineBytes is the average byte length of one formatted demo line
+// ("Sin:...,Cos:...,Pressure:...\n"). The demo timestamps use the wire clock
+// at this line width, close to the old per-batch formatted byte count.
+const demoLineBytes = 41.0
+
+// demoStepMs returns the demo X spacing for the current clock configuration:
+// wire clock at an average demo line width, or 1 ms per sample in arrival
+// mode, matching the old text-ingest semantics.
+func (p *Proto) demoStepMs() float64 {
+	cfg := p.clock
+	if cfg.Domain != waveform.ClockDomainWire {
+		return 1
+	}
+	bits := waveform.BitsPerByte(cfg.DataBits, cfg.Parity, cfg.StopBits)
+	return demoLineBytes * waveform.ByteTimeMs(cfg.BaudRate, bits)
+}
+
+// appendDemoSamples generates demo samples [start,end) directly into the
+// stream, without formatting and re-parsing 200k text lines. Values keep the
+// original three-decimal precision, labels and the isolated Pressure spike.
+// Timestamps advance on the demo wire step and continue after any retained
+// sample, so a full ring drops exactly the oldest samples.
+func (p *Proto) appendDemoSamples(start, end int) {
+	n := end - start
+	if n <= 0 {
+		return
+	}
+	buf := p.stream.Buffer()
+	lastX := math.Inf(-1)
+	if buf.Len() > 0 {
+		lastX, _ = buf.SampleAt(buf.Len()-1, nil)
+	}
+	xs := waveform.WireBatchXs(demoBaseNow, n, p.demoStepMs(), lastX).Xs
+	if len(xs) == 0 {
+		return
+	}
+	sin := make([]float64, n)
+	cos := make([]float64, n)
+	pressure := make([]float64, n)
+	for j := 0; j < n; j++ {
+		i := start + j
+		sin[j] = math.Round(math.Sin(float64(i)/220.0)*45*1000) / 1000
+		cos[j] = math.Round(math.Cos(float64(i)/310.0)*30*1000) / 1000
+		v := 1013.0 + math.Sin(float64(i)/90.0)*4
+		if i == DemoHistoryPoints-500 {
+			v = 1400 // isolated spike inside the default window
+		}
+		pressure[j] = math.Round(v*1000) / 1000
+	}
+	p.stream.AppendSamples(xs, [][]float64{sin, cos, pressure}, []string{"Sin", "Cos", "Pressure"})
+}
+
 // LoadDemoData fills the buffer with a deterministic 200000-sample three
 // channel demo (labels Sin, Cos, Pressure) including an isolated spike. It is
-// wired to the prototype's "载入演示数据" button.
+// wired to the prototype's "载入演示数据" button. The samples are generated
+// directly as decoded columns (no text generation/parse round-trip on the
+// window thread), so the click-to-first-frame cost stays well under the frame
+// budget while the values and channel semantics stay the same.
 func (p *Proto) LoadDemoData() {
 	p.Clear()
-	const baseNow = 1_710_000_000_000.0
-	const total = DemoHistoryPoints
-	const batch = 1000
-	for start := 0; start < total; start += batch {
-		end := start + batch
-		if end > total {
-			end = total
-		}
-		var sb strings.Builder
-		for i := start; i < end; i++ {
-			sin := math.Sin(float64(i)/220.0) * 45
-			cos := math.Cos(float64(i)/310.0) * 30
-			pressure := 1013.0 + math.Sin(float64(i)/90.0)*4
-			if i == total-500 {
-				pressure = 1400 // isolated spike inside the default window
-			}
-			fmt.Fprintf(&sb, "Sin:%.3f,Cos:%.3f,Pressure:%.3f\n", sin, cos, pressure)
-		}
-		p.Ingest([]byte(sb.String()), baseNow)
+	p.demoNext = DemoHistoryPoints
+	if p.view.Paused {
+		// Paused ingest drops bytes; keep the demo load from replacing the
+		// frozen view instead (AppendDemoBatch already returns while paused).
+		p.refresh()
+		return
 	}
-	p.demoNext = total
+	p.appendDemoSamples(0, DemoHistoryPoints)
 	p.refresh()
 }
 
@@ -355,18 +400,11 @@ func (p *Proto) AppendDemoBatch() {
 	if p.view.Paused {
 		return
 	}
-	const baseNow = 1_710_000_000_000.0
 	start := p.demoNext
 	end := start + DemoBatchPoints
-	var sb strings.Builder
-	for i := start; i < end; i++ {
-		fmt.Fprintf(&sb, "Sin:%.3f,Cos:%.3f,Pressure:%.3f\n",
-			math.Sin(float64(i)/220.0)*45,
-			math.Cos(float64(i)/310.0)*30,
-			1013.0+math.Sin(float64(i)/90.0)*4)
-	}
-	p.Ingest([]byte(sb.String()), baseNow)
 	p.demoNext = end
+	p.appendDemoSamples(start, end)
+	p.refresh()
 }
 
 // ---- internal state helpers ----------------------------------------------

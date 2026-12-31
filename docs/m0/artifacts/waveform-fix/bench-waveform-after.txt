@@ -1,0 +1,11 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/kali20177/kart/native/internal/waveform
+cpu: Apple M2
+BenchmarkBufferAppend1000x3-8                   	  190351	      5997 ns/op	      33 B/op	       0 allocs/op
+BenchmarkEnvelope200k3chFullWidth1000-8         	     486	   2476333 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEnvelope200k3chWindow5000Width1000-8   	   19690	     59934 ns/op	       0 B/op	       0 allocs/op
+BenchmarkEnvelopeWindow5000Width1000-8          	   19954	     60351 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestWireBatch100Lines2ch-8           	   69256	     17686 ns/op	  62.19 MB/s	   13864 B/op	     128 allocs/op
+PASS
+ok  	github.com/kali20177/kart/native/internal/waveform	7.815s
