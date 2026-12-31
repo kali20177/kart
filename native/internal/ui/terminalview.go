@@ -149,6 +149,12 @@ func (v *TerminalView) Draw(d *vui.DrawContext) {
 	canvas := d.Canvas
 	rect := d.Rect
 	v.rect, v.hasRect = rect, true
+	// The keyboard left the terminal (another control took it): an in-flight
+	// composition must not survive, or its preedit would draw again and its
+	// stale candidates would commit together with the next input.
+	if !d.State.Focused {
+		v.CancelComposition()
+	}
 	cw, ch := canvas.MonoCellSize(v.style.FontSize, v.style.MonoFace)
 	if cw <= 0 {
 		cw = v.style.FontSize * 0.6
@@ -607,18 +613,29 @@ func mapGfxKey(key gfx.Key) (rune, bool) {
 	return 0, false
 }
 
-// textInput hands Viva the native preedit surface for the terminal. Bounds is
-// the cursor cell so the input method's composition window follows the cursor.
+// textInput hands Viva the native preedit surface for the terminal. Bounds
+// starts at the cursor cell so the input method's candidate window follows the
+// cursor, and spans the rest of that terminal row: Viva v0.7.3 rasterizes the
+// composition into a texture exactly as wide as Bounds and clips at its edge,
+// so a single cursor cell would show only the first character of the preedit.
 func (v *TerminalView) textInput(ctx window.TextInputContext) *window.TextInput {
 	bounds := ctx.Bounds
 	if v.hasRect && v.cellW > 0 && v.cellH > 0 {
 		snap := v.session.Snapshot()
 		viewY := snap.Cursor.Y + snap.ScrollOffset
 		if viewY >= 0 && viewY < snap.Rows && snap.Cursor.X >= 0 && snap.Cursor.X < snap.Cols {
+			x := v.rect.X + float32(snap.Cursor.X)*v.cellW
+			// Stay inside the terminal control; a composition longer than the
+			// rest of this row still clips at the control's right edge because
+			// Viva's preedit surface does not wrap.
+			width := v.rect.X + v.rect.Width - x
+			if width < v.cellW {
+				width = v.cellW
+			}
 			bounds = gfx.Rect{
-				X:      v.rect.X + float32(snap.Cursor.X)*v.cellW,
+				X:      x,
 				Y:      v.rect.Y + float32(viewY)*v.cellH,
-				Width:  v.cellW,
+				Width:  width,
 				Height: v.cellH,
 			}
 		}
@@ -635,6 +652,20 @@ func (v *TerminalView) textInput(ctx window.TextInputContext) *window.TextInput 
 		OnEvent:        v.onTextEvent,
 	}
 	return &v.input
+}
+
+// CancelComposition drops an unconfirmed input-method composition without
+// sending it to the program. The native preedit surface and the application
+// owned state are reset, so the next composition starts clean and nothing
+// stale can be drawn or committed when focus returns. It reports whether
+// there was a composition to drop.
+func (v *TerminalView) CancelComposition() bool {
+	if v.preedit == "" && !v.state.Composing {
+		return false
+	}
+	v.preedit = ""
+	v.state = window.TextState{Redraw: true}
+	return true
 }
 
 // onTextEvent is the Viva text-service event path: committed text reaches the

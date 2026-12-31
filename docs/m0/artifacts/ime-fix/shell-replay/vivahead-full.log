@@ -1,0 +1,82 @@
+ok ready 720x560 scale=2
+ok 720x560 scale=2
+role=button id=page/#0/#0/#16777216 label="切换主题" state=focusable x=24 y=103 w=83.5642 h=32
+role=button id=page/#0/#0/#16777217 label="切换字体" state=focusable x=115.5642 y=103 w=83.5642 h=32
+role=textfield id=page/#0/#83886080 label="输入消息" state=focusable x=24 y=213 w=440 h=32
+role=button id=page/#0/#1/#16777216 label="发送" state=focusable x=24 y=257 w=55.7821 h=32
+role=textfield id=page/#0/#83886081 label="备注" state=focusable x=24 y=301 w=440 h=32
+ok
+x=24 y=24 w=672 h=35 size=28 "KART"
+x=24 y=71 w=672 h=20 size=13 "Viva 原生外壳验证 · M0"
+x=38.000004 y=103 w=83.56419 h=32 size=14 "切换主题"
+x=129.56421 y=103 w=83.56418 h=32 size=14 "切换字体"
+x=24 y=147 w=672 h=21 size=14 "主题：Glass Industrial 暗色"
+x=24 y=180 w=672 h=21 size=14 "字体：系统默认"
+x=35 y=219 w=418 h=20 size=14 "输入中文或日文，例如：你好 / こんにちは"
+x=38 y=257 w=55.782104 h=32 size=14 "发送"
+x=91.782104 y=262.5 w=71.80639 h=21 size=14 "已发送 0 次"
+x=35 y=307 w=418 h=20 size=14 "用于焦点切换验证"
+x=24 y=345 w=672 h=20 size=13 "中文 · 日本語 · 한국어 · AaBbCc 0123456789"
+ok
+ok id=page/#0/#1/#16777216 x=24 y=257 w=55.7821 h=32 label="发送"
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok value="你好世界にほん" selection=7,7 secure=false
+ok
+ok
+ok value="你好世界にほん日本語" selection=10,10 secure=false
+ok
+ok
+ok id=page/#0/#1/#16777216 label="发送"
+ok 0 problems
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/shell-replay/vivahead-light-dark.png
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/shell-replay/vivahead-light-cycle.png
+ok
+ok
+x=24 y=24 w=672 h=35 size=28 "KART"
+x=24 y=71 w=672 h=20 size=13 "Viva 原生外壳验证 · M0"
+x=38 y=103 w=84 h=32 size=14 "切换主题"
+x=130 y=103 w=84 h=32 size=14 "切换字体"
+x=24 y=147 w=672 h=21 size=14 "主题：Glass Industrial 亮色"
+x=24 y=180 w=672 h=21 size=14 "字体：PingFang SC"
+x=35 y=219 w=418 h=20 size=14 "你好世界にほん日本語"
+x=38 y=257 w=56 h=32 size=14 "发送"
+x=92 y=262.5 w=224.938 h=21 size=14 "已发送 1 次：你好世界にほん日本語"
+x=35 y=307 w=418 h=20 size=14 "用于焦点切换验证"
+x=24 y=345 w=672 h=20 size=13 "中文 · 日本語 · 한국어 · AaBbCc 0123456789"
+ok
+ok 0 problems
+ok
+ok
+ok
+ok
+ok handled
+ok
+ok
+ok
+x=24 y=24 w=672 h=35 size=28 "KART"
+x=24 y=71 w=672 h=20 size=13 "Viva 原生外壳验证 · M0"
+x=38 y=103 w=84 h=32 size=14 "切换主题"
+x=130 y=103 w=84 h=32 size=14 "切换字体"
+x=24 y=147 w=672 h=21 size=14 "主题：Glass Industrial 亮色"
+x=24 y=180 w=672 h=21 size=14 "字体：PingFang SC"
+x=35 y=219 w=418 h=20 size=14 "你好世界にほん日本語你好"
+x=38 y=257 w=56 h=32 size=14 "发送"
+x=92 y=262.5 w=255.724 h=21 size=14 "已发送 2 次：你好世界にほん日本語你好"
+x=35 y=307 w=418 h=20 size=14 "用于焦点切换验证"
+x=24 y=345 w=672 h=20 size=13 "中文 · 日本語 · 한국어 · AaBbCc 0123456789"
+ok
+ok
+ok
+ok
+ok
+ok
+ok value="你好世界にほん日本語你好" selection=12,12 secure=false
+ok bye

@@ -13,6 +13,7 @@ import (
 	vivaapp "github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
+	"github.com/vivaui/viva/window"
 
 	"github.com/kali20177/kart/native/internal/proto"
 	"github.com/kali20177/kart/native/internal/terminal"
@@ -385,6 +386,177 @@ func TestIMECompositionKeysDoNotReachPTYAndCommitDoes(t *testing.T) {
 	}
 	if got := readOut(); got != "日本語你好" {
 		t.Fatalf("PTY file after both commits = %q, want 日本語你好 (no preedit/control bytes)", got)
+	}
+}
+
+// TestTerminalPreeditSurfaceCoversTheCursorRow guards the inline preedit
+// clipping seen with a real macOS IME: Viva v0.7.3 rasterizes the native
+// composition into a texture exactly as wide as TextInput.Bounds, so a
+// one-cell Bounds shows only the first character of "ni hao". The surface must
+// start at the cursor cell and span the rest of the terminal row, without
+// leaving the terminal control.
+func TestTerminalPreeditSurfaceCoversTheCursorRow(t *testing.T) {
+	requireUnix(t)
+	model, session := openProto(t, proto.Options{})
+	if err := session.ClickLabel("终端"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Compose("ni hao"); err != nil {
+		t.Fatalf("Compose(ni hao): %v", err)
+	}
+	view := model.View()
+	cw, ch := view.CellSize()
+	if cw <= 0 || ch <= 0 {
+		t.Fatalf("cell size not measured: %v x %v", cw, ch)
+	}
+	rect := view.Bounds()
+	snap := model.Session().Snapshot()
+	viewY := snap.Cursor.Y + snap.ScrollOffset
+	if viewY < 0 || viewY >= snap.Rows {
+		t.Fatalf("cursor row %d outside the visible rows %d", viewY, snap.Rows)
+	}
+	input := view.Handlers().Text(window.TextInputContext{Bounds: rect})
+	if input == nil {
+		t.Fatal("terminal text input provider returned nil")
+	}
+	wantX := rect.X + float32(snap.Cursor.X)*cw
+	wantY := rect.Y + float32(viewY)*ch
+	if diff := float64(input.Bounds.X - wantX); diff < -0.01 || diff > 0.01 {
+		t.Fatalf("preedit Bounds.X = %v, want cursor cell X %v", input.Bounds.X, wantX)
+	}
+	if diff := float64(input.Bounds.Y - wantY); diff < -0.01 || diff > 0.01 {
+		t.Fatalf("preedit Bounds.Y = %v, want cursor cell Y %v", input.Bounds.Y, wantY)
+	}
+	if input.Bounds.Width <= 2*cw {
+		t.Fatalf("preedit Bounds width = %v, only a cursor cell (cell width %v); the composition would be clipped to one character", input.Bounds.Width, cw)
+	}
+	if right := input.Bounds.X + input.Bounds.Width; right > rect.X+rect.Width+0.01 {
+		t.Fatalf("preedit Bounds right edge %v leaves the terminal control (right edge %v)", right, rect.X+rect.Width)
+	}
+	if got := view.Preedit(); got != "ni hao" {
+		t.Fatalf("preedit = %q, want ni hao", got)
+	}
+}
+
+// TestIMECompositionIsDroppedWhenFocusLeaves covers the residue seen on a real
+// macOS IME: switching to another application left the old composition alive,
+// and the next confirmation committed the stale candidate together with the
+// new one. Losing the keyboard, deactivating the window, or moving focus to
+// another control must discard the unconfirmed composition; the next clean
+// composition and commit then reach the PTY alone.
+func TestIMECompositionIsDroppedWhenFocusLeaves(t *testing.T) {
+	requireUnix(t)
+	model, session := openProto(t, proto.Options{})
+	if err := session.ClickLabel("终端"); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(t.TempDir(), "ime-focus-raw.txt")
+	typeLine(t, session, `stty raw -echo; echo KART-RAW-$((40+2)); cat > `+out)
+	waitKernel(t, model, "raw recorder ready", 5*time.Second, func(snap terminal.Snapshot) bool {
+		return containsKernel(snap, "KART-RAW-42")
+	})
+	time.Sleep(120 * time.Millisecond)
+	readOut := func() string {
+		data, err := os.ReadFile(out)
+		if err != nil {
+			return ""
+		}
+		return string(data)
+	}
+
+	if err := session.Compose("ceshi"); err != nil {
+		t.Fatalf("Compose(ceshi): %v", err)
+	}
+	if got := model.View().Preedit(); got != "ceshi" {
+		t.Fatalf("preedit before focus loss = %q, want ceshi", got)
+	}
+	// 1. The window loses the keyboard (blur / switching applications).
+	if err := session.LoseFocus(); err != nil {
+		t.Fatalf("LoseFocus: %v", err)
+	}
+	if err := session.Frame(); err != nil {
+		t.Fatal(err)
+	}
+	if got := model.View().Preedit(); got != "" {
+		t.Fatalf("preedit after losing the keyboard = %q, want cleared", got)
+	}
+	if got := readOut(); got != "" {
+		t.Fatalf("PTY received %q when the composition was dropped", got)
+	}
+	// A new composition must start clean and commit only its own text.
+	if err := session.Compose("nihao"); err != nil {
+		t.Fatalf("Compose(nihao) after focus loss: %v", err)
+	}
+	if got := model.View().Preedit(); got != "nihao" {
+		t.Fatalf("preedit after focus loss and new compose = %q, want nihao only", got)
+	}
+	if err := session.Type("你好"); err != nil {
+		t.Fatalf("Type(你好): %v", err)
+	}
+	deadline := time.Now().Add(5 * time.Second)
+	for readOut() != "你好" && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if got := readOut(); got != "你好" {
+		t.Fatalf("PTY after committing the new composition = %q, want only 你好", got)
+	}
+
+	// 2. Window deactivation is the app-switch path on macOS.
+	if err := session.Compose("shijie"); err != nil {
+		t.Fatalf("Compose(shijie): %v", err)
+	}
+	if err := session.Driver().DeactivateWindow(); err != nil {
+		t.Fatalf("DeactivateWindow: %v", err)
+	}
+	if got := model.View().Preedit(); got != "" {
+		t.Fatalf("preedit after window deactivation = %q, want cleared", got)
+	}
+	if got := readOut(); got != "你好" {
+		t.Fatalf("PTY changed when the window was deactivated: %q", got)
+	}
+	if err := session.Driver().ActivateWindow(); err != nil {
+		t.Fatalf("ActivateWindow: %v", err)
+	}
+
+	// 3. Moving focus to another control in the same window (toolbar button).
+	if err := session.ClickLabel("终端"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Compose("ceshi"); err != nil {
+		t.Fatalf("Compose(ceshi) before toolbar click: %v", err)
+	}
+	if err := session.ClickLabel("回到底部"); err != nil {
+		t.Fatal(err)
+	}
+	if got := model.View().Preedit(); got != "" {
+		t.Fatalf("preedit after moving focus to the toolbar = %q, want cleared", got)
+	}
+	if got := readOut(); got != "你好" {
+		t.Fatalf("PTY received %q from the dropped composition", got)
+	}
+
+	// Back in the terminal, the next composition is independent.
+	if err := session.ClickLabel("终端"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Compose("nihao"); err != nil {
+		t.Fatalf("Compose(nihao) after returning: %v", err)
+	}
+	if got := model.View().Preedit(); got != "nihao" {
+		t.Fatalf("preedit after returning to the terminal = %q, want nihao only", got)
+	}
+	if err := session.Type("你好"); err != nil {
+		t.Fatalf("Type(你好) after returning: %v", err)
+	}
+	deadline = time.Now().Add(5 * time.Second)
+	for readOut() != "你好你好" && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if got := readOut(); got != "你好你好" {
+		t.Fatalf("PTY after the second clean commit = %q, want 你好你好", got)
+	}
+	if got := model.View().Preedit(); got != "" {
+		t.Fatalf("preedit after commit = %q, want empty", got)
 	}
 }
 

@@ -218,6 +218,13 @@ func TestVivaheadLineProtocolFullPath(t *testing.T) {
 	findLine(t, lines, `ok value="你好世界にほん" selection=7,7`)
 	findLine(t, lines, `ok value="你好世界にほん日本語" selection=10,10`)
 	findLine(t, lines, `"已发送 1 次：你好世界にほん日本語"`)
+	// Clicking 发送 while an input method still owns the composition ("nihao")
+	// did not send the raw pinyin: the status stayed at one send, and only the
+	// confirmed 你好 was sent once the composition was committed.
+	findLine(t, lines, `"已发送 2 次：你好世界にほん日本語你好"`)
+	// Losing keyboard focus drops the unconfirmed "nihao": the editor keeps
+	// only the committed draft instead of the raw pinyin.
+	findLine(t, lines, `ok value="你好世界にほん日本語你好" selection=12,12`)
 	findLine(t, lines, "ok id=", `label="发送"`) // focus reply after clicking 发送
 	findLine(t, lines, `"主题：Glass Industrial 亮色"`)
 

@@ -439,9 +439,21 @@ func TestImeTabDuringCompositionMovesFocusWithoutSending(t *testing.T) {
 	if !session.HasText("已发送 0 次") {
 		t.Fatalf("Tab during composition sent a message; texts=%v", session.Texts())
 	}
+	// Keyboard activation of the 发送 button (Enter on the focused button)
+	// goes through the same guard as the click: an unconfirmed composition is
+	// never sent, whichever way the send control is activated.
+	if err := session.Keys("enter"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Sent != 0 || shell.Message != "前ni" || !shell.MessageComposing() {
+		t.Fatalf("Enter on 发送 during composition: sent=%d message=%q composing=%v", shell.Sent, shell.Message, shell.MessageComposing())
+	}
+	if !session.HasText("已发送 0 次") {
+		t.Fatalf("Enter on 发送 during composition sent a message; texts=%v", session.Texts())
+	}
 }
 
-func TestImeClickingSendWhileComposingSendsVisibleTextOnce(t *testing.T) {
+func TestImeClickingSendWhileComposingNeverSendsRawPreedit(t *testing.T) {
 	shell, session := openShell(t)
 	if err := session.ClickLabel("输入消息"); err != nil {
 		t.Fatal(err)
@@ -452,16 +464,111 @@ func TestImeClickingSendWhileComposingSendsVisibleTextOnce(t *testing.T) {
 	if err := session.Compose("ni"); err != nil {
 		t.Fatal(err)
 	}
-	// The headless click settles the composition into the field and activates
-	// the button in the same gesture. A real macOS IME may consume the first
-	// click to commit instead; that path is uncertified and listed in docs/m0.
+	// The input method still owns "ni": the visible pinyin is not confirmed
+	// text. A click (or keyboard activation) of 发送 must not send it and must
+	// leave the composition in place instead of committing the raw pinyin.
 	if err := session.ClickLabel("发送"); err != nil {
 		t.Fatal(err)
 	}
-	if shell.Sent != 1 || shell.LastSent != "前ni" {
-		t.Fatalf("send during composition: sent=%d last=%q", shell.Sent, shell.LastSent)
+	if shell.Sent != 0 {
+		t.Fatalf("clicking 发送 during composition sent %d message(s), last=%q; unconfirmed preedit must never be sent", shell.Sent, shell.LastSent)
 	}
-	if !session.HasText("已发送 1 次：前ni") {
-		t.Fatalf("send status during composition not painted; texts=%v", session.Texts())
+	if !session.HasText("已发送 0 次") {
+		t.Fatalf("send status changed while composing; texts=%v", session.Texts())
+	}
+	if shell.Message != "前ni" || !shell.MessageComposing() {
+		t.Fatalf("after ignored send click: message=%q composing=%v; want the composition kept", shell.Message, shell.MessageComposing())
+	}
+
+	// Returning keyboard focus to the field without clicking inside it keeps
+	// the composition; confirming the candidate then replaces "ni" with 你好
+	// and only the confirmed draft may be sent.
+	field, ok := session.AccessByRole(gfx.RoleTextField, "输入消息")
+	if !ok {
+		t.Fatal("text field 输入消息 missing from accessibility tree")
+	}
+	if handled, err := session.PerformAccess(vivaapp.AccessRequest{Node: field.ID, Action: vivaapp.AccessFocus}); err != nil || !handled {
+		t.Fatalf("focus 输入消息: handled=%v err=%v", handled, err)
+	}
+	if err := session.Type("你好"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前你好" || shell.MessageComposing() {
+		t.Fatalf("after confirming the candidate: message=%q composing=%v", shell.Message, shell.MessageComposing())
+	}
+	if err := session.ClickLabel("发送"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Sent != 1 || shell.LastSent != "前你好" {
+		t.Fatalf("send after confirming the candidate: sent=%d last=%q", shell.Sent, shell.LastSent)
+	}
+	if !session.HasText("已发送 1 次：前你好") {
+		t.Fatalf("send status after confirmed composition not painted; texts=%v", session.Texts())
+	}
+}
+
+func TestImeWindowFocusLossCancelsUnconfirmedComposition(t *testing.T) {
+	shell, session := openShell(t)
+	if err := session.ClickLabel("输入消息"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Type("前"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Compose("ni"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前ni" || !shell.MessageComposing() {
+		t.Fatalf("before focus loss: message=%q composing=%v", shell.Message, shell.MessageComposing())
+	}
+	// The window loses the keyboard (switching applications): the unconfirmed
+	// pinyin is dropped, not kept as text, and committed text stays.
+	if err := session.LoseFocus(); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前" || shell.MessageComposing() {
+		t.Fatalf("after losing the keyboard: message=%q composing=%v; want only the committed 前", shell.Message, shell.MessageComposing())
+	}
+	if err := session.Frame(); err != nil {
+		t.Fatal(err)
+	}
+	// The next composition starts clean and commits only its own candidate.
+	if err := session.Compose("hao"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前hao" {
+		t.Fatalf("new composition after focus loss = %q, want 前hao", shell.Message)
+	}
+	if err := session.Type("好"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前好" || shell.MessageComposing() {
+		t.Fatalf("after confirming the new candidate: message=%q composing=%v", shell.Message, shell.MessageComposing())
+	}
+
+	// Window deactivation is the app-switch path on macOS.
+	if err := session.Compose("shi jie"); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Driver().DeactivateWindow(); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前好" || shell.MessageComposing() {
+		t.Fatalf("after window deactivation: message=%q composing=%v; want only the committed 前好", shell.Message, shell.MessageComposing())
+	}
+	if err := session.Driver().ActivateWindow(); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Compose("ma"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前好ma" {
+		t.Fatalf("composition after reactivation = %q, want 前好ma", shell.Message)
+	}
+	if err := session.Type("吗"); err != nil {
+		t.Fatal(err)
+	}
+	if shell.Message != "前好吗" || shell.Sent != 0 {
+		t.Fatalf("after reactivation commit: message=%q sent=%d", shell.Message, shell.Sent)
 	}
 }
