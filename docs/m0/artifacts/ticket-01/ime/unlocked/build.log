@@ -1,0 +1,5 @@
+# github.com/kali20177/kart/native/cmd/kart
+ld: warning: object file (/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/go-link-1618494427/go.o) was built for newer 'macOS' version (13.0) than being linked (12.0)
+built build/kart
+  target   darwin/arm64 (macOS 12.0 or later)
+  size     7,750,386 B (7.39 MiB), stripped

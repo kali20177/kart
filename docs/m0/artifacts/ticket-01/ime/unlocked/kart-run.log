@@ -1,0 +1,2 @@
+2026-12-31 19:25:59.239 kart[46462:6651407] TSM AdjustCapsLockLEDForKeyTransitionHandling - _ISSetPhysicalKeyboardCapsLockLED Inhibit
+2026-12-31 19:25:59.354 kart[46462:6651407] error messaging the mach port for IMKCFRunLoopWakeUpReliable
