@@ -1,0 +1,26 @@
+{
+  "target": "darwin/arm64",
+  "platform": "macOS 12+ (LSMinimumSystemVersion 12.0)",
+  "signed": false,
+  "signing": "ad-hoc",
+  "notarized": false,
+  "version": "0.1.0",
+  "appId": "dev.kart.native",
+  "dmg": {
+    "file": "kart-0.1.0-darwin-arm64.dmg",
+    "bytes": 3822711,
+    "sha256": "783e4c8510e4c04a15416a06350399a21be36fb565606a00368bd646f8fd5106"
+  },
+  "app": {
+    "file": "KART.app",
+    "bytes": 7954158,
+    "binaryBytes": 7705488,
+    "binarySha256": "d77cb8e75bdf9b22ffc1e22395620a9945272b94537ea99e76fd6e8642f7cdc4"
+  },
+  "host": {
+    "machine": "arm64",
+    "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+    "go": "go version go1.27.5 darwin/arm64"
+  },
+  "instructions": "Build: native/scripts/package-macos.sh. The DMG is produced by hdiutil from the bundle viva package built; LICENSE and THIRD_PARTY_NOTICES.md are injected into Contents/Resources first and the bundle is then re-signed ad hoc (codesign --sign -). Ad hoc is local only: Gatekeeper still requires the user to approve the first launch of a downloaded copy."
+}

@@ -1,0 +1,4 @@
+$ codesign --verify --deep --strict --verbose=2 $'/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.NxK29n/copy root å\206\222ç\203\237/å®\211è£\205 ç\233®å½\225/KART.app'
+/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.NxK29n/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app: valid on disk
+/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.NxK29n/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app: satisfies its Designated Requirement
+[exit 0]

@@ -1,0 +1,10 @@
+date: 2026-12-31 21:36:51 CST
+macOS: 27.3.1 (26C91) arm64
+machine: Mac14,3
+go: go version go1.27.5 darwin/arm64
+viva: v0.7.3 (go.mod)
+spctl: assessments enabled
+sip: System Integrity Protection status: enabled.
+foreground before: Google Chrome; after: Google Chrome
+branch: go-viva-sign @ b274a04 (base go-viva-integration b274a04)
+note: desktop unlocked; no security settings changed; temp copy /tmp/kart-gk-adhoc.Cb50I5 deleted after test

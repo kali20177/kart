@@ -180,6 +180,8 @@ KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal
 - 未认证/未测：macOS 12 真机（本机 27.3.1）、macOS 13–26、干净机器、经浏览器真实下载产生的隔离属性、Windows/Linux；签名/公证后的行为。
 - 清理：临时 DMG 挂载已卸载、`/tmp/kart-gk-realwin.*` 已删除；系统设置已退出；未永久更改任何安全设置。
 
+**同日后续（ad-hoc 重签修复）**：本节的「已损坏」问题已在后续分支修复——`package-macos.sh` 在注入声明后对最终 `.app` 做 ad-hoc 重签（`codesign --sign -`，非 Developer ID、不公证）。重建 DMG 3,822,711 B（SHA-256 `783e4c85…`）；隔离首次打开弹窗变为「未打开“KART.app”——Apple 无法验证…」，点「完成」后系统设置出现「仍要打开」，确认后再次 `open -n` 可见 720×592 的 KART 在屏窗口。详见 [gatekeeper-adhoc-verification.md](gatekeeper-adhoc-verification.md)（证据 `docs/m0/artifacts/ticket-07/gatekeeper-adhoc/`）。`spctl` 仍拒绝，macOS 12 真机等仍未认证。
+
 ## 收尾与清理
 
 - 三个原型进程均已退出（`pgrep proto-*` 无结果），`System Settings` 已退出，前台已恢复为 Google Chrome。
