@@ -1,0 +1,185 @@
+# Draft CI matrix for the unsigned KART (Go + Viva) packages. Ticket 07 added
+# this workflow as a reviewed draft; it has NOT been run on GitHub Actions.
+# Each job uploads its installer and the evidence gathered by the packaging
+# script. The scripts verify package structure; the install/launch smoke steps
+# below are the part that still needs a real run on each target.
+name: Native packages (draft)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "native/**"
+      - "build/icon.png"
+      - "LICENSE"
+      - ".github/workflows/native-package.yml"
+  push:
+    branches: [master]
+    paths:
+      - "native/**"
+      - "build/icon.png"
+      - "LICENSE"
+      - ".github/workflows/native-package.yml"
+
+concurrency:
+  group: native-package-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned, like the Viva tool in go.mod: bump deliberately and re-verify the
+  # packages on all three targets. `go version` in ticket 07 was go1.27.5.
+  GO_VERSION: "1.27.5"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  metadata:
+    name: 打包元数据与助手自检（Ubuntu）
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # viva.toml metadata + icon tests, packaging.py self-test, bash -n, py_compile.
+      - name: Packaging checks
+        run: scripts/test-packaging.sh
+      - name: go vet
+        run: go vet ./...
+      - name: go tool viva vet
+        run: go tool viva vet ./...
+
+  macos-dmg:
+    name: macOS arm64 DMG（未签名）
+    needs: metadata
+    # macos-15 is an Apple Silicon runner. Requires the macOS 12+ arm64 target;
+    # do not substitute an Intel runner (`--target darwin` defaults to arm64,
+    # but the package scripts refuse a non-arm64 host).
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Builds KART.app with viva, injects LICENSE/THIRD_PARTY_NOTICES.md,
+      # builds the DMG with hdiutil, mounts it, copies KART.app to a path with
+      # spaces and Chinese characters, and requires an on-screen window for
+      # both the default and CPU-raster renderer.
+      - name: Build and verify unsigned DMG
+        run: scripts/package-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-macos-arm64-dmg
+          path: |
+            native/build/packages/*.dmg
+            native/build/packages/evidence/*
+          if-no-files-found: error
+
+  linux-deb:
+    name: Ubuntu ${{ matrix.ubuntu }} amd64 deb（未签名）
+    needs: metadata
+    strategy:
+      fail-fast: false
+      # One job per Ubuntu release the spec targets. If GitHub has not yet
+      # published the ubuntu-26.04 hosted image, replace that include with an
+      # `ubuntu:26.04` container job on ubuntu-24.04 (this workflow is a draft).
+      matrix:
+        include:
+          - ubuntu: "22.04"
+            runner: ubuntu-22.04
+          - ubuntu: "24.04"
+            runner: ubuntu-24.04
+          - ubuntu: "26.04"
+            runner: ubuntu-26.04
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Builds the amd64 program with viva, injects the licence/notices into
+      # the .deb and verifies archive, control fields and md5sums.
+      - name: Build and verify unsigned deb
+        run: scripts/package-linux.sh
+      # DRAFT smoke step: not yet exercised on any Ubuntu host. Installs the
+      # deb, then starts it under Xvfb (X11). Exit code 124 from `timeout`
+      # means the app was still running at the timeout, which is the pass
+      # condition here. Wayland, a real desktop, file dialogs and the IME need
+      # the manual checks in docs/m0/ticket-07-platform-packaging.md.
+      - name: Install and smoke-start under Xvfb (draft)
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          sudo apt-get install -y ./build/packages/kart_0.1.0_amd64.deb
+          dpkg -s kart
+          dpkg -L kart
+          set +e
+          timeout 10s xvfb-run -a kart
+          status=$?
+          set -e
+          echo "kart under Xvfb exited $status (124 = still running at timeout)"
+          test "$status" -eq 124
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-ubuntu-${{ matrix.ubuntu }}-amd64-deb
+          path: |
+            native/build/packages/*.deb
+            native/build/packages/evidence/*
+          if-no-files-found: error
+
+  windows-nsis:
+    name: Windows x64 NSIS（未签名）
+    needs: metadata
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: native/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install NSIS (makensis)
+        run: choco install nsis -y --no-progress
+      - name: Put makensis on PATH
+        run: echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+      # Ships LICENSE.txt and THIRD_PARTY_NOTICES.md beside kart.exe through
+      # viva's --file option (Windows installs are the only place it exists).
+      - name: Build unsigned NSIS installer
+        run: scripts/package-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kart-windows-x64-nsis
+          path: |
+            native/build/packages/*.exe
+            native/build/packages/evidence/*
+          if-no-files-found: error
