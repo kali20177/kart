@@ -1,0 +1,5 @@
+=== RUN   TestHeadlessCombinedPageScreenshot
+--- PASS: TestHeadlessCombinedPageScreenshot (0.29s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.756s
+vivahead exit=0

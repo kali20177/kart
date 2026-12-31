@@ -1,0 +1,1 @@
+combined: heap baseline=276032 B messages=944848 B +waveform=7369840 B +terminal=32673104 B; footprint=39486160 B (peak 39486160 B) rss=47054848 B

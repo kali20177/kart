@@ -1,0 +1,1321 @@
+{
+  "probe": "input_1mib_s",
+  "env": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_version": "go1.27.5",
+    "num_cpu": 8,
+    "gomaxprocs": 8,
+    "started_at": "2026-12-31T20:33:19.628646+08:00"
+  },
+  "configuration": {
+    "batch_interval_ms": 20,
+    "generator": "newline-delimited ASCII frames cycling 32/48/64/80/96/112/128 B; batches split frames arbitrarily",
+    "max_frame_bytes": 65536,
+    "sample_every_ms": 5000,
+    "store_limit_messages": 5000,
+    "stream_seed": 1,
+    "target_bytes_per_second": 1048576,
+    "target_mib_per_second": 1
+  },
+  "duration": {
+    "actual_seconds": 600.004425792,
+    "actual_vs_requested_ratio": 1.00000737632,
+    "fed_bytes": 629145600,
+    "planned_bytes": 629145600,
+    "planned_seconds": 600,
+    "requested_seconds": 600,
+    "scheduled_ticks": 30000
+  },
+  "throughput": {
+    "actual_bytes_per_second": 1048568.2654249324,
+    "actual_mib_per_second": 0.9999926237344097,
+    "frames_per_second": 13107.104984466028,
+    "target_mib_per_second": 1
+  },
+  "framing": {
+    "evicted_bytes": 628745632,
+    "evicted_frames": 7859321,
+    "framed_bytes": 629145584,
+    "frames": 7864321,
+    "overlong_drop_bytes": 0,
+    "overlong_drops": 0,
+    "pending_bytes": 16,
+    "policy_dropped_bytes": 628745632,
+    "retained_bytes": 399952,
+    "retained_frames": 5000
+  },
+  "latency_ms": {
+    "feed_lateness_vs_schedule": {
+      "trials": 30000,
+      "min_ms": 0.005625,
+      "median_ms": 1.023125,
+      "p95_ms": 2.032709,
+      "p99_ms": 2.453709,
+      "max_ms": 72.855667,
+      "mean_ms": 1.092822,
+      "total_ms": 32784.688049
+    },
+    "handler_block_approximation": {
+      "trials": 30000,
+      "min_ms": 0.047834,
+      "median_ms": 0.098083,
+      "p95_ms": 0.2895,
+      "p99_ms": 0.739166,
+      "max_ms": 78.341375,
+      "mean_ms": 0.136837,
+      "total_ms": 4105.116515
+    }
+  },
+  "memory_final": {
+    "phase": "input_final_after_gc",
+    "heap_alloc_bytes": 1464624,
+    "heap_inuse_bytes": 2711552,
+    "heap_sys_bytes": 12058624,
+    "heap_objects": 5891,
+    "stack_inuse_bytes": 524288,
+    "total_alloc_bytes": 1456730144,
+    "mallocs": 31482492,
+    "num_gc": 599,
+    "goroutines": 1,
+    "rss_bytes": 13107200,
+    "rss_available": true,
+    "footprint_bytes": 11829800,
+    "footprint_peak_bytes": 11829800,
+    "footprint_available": true
+  },
+  "memory_samples": [
+    {
+      "elapsed_s": 5.000052125,
+      "heap_alloc_bytes": 3555664,
+      "heap_inuse_bytes": 4153344,
+      "heap_sys_bytes": 12189696,
+      "total_alloc_bytes": 13035168,
+      "num_gc": 4,
+      "goroutines": 2,
+      "rss_bytes": 12861440
+    },
+    {
+      "elapsed_s": 10.000054667,
+      "heap_alloc_bytes": 3427240,
+      "heap_inuse_bytes": 4014080,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 25200536,
+      "num_gc": 9,
+      "goroutines": 2,
+      "rss_bytes": 12369920
+    },
+    {
+      "elapsed_s": 15.000051709,
+      "heap_alloc_bytes": 3098744,
+      "heap_inuse_bytes": 3694592,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 37288792,
+      "num_gc": 14,
+      "goroutines": 2,
+      "rss_bytes": 13123584
+    },
+    {
+      "elapsed_s": 20.000053334,
+      "heap_alloc_bytes": 2755672,
+      "heap_inuse_bytes": 3342336,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 49411400,
+      "num_gc": 19,
+      "goroutines": 2,
+      "rss_bytes": 13287424
+    },
+    {
+      "elapsed_s": 25.000051875,
+      "heap_alloc_bytes": 2443576,
+      "heap_inuse_bytes": 3031040,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 61534392,
+      "num_gc": 24,
+      "goroutines": 2,
+      "rss_bytes": 13467648
+    },
+    {
+      "elapsed_s": 30.000056375,
+      "heap_alloc_bytes": 2215912,
+      "heap_inuse_bytes": 2785280,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 73655928,
+      "num_gc": 29,
+      "goroutines": 2,
+      "rss_bytes": 13467648,
+      "footprint_bytes": 9962024
+    },
+    {
+      "elapsed_s": 35.000052,
+      "heap_alloc_bytes": 2150824,
+      "heap_inuse_bytes": 2760704,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 85838592,
+      "num_gc": 34,
+      "goroutines": 2,
+      "rss_bytes": 13582336
+    },
+    {
+      "elapsed_s": 40.000051791,
+      "heap_alloc_bytes": 1939480,
+      "heap_inuse_bytes": 2711552,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 97964704,
+      "num_gc": 39,
+      "goroutines": 2,
+      "rss_bytes": 13615104
+    },
+    {
+      "elapsed_s": 45.000051875,
+      "heap_alloc_bytes": 2050920,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 110090448,
+      "num_gc": 44,
+      "goroutines": 2,
+      "rss_bytes": 13434880
+    },
+    {
+      "elapsed_s": 50.000052084,
+      "heap_alloc_bytes": 1827512,
+      "heap_inuse_bytes": 2637824,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 122211648,
+      "num_gc": 49,
+      "goroutines": 2,
+      "rss_bytes": 13516800
+    },
+    {
+      "elapsed_s": 55.000054709,
+      "heap_alloc_bytes": 1767800,
+      "heap_inuse_bytes": 2605056,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 134331824,
+      "num_gc": 54,
+      "goroutines": 2,
+      "rss_bytes": 13631488
+    },
+    {
+      "elapsed_s": 60.000052334,
+      "heap_alloc_bytes": 1500632,
+      "heap_inuse_bytes": 2629632,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 146458448,
+      "num_gc": 59,
+      "goroutines": 2,
+      "rss_bytes": 13746176
+    },
+    {
+      "elapsed_s": 65.000052042,
+      "heap_alloc_bytes": 3747032,
+      "heap_inuse_bytes": 4333568,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 158580728,
+      "num_gc": 63,
+      "goroutines": 2,
+      "rss_bytes": 13729792,
+      "footprint_bytes": 10191400
+    },
+    {
+      "elapsed_s": 70.000055,
+      "heap_alloc_bytes": 3797416,
+      "heap_inuse_bytes": 4390912,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 170756080,
+      "num_gc": 68,
+      "goroutines": 2,
+      "rss_bytes": 13336576
+    },
+    {
+      "elapsed_s": 75.000051625,
+      "heap_alloc_bytes": 3611368,
+      "heap_inuse_bytes": 4186112,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 182882640,
+      "num_gc": 73,
+      "goroutines": 2,
+      "rss_bytes": 13287424
+    },
+    {
+      "elapsed_s": 80.000056792,
+      "heap_alloc_bytes": 3169448,
+      "heap_inuse_bytes": 3792896,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 194953632,
+      "num_gc": 78,
+      "goroutines": 2,
+      "rss_bytes": 12697600
+    },
+    {
+      "elapsed_s": 85.000054291,
+      "heap_alloc_bytes": 2986088,
+      "heap_inuse_bytes": 3579904,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 207155776,
+      "num_gc": 83,
+      "goroutines": 2,
+      "rss_bytes": 12746752
+    },
+    {
+      "elapsed_s": 90.000054209,
+      "heap_alloc_bytes": 2664296,
+      "heap_inuse_bytes": 3276800,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 219248640,
+      "num_gc": 88,
+      "goroutines": 2,
+      "rss_bytes": 12353536
+    },
+    {
+      "elapsed_s": 95.000052417,
+      "heap_alloc_bytes": 2414184,
+      "heap_inuse_bytes": 2965504,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 231372128,
+      "num_gc": 93,
+      "goroutines": 2,
+      "rss_bytes": 12730368,
+      "footprint_bytes": 10306088
+    },
+    {
+      "elapsed_s": 100.000051834,
+      "heap_alloc_bytes": 2406296,
+      "heap_inuse_bytes": 2965504,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 243555448,
+      "num_gc": 98,
+      "goroutines": 2,
+      "rss_bytes": 12763136
+    },
+    {
+      "elapsed_s": 105.000051458,
+      "heap_alloc_bytes": 2404248,
+      "heap_inuse_bytes": 3047424,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 255676344,
+      "num_gc": 103,
+      "goroutines": 2,
+      "rss_bytes": 12500992
+    },
+    {
+      "elapsed_s": 110.000051667,
+      "heap_alloc_bytes": 2207240,
+      "heap_inuse_bytes": 2793472,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 267813976,
+      "num_gc": 108,
+      "goroutines": 2,
+      "rss_bytes": 12238848
+    },
+    {
+      "elapsed_s": 115.000051708,
+      "heap_alloc_bytes": 1779528,
+      "heap_inuse_bytes": 2596864,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 279921704,
+      "num_gc": 113,
+      "goroutines": 2,
+      "rss_bytes": 12632064
+    },
+    {
+      "elapsed_s": 120.00005175,
+      "heap_alloc_bytes": 1592984,
+      "heap_inuse_bytes": 2637824,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 292043448,
+      "num_gc": 118,
+      "goroutines": 2,
+      "rss_bytes": 12238848
+    },
+    {
+      "elapsed_s": 125.000051708,
+      "heap_alloc_bytes": 3864456,
+      "heap_inuse_bytes": 4431872,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 304164256,
+      "num_gc": 122,
+      "goroutines": 2,
+      "rss_bytes": 12779520
+    },
+    {
+      "elapsed_s": 130.000051458,
+      "heap_alloc_bytes": 3677000,
+      "heap_inuse_bytes": 4341760,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 316286352,
+      "num_gc": 127,
+      "goroutines": 2,
+      "rss_bytes": 12402688,
+      "footprint_bytes": 10797608
+    },
+    {
+      "elapsed_s": 135.000051292,
+      "heap_alloc_bytes": 3546168,
+      "heap_inuse_bytes": 4161536,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 328465688,
+      "num_gc": 132,
+      "goroutines": 2,
+      "rss_bytes": 12648448
+    },
+    {
+      "elapsed_s": 140.000059583,
+      "heap_alloc_bytes": 3390792,
+      "heap_inuse_bytes": 4022272,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 340588504,
+      "num_gc": 137,
+      "goroutines": 2,
+      "rss_bytes": 13205504
+    },
+    {
+      "elapsed_s": 145.000052042,
+      "heap_alloc_bytes": 3276248,
+      "heap_inuse_bytes": 3874816,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 352714360,
+      "num_gc": 142,
+      "goroutines": 2,
+      "rss_bytes": 11173888
+    },
+    {
+      "elapsed_s": 150.000052,
+      "heap_alloc_bytes": 2955096,
+      "heap_inuse_bytes": 3588096,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 364837912,
+      "num_gc": 147,
+      "goroutines": 2,
+      "rss_bytes": 12468224
+    },
+    {
+      "elapsed_s": 155.000051708,
+      "heap_alloc_bytes": 2785864,
+      "heap_inuse_bytes": 3432448,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 376961224,
+      "num_gc": 152,
+      "goroutines": 2,
+      "rss_bytes": 12550144
+    },
+    {
+      "elapsed_s": 160.000053,
+      "heap_alloc_bytes": 2504312,
+      "heap_inuse_bytes": 3063808,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 389079624,
+      "num_gc": 157,
+      "goroutines": 2,
+      "rss_bytes": 12943360,
+      "footprint_bytes": 10895912
+    },
+    {
+      "elapsed_s": 165.000054334,
+      "heap_alloc_bytes": 2344616,
+      "heap_inuse_bytes": 2949120,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 401257648,
+      "num_gc": 162,
+      "goroutines": 2,
+      "rss_bytes": 13352960
+    },
+    {
+      "elapsed_s": 170.000058,
+      "heap_alloc_bytes": 2438920,
+      "heap_inuse_bytes": 3063808,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 413386064,
+      "num_gc": 167,
+      "goroutines": 2,
+      "rss_bytes": 13434880
+    },
+    {
+      "elapsed_s": 175.000052041,
+      "heap_alloc_bytes": 2301816,
+      "heap_inuse_bytes": 2875392,
+      "heap_sys_bytes": 12156928,
+      "total_alloc_bytes": 425518080,
+      "num_gc": 172,
+      "goroutines": 2,
+      "rss_bytes": 12861440
+    },
+    {
+      "elapsed_s": 180.000051792,
+      "heap_alloc_bytes": 2054128,
+      "heap_inuse_bytes": 2637824,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 437637048,
+      "num_gc": 177,
+      "goroutines": 2,
+      "rss_bytes": 12959744
+    },
+    {
+      "elapsed_s": 185.000051625,
+      "heap_alloc_bytes": 1840064,
+      "heap_inuse_bytes": 2596864,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 449765144,
+      "num_gc": 182,
+      "goroutines": 2,
+      "rss_bytes": 12795904
+    },
+    {
+      "elapsed_s": 190.000051541,
+      "heap_alloc_bytes": 1697712,
+      "heap_inuse_bytes": 2588672,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 461883384,
+      "num_gc": 187,
+      "goroutines": 2,
+      "rss_bytes": 12697600
+    },
+    {
+      "elapsed_s": 195.000052834,
+      "heap_alloc_bytes": 1597248,
+      "heap_inuse_bytes": 2596864,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 474007240,
+      "num_gc": 192,
+      "goroutines": 2,
+      "rss_bytes": 12877824,
+      "footprint_bytes": 10961448
+    },
+    {
+      "elapsed_s": 200.000054292,
+      "heap_alloc_bytes": 1506720,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 486182272,
+      "num_gc": 197,
+      "goroutines": 2,
+      "rss_bytes": 12795904
+    },
+    {
+      "elapsed_s": 205.000051833,
+      "heap_alloc_bytes": 3818880,
+      "heap_inuse_bytes": 4399104,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 498304552,
+      "num_gc": 201,
+      "goroutines": 2,
+      "rss_bytes": 12402688
+    },
+    {
+      "elapsed_s": 210.000051542,
+      "heap_alloc_bytes": 3630528,
+      "heap_inuse_bytes": 4268032,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 510428264,
+      "num_gc": 206,
+      "goroutines": 2,
+      "rss_bytes": 12435456
+    },
+    {
+      "elapsed_s": 215.000053458,
+      "heap_alloc_bytes": 3393920,
+      "heap_inuse_bytes": 4005888,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 522551784,
+      "num_gc": 211,
+      "goroutines": 2,
+      "rss_bytes": 11976704
+    },
+    {
+      "elapsed_s": 220.000052,
+      "heap_alloc_bytes": 3180880,
+      "heap_inuse_bytes": 3776512,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 534676040,
+      "num_gc": 216,
+      "goroutines": 2,
+      "rss_bytes": 12763136
+    },
+    {
+      "elapsed_s": 225.000051667,
+      "heap_alloc_bytes": 2973152,
+      "heap_inuse_bytes": 3530752,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 546799224,
+      "num_gc": 221,
+      "goroutines": 2,
+      "rss_bytes": 12386304
+    },
+    {
+      "elapsed_s": 230.000051916,
+      "heap_alloc_bytes": 2843696,
+      "heap_inuse_bytes": 3440640,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 558921944,
+      "num_gc": 226,
+      "goroutines": 2,
+      "rss_bytes": 12648448,
+      "footprint_bytes": 10994216
+    },
+    {
+      "elapsed_s": 235.000051791,
+      "heap_alloc_bytes": 2817728,
+      "heap_inuse_bytes": 3399680,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 571102000,
+      "num_gc": 231,
+      "goroutines": 2,
+      "rss_bytes": 12763136
+    },
+    {
+      "elapsed_s": 240.00005225,
+      "heap_alloc_bytes": 2720320,
+      "heap_inuse_bytes": 3293184,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 583225216,
+      "num_gc": 236,
+      "goroutines": 2,
+      "rss_bytes": 12828672
+    },
+    {
+      "elapsed_s": 245.000053042,
+      "heap_alloc_bytes": 2555408,
+      "heap_inuse_bytes": 3129344,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 595344288,
+      "num_gc": 241,
+      "goroutines": 2,
+      "rss_bytes": 11386880
+    },
+    {
+      "elapsed_s": 250.000053208,
+      "heap_alloc_bytes": 2483056,
+      "heap_inuse_bytes": 3088384,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 607486224,
+      "num_gc": 246,
+      "goroutines": 2,
+      "rss_bytes": 11403264
+    },
+    {
+      "elapsed_s": 255.0000515,
+      "heap_alloc_bytes": 2412096,
+      "heap_inuse_bytes": 2990080,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 619590416,
+      "num_gc": 251,
+      "goroutines": 2,
+      "rss_bytes": 12730368
+    },
+    {
+      "elapsed_s": 260.000051583,
+      "heap_alloc_bytes": 2277424,
+      "heap_inuse_bytes": 2883584,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 631718784,
+      "num_gc": 256,
+      "goroutines": 2,
+      "rss_bytes": 12976128
+    },
+    {
+      "elapsed_s": 265.000051709,
+      "heap_alloc_bytes": 2142400,
+      "heap_inuse_bytes": 2719744,
+      "heap_sys_bytes": 12124160,
+      "total_alloc_bytes": 643836608,
+      "num_gc": 261,
+      "goroutines": 2,
+      "rss_bytes": 12517376,
+      "footprint_bytes": 11469352
+    },
+    {
+      "elapsed_s": 270.000051417,
+      "heap_alloc_bytes": 2068496,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 656023576,
+      "num_gc": 266,
+      "goroutines": 2,
+      "rss_bytes": 12681216
+    },
+    {
+      "elapsed_s": 275.000055834,
+      "heap_alloc_bytes": 1977808,
+      "heap_inuse_bytes": 2686976,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 668137192,
+      "num_gc": 271,
+      "goroutines": 2,
+      "rss_bytes": 12632064
+    },
+    {
+      "elapsed_s": 280.00005325,
+      "heap_alloc_bytes": 2071456,
+      "heap_inuse_bytes": 2703360,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 680263704,
+      "num_gc": 276,
+      "goroutines": 2,
+      "rss_bytes": 12812288
+    },
+    {
+      "elapsed_s": 285.000051708,
+      "heap_alloc_bytes": 2097648,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 692385304,
+      "num_gc": 281,
+      "goroutines": 2,
+      "rss_bytes": 12435456
+    },
+    {
+      "elapsed_s": 290.000051625,
+      "heap_alloc_bytes": 2004080,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 704507592,
+      "num_gc": 286,
+      "goroutines": 2,
+      "rss_bytes": 12419072
+    },
+    {
+      "elapsed_s": 295.000052291,
+      "heap_alloc_bytes": 1811008,
+      "heap_inuse_bytes": 2654208,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 716630744,
+      "num_gc": 291,
+      "goroutines": 2,
+      "rss_bytes": 12451840,
+      "footprint_bytes": 11502120
+    },
+    {
+      "elapsed_s": 300.000051791,
+      "heap_alloc_bytes": 1891664,
+      "heap_inuse_bytes": 2703360,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 728811536,
+      "num_gc": 296,
+      "goroutines": 2,
+      "rss_bytes": 12566528
+    },
+    {
+      "elapsed_s": 305.000051667,
+      "heap_alloc_bytes": 1940368,
+      "heap_inuse_bytes": 2736128,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 740934640,
+      "num_gc": 301,
+      "goroutines": 2,
+      "rss_bytes": 12468224
+    },
+    {
+      "elapsed_s": 310.000051792,
+      "heap_alloc_bytes": 2172320,
+      "heap_inuse_bytes": 2768896,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 753058592,
+      "num_gc": 306,
+      "goroutines": 2,
+      "rss_bytes": 12500992
+    },
+    {
+      "elapsed_s": 315.000051625,
+      "heap_alloc_bytes": 2175280,
+      "heap_inuse_bytes": 2736128,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 765175840,
+      "num_gc": 311,
+      "goroutines": 2,
+      "rss_bytes": 12271616
+    },
+    {
+      "elapsed_s": 320.000052583,
+      "heap_alloc_bytes": 2064496,
+      "heap_inuse_bytes": 2686976,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 777304320,
+      "num_gc": 316,
+      "goroutines": 2,
+      "rss_bytes": 12042240
+    },
+    {
+      "elapsed_s": 325.000051833,
+      "heap_alloc_bytes": 2030080,
+      "heap_inuse_bytes": 2695168,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 789437328,
+      "num_gc": 321,
+      "goroutines": 2,
+      "rss_bytes": 12353536
+    },
+    {
+      "elapsed_s": 330.000052458,
+      "heap_alloc_bytes": 1973472,
+      "heap_inuse_bytes": 2727936,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 801548560,
+      "num_gc": 326,
+      "goroutines": 2,
+      "rss_bytes": 12845056,
+      "footprint_bytes": 11551272
+    },
+    {
+      "elapsed_s": 335.000051791,
+      "heap_alloc_bytes": 2197360,
+      "heap_inuse_bytes": 2793472,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 813724776,
+      "num_gc": 331,
+      "goroutines": 2,
+      "rss_bytes": 13254656
+    },
+    {
+      "elapsed_s": 340.000052125,
+      "heap_alloc_bytes": 2189072,
+      "heap_inuse_bytes": 2818048,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 825848152,
+      "num_gc": 336,
+      "goroutines": 2,
+      "rss_bytes": 13254656
+    },
+    {
+      "elapsed_s": 345.000051833,
+      "heap_alloc_bytes": 2191328,
+      "heap_inuse_bytes": 2809856,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 837980600,
+      "num_gc": 341,
+      "goroutines": 2,
+      "rss_bytes": 13352960
+    },
+    {
+      "elapsed_s": 350.000052125,
+      "heap_alloc_bytes": 2074016,
+      "heap_inuse_bytes": 2695168,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 850102200,
+      "num_gc": 346,
+      "goroutines": 2,
+      "rss_bytes": 12894208
+    },
+    {
+      "elapsed_s": 355.000051958,
+      "heap_alloc_bytes": 2034032,
+      "heap_inuse_bytes": 2744320,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 862224056,
+      "num_gc": 351,
+      "goroutines": 2,
+      "rss_bytes": 12566528
+    },
+    {
+      "elapsed_s": 360.000051917,
+      "heap_alloc_bytes": 1969568,
+      "heap_inuse_bytes": 2695168,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 874346472,
+      "num_gc": 356,
+      "goroutines": 2,
+      "rss_bytes": 12713984
+    },
+    {
+      "elapsed_s": 365.000052167,
+      "heap_alloc_bytes": 1995920,
+      "heap_inuse_bytes": 2719744,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 886469864,
+      "num_gc": 361,
+      "goroutines": 2,
+      "rss_bytes": 12795904,
+      "footprint_bytes": 11584040
+    },
+    {
+      "elapsed_s": 370.000051667,
+      "heap_alloc_bytes": 2111808,
+      "heap_inuse_bytes": 2752512,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 898646128,
+      "num_gc": 366,
+      "goroutines": 2,
+      "rss_bytes": 13352960
+    },
+    {
+      "elapsed_s": 375.000051875,
+      "heap_alloc_bytes": 2111248,
+      "heap_inuse_bytes": 2744320,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 910768768,
+      "num_gc": 371,
+      "goroutines": 2,
+      "rss_bytes": 13303808
+    },
+    {
+      "elapsed_s": 380.000052709,
+      "heap_alloc_bytes": 2051040,
+      "heap_inuse_bytes": 2678784,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 922893072,
+      "num_gc": 376,
+      "goroutines": 2,
+      "rss_bytes": 13139968
+    },
+    {
+      "elapsed_s": 385.000051833,
+      "heap_alloc_bytes": 1947280,
+      "heap_inuse_bytes": 2744320,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 935016528,
+      "num_gc": 381,
+      "goroutines": 2,
+      "rss_bytes": 13287424
+    },
+    {
+      "elapsed_s": 390.000051792,
+      "heap_alloc_bytes": 1822864,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 947139024,
+      "num_gc": 386,
+      "goroutines": 2,
+      "rss_bytes": 13320192
+    },
+    {
+      "elapsed_s": 395.000052,
+      "heap_alloc_bytes": 1812832,
+      "heap_inuse_bytes": 2727936,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 959261968,
+      "num_gc": 391,
+      "goroutines": 2,
+      "rss_bytes": 13369344
+    },
+    {
+      "elapsed_s": 400.000052416,
+      "heap_alloc_bytes": 1792928,
+      "heap_inuse_bytes": 2686976,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 971384000,
+      "num_gc": 396,
+      "goroutines": 2,
+      "rss_bytes": 13336576,
+      "footprint_bytes": 11616808
+    },
+    {
+      "elapsed_s": 405.000052792,
+      "heap_alloc_bytes": 1804800,
+      "heap_inuse_bytes": 2686976,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 983566776,
+      "num_gc": 401,
+      "goroutines": 2,
+      "rss_bytes": 13172736
+    },
+    {
+      "elapsed_s": 410.000051625,
+      "heap_alloc_bytes": 1740096,
+      "heap_inuse_bytes": 2736128,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 995687240,
+      "num_gc": 406,
+      "goroutines": 2,
+      "rss_bytes": 12910592
+    },
+    {
+      "elapsed_s": 415.000052125,
+      "heap_alloc_bytes": 1708992,
+      "heap_inuse_bytes": 2678784,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1007810232,
+      "num_gc": 411,
+      "goroutines": 2,
+      "rss_bytes": 13385728
+    },
+    {
+      "elapsed_s": 420.000051917,
+      "heap_alloc_bytes": 1694480,
+      "heap_inuse_bytes": 2670592,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1019935576,
+      "num_gc": 416,
+      "goroutines": 2,
+      "rss_bytes": 13369344
+    },
+    {
+      "elapsed_s": 425.000051834,
+      "heap_alloc_bytes": 1619104,
+      "heap_inuse_bytes": 2662400,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1032058456,
+      "num_gc": 421,
+      "goroutines": 2,
+      "rss_bytes": 13418496
+    },
+    {
+      "elapsed_s": 430.000052333,
+      "heap_alloc_bytes": 1745616,
+      "heap_inuse_bytes": 2686976,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1044180728,
+      "num_gc": 426,
+      "goroutines": 2,
+      "rss_bytes": 13385728
+    },
+    {
+      "elapsed_s": 435.000051792,
+      "heap_alloc_bytes": 1895408,
+      "heap_inuse_bytes": 2711552,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1056300392,
+      "num_gc": 431,
+      "goroutines": 2,
+      "rss_bytes": 13107200,
+      "footprint_bytes": 11665960
+    },
+    {
+      "elapsed_s": 440.000051792,
+      "heap_alloc_bytes": 1994480,
+      "heap_inuse_bytes": 2695168,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1068482576,
+      "num_gc": 436,
+      "goroutines": 2,
+      "rss_bytes": 13107200
+    },
+    {
+      "elapsed_s": 445.000053333,
+      "heap_alloc_bytes": 1993952,
+      "heap_inuse_bytes": 2719744,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1080600656,
+      "num_gc": 441,
+      "goroutines": 2,
+      "rss_bytes": 12713984
+    },
+    {
+      "elapsed_s": 450.000051792,
+      "heap_alloc_bytes": 2325744,
+      "heap_inuse_bytes": 2932736,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1092727440,
+      "num_gc": 446,
+      "goroutines": 2,
+      "rss_bytes": 12894208
+    },
+    {
+      "elapsed_s": 455.000053333,
+      "heap_alloc_bytes": 2449744,
+      "heap_inuse_bytes": 3072000,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1104848096,
+      "num_gc": 451,
+      "goroutines": 2,
+      "rss_bytes": 12550144
+    },
+    {
+      "elapsed_s": 460.00005225,
+      "heap_alloc_bytes": 2598240,
+      "heap_inuse_bytes": 3170304,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1116971232,
+      "num_gc": 456,
+      "goroutines": 2,
+      "rss_bytes": 12517376
+    },
+    {
+      "elapsed_s": 465.0000515,
+      "heap_alloc_bytes": 2625616,
+      "heap_inuse_bytes": 3227648,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1129095456,
+      "num_gc": 461,
+      "goroutines": 2,
+      "rss_bytes": 12451840
+    },
+    {
+      "elapsed_s": 470.000052375,
+      "heap_alloc_bytes": 2836624,
+      "heap_inuse_bytes": 3473408,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1141218032,
+      "num_gc": 466,
+      "goroutines": 2,
+      "rss_bytes": 12484608,
+      "footprint_bytes": 11715112
+    },
+    {
+      "elapsed_s": 475.000053833,
+      "heap_alloc_bytes": 3125584,
+      "heap_inuse_bytes": 3735552,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1153410936,
+      "num_gc": 471,
+      "goroutines": 2,
+      "rss_bytes": 12271616
+    },
+    {
+      "elapsed_s": 480.000051834,
+      "heap_alloc_bytes": 3090000,
+      "heap_inuse_bytes": 3735552,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1165518440,
+      "num_gc": 476,
+      "goroutines": 2,
+      "rss_bytes": 12419072
+    },
+    {
+      "elapsed_s": 485.000051958,
+      "heap_alloc_bytes": 3048304,
+      "heap_inuse_bytes": 3686400,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1177638984,
+      "num_gc": 481,
+      "goroutines": 2,
+      "rss_bytes": 12910592
+    },
+    {
+      "elapsed_s": 490.000051708,
+      "heap_alloc_bytes": 3037536,
+      "heap_inuse_bytes": 3645440,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1189770280,
+      "num_gc": 486,
+      "goroutines": 2,
+      "rss_bytes": 12926976
+    },
+    {
+      "elapsed_s": 495.000051667,
+      "heap_alloc_bytes": 3020240,
+      "heap_inuse_bytes": 3612672,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1201884584,
+      "num_gc": 491,
+      "goroutines": 2,
+      "rss_bytes": 12926976
+    },
+    {
+      "elapsed_s": 500.000052167,
+      "heap_alloc_bytes": 3009008,
+      "heap_inuse_bytes": 3629056,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1214005896,
+      "num_gc": 496,
+      "goroutines": 2,
+      "rss_bytes": 12468224
+    },
+    {
+      "elapsed_s": 505.000051875,
+      "heap_alloc_bytes": 2975424,
+      "heap_inuse_bytes": 3588096,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1226128072,
+      "num_gc": 501,
+      "goroutines": 2,
+      "rss_bytes": 12484608,
+      "footprint_bytes": 11747880
+    },
+    {
+      "elapsed_s": 510.000052042,
+      "heap_alloc_bytes": 3192192,
+      "heap_inuse_bytes": 3792896,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1238309536,
+      "num_gc": 506,
+      "goroutines": 2,
+      "rss_bytes": 12828672
+    },
+    {
+      "elapsed_s": 515.000052208,
+      "heap_alloc_bytes": 3335200,
+      "heap_inuse_bytes": 3915776,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1250430384,
+      "num_gc": 511,
+      "goroutines": 2,
+      "rss_bytes": 12730368
+    },
+    {
+      "elapsed_s": 520.000051916,
+      "heap_alloc_bytes": 3417936,
+      "heap_inuse_bytes": 4030464,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1262557328,
+      "num_gc": 516,
+      "goroutines": 2,
+      "rss_bytes": 12976128
+    },
+    {
+      "elapsed_s": 525.000052125,
+      "heap_alloc_bytes": 3476048,
+      "heap_inuse_bytes": 4112384,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1274679888,
+      "num_gc": 521,
+      "goroutines": 2,
+      "rss_bytes": 12763136
+    },
+    {
+      "elapsed_s": 530.000051875,
+      "heap_alloc_bytes": 3428832,
+      "heap_inuse_bytes": 4038656,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1286802928,
+      "num_gc": 526,
+      "goroutines": 2,
+      "rss_bytes": 12271616
+    },
+    {
+      "elapsed_s": 535.000054667,
+      "heap_alloc_bytes": 3484112,
+      "heap_inuse_bytes": 4087808,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1298919696,
+      "num_gc": 531,
+      "goroutines": 2,
+      "rss_bytes": 12812288,
+      "footprint_bytes": 11780648
+    },
+    {
+      "elapsed_s": 540.000054,
+      "heap_alloc_bytes": 3579872,
+      "heap_inuse_bytes": 4194304,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1311102408,
+      "num_gc": 536,
+      "goroutines": 2,
+      "rss_bytes": 12566528
+    },
+    {
+      "elapsed_s": 545.000052958,
+      "heap_alloc_bytes": 3652304,
+      "heap_inuse_bytes": 4268032,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1323224008,
+      "num_gc": 541,
+      "goroutines": 2,
+      "rss_bytes": 12795904
+    },
+    {
+      "elapsed_s": 550.000051916,
+      "heap_alloc_bytes": 3770128,
+      "heap_inuse_bytes": 4407296,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1335347240,
+      "num_gc": 546,
+      "goroutines": 2,
+      "rss_bytes": 12615680
+    },
+    {
+      "elapsed_s": 555.000051583,
+      "heap_alloc_bytes": 3836208,
+      "heap_inuse_bytes": 4448256,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1347470040,
+      "num_gc": 551,
+      "goroutines": 2,
+      "rss_bytes": 12845056
+    },
+    {
+      "elapsed_s": 560.000052417,
+      "heap_alloc_bytes": 3902208,
+      "heap_inuse_bytes": 4530176,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1359590424,
+      "num_gc": 556,
+      "goroutines": 2,
+      "rss_bytes": 12664832
+    },
+    {
+      "elapsed_s": 565.000051833,
+      "heap_alloc_bytes": 3918368,
+      "heap_inuse_bytes": 4530176,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1371711992,
+      "num_gc": 561,
+      "goroutines": 2,
+      "rss_bytes": 12828672
+    },
+    {
+      "elapsed_s": 570.000052083,
+      "heap_alloc_bytes": 1998080,
+      "heap_inuse_bytes": 2744320,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1383839152,
+      "num_gc": 567,
+      "goroutines": 2,
+      "rss_bytes": 12812288,
+      "footprint_bytes": 11797032
+    },
+    {
+      "elapsed_s": 575.000051959,
+      "heap_alloc_bytes": 2048544,
+      "heap_inuse_bytes": 2752512,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1396016984,
+      "num_gc": 572,
+      "goroutines": 2,
+      "rss_bytes": 13320192
+    },
+    {
+      "elapsed_s": 580.000051959,
+      "heap_alloc_bytes": 2002272,
+      "heap_inuse_bytes": 2703360,
+      "heap_sys_bytes": 12091392,
+      "total_alloc_bytes": 1408137384,
+      "num_gc": 577,
+      "goroutines": 2,
+      "rss_bytes": 13402112
+    },
+    {
+      "elapsed_s": 585.000053958,
+      "heap_alloc_bytes": 2046944,
+      "heap_inuse_bytes": 2736128,
+      "heap_sys_bytes": 12058624,
+      "total_alloc_bytes": 1420257576,
+      "num_gc": 582,
+      "goroutines": 2,
+      "rss_bytes": 12599296
+    },
+    {
+      "elapsed_s": 590.00005175,
+      "heap_alloc_bytes": 2048912,
+      "heap_inuse_bytes": 2703360,
+      "heap_sys_bytes": 12058624,
+      "total_alloc_bytes": 1432380200,
+      "num_gc": 587,
+      "goroutines": 2,
+      "rss_bytes": 12484608
+    },
+    {
+      "elapsed_s": 595.000051833,
+      "heap_alloc_bytes": 2203312,
+      "heap_inuse_bytes": 2859008,
+      "heap_sys_bytes": 12058624,
+      "total_alloc_bytes": 1444504472,
+      "num_gc": 592,
+      "goroutines": 2,
+      "rss_bytes": 13303808
+    },
+    {
+      "elapsed_s": 600.000051667,
+      "heap_alloc_bytes": 2257200,
+      "heap_inuse_bytes": 2875392,
+      "heap_sys_bytes": 12058624,
+      "total_alloc_bytes": 1456627432,
+      "num_gc": 597,
+      "goroutines": 2,
+      "rss_bytes": 13058048
+    }
+  ],
+  "memory_summary": {
+    "footprint_max_bytes": 11797032,
+    "goroutines_max": 2,
+    "heap_alloc_end_bytes": 2257200,
+    "heap_alloc_max_bytes": 3918368,
+    "heap_alloc_min_bytes": 1500632,
+    "num_gc_end": 597,
+    "rss_end_bytes": 13058048,
+    "rss_max_bytes": 13746176,
+    "rss_min_bytes": 11173888,
+    "samples": 120,
+    "total_alloc_end_bytes": 1456627432
+  },
+  "conservation_ok": true,
+  "unexpected_lost_bytes": 0
+}

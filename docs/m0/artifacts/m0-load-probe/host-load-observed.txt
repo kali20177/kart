@@ -1,0 +1,5 @@
+Shared-host load average observations (manual `uptime`, 8 logical CPUs):
+2026-12-31 20:33 local (end of run1 / first 10-minute input run): load averages: 9.89 5.68 4.79
+2026-12-31 20:36 local (just before the canonical probe script started): load averages: 5.46 6.17 5.31
+2026-12-31 20:46 local (immediately after run2 completed): load averages: 13.94 11.34 8.90
+The host was shared with parallel GUI verification and other agents during the measurements.
