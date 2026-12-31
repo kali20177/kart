@@ -1,0 +1,114 @@
+{
+  "recorded_at": "2026-12-31T17:04-17:09+08:00",
+  "purpose": "Ticket 08 旧版 Electron 基线核查（限时）",
+  "old_repo": {
+    "path": "/Volumes/hiksemi/zcode-work/kart",
+    "head": "6ce94036e99a8027c2bb5a6a9a2475bb21b5545b",
+    "release_dmg": {
+      "file": "release/KART-0.1.0-arm64.dmg",
+      "bytes": 104306515,
+      "sha256": "0ebeb1fe159ed5f4ebae067841b7532da0c3cb8290b7d2922f634183cdee3d71",
+      "mtime": "2026-08-16 19:42"
+    },
+    "release_zip": {
+      "file": "release/KART-0.1.0-arm64.zip",
+      "bytes": 99559447,
+      "sha256": "d6a76e891b87563968651c786465e36614b0e7714321e177a24c19f8e529d5a0"
+    },
+    "app": {
+      "name": "KART.app",
+      "bundle_id": "com.kart.app",
+      "executable": "Contents/MacOS/KART",
+      "version": "0.1.0",
+      "electron": "^31.7.7",
+      "builder_app_id": "com.serial-demo.app",
+      "builder_product_name": "serial-demo",
+      "size_on_disk_bytes_approx": 266076160
+    },
+    "old_installers_present": [
+      "macOS DMG",
+      "macOS ZIP"
+    ],
+    "old_windows_or_linux_installers_present": false
+  },
+  "new_reference": {
+    "macos_dmg": {
+      "bytes": 3867722,
+      "source": "docs/m0/artifacts/ticket-07/macos-manifest.json"
+    },
+    "linux_deb": {
+      "bytes": 3805544,
+      "source": "docs/m0/artifacts/ticket-07/linux-manifest.json"
+    },
+    "macos_binary": {
+      "bytes": 7750386,
+      "source": "docs/m0/artifacts/ticket-07/macos-manifest.json"
+    },
+    "reduction_vs_old_dmg_percent": 96.29,
+    "old_dmg_half_bytes": 52153257.5,
+    "target_40MiB_bytes": 41943040
+  },
+  "old_start_memory_attempt": {
+    "result": "未取得有效旧版冷/热启动与空闲内存基线",
+    "session_locked": true,
+    "session_locked_evidence": "CGSSessionScreenIsLocked=1 at 2026-12-31 ~17:05 CST",
+    "launch_methods_tried": [
+      "direct exec of copied /tmp/t08-oldbase/base/KART.app/Contents/MacOS/KART with --user-data-dir=/tmp/t08-oldbase/ud-*",
+      "open -n -a /tmp/t08-oldbase/base/KART.app --args --user-data-dir=... (then window probe)"
+    ],
+    "window_probe": "native/scripts/window-ready.swift: on-screen layer-0 window by pid, 2 ms polling, 25 s timeout",
+    "attempts": [
+      {
+        "kind": "cold",
+        "idx": 1,
+        "launch_to_window_ms": 25406.07,
+        "error": "window probe failed: no on-screen layer-0 window for pid 73084 within 25.0s",
+        "alive": true
+      },
+      {
+        "kind": "cold",
+        "idx": 2,
+        "launch_to_window_ms": 25009.11,
+        "error": "window probe failed: no on-screen layer-0 window for pid 73319 within 25.0s",
+        "alive": true
+      },
+      {
+        "kind": "hot",
+        "idx": 1,
+        "launch_to_window_ms": 25014.95,
+        "error": "window probe failed: no on-screen layer-0 window for pid 73550 within 25.0s",
+        "alive": true
+      },
+      {
+        "kind": "hot",
+        "idx": 2,
+        "launch_to_window_ms": 25014.29,
+        "error": "window probe failed: no on-screen layer-0 window for pid 73758 within 25.0s",
+        "alive": true
+      },
+      {
+        "kind": "hot",
+        "idx": 3,
+        "launch_to_window_ms": 25017.03,
+        "error": "window probe failed: no on-screen layer-0 window for pid 74002 within 25.0s",
+        "alive": true
+      }
+    ],
+    "open_launch_probe": {
+      "pid": 75751,
+      "rss_kb": 32,
+      "cpu_pct": 0.0,
+      "footprint": "80 KB (phys_footprint_peak 96 KB)",
+      "child_processes": 0,
+      "cg_windows_owner_KART": 0,
+      "note": "进程存活但没有任何 Electron 辅助进程或 CG 窗口；该 RSS/足迹不是带 UI 的空闲基线，故不采用为基线数值"
+    },
+    "conclusion": "旧版 DMG 存在且体积可测；旧版启动/内存因控制台会话锁屏、旧 Electron 应用未产生窗口而未能测得有效数据。未编造数值。",
+    "how_to_retry": [
+      "在解锁的交互式 macOS 桌面会话（或另一台可用 Apple Silicon Mac）上，挂载 release/KART-0.1.0-arm64.dmg，把 KART.app 用 ditto 复制到临时目录",
+      "用 --user-data-dir=<临时目录> 启动旧版（避免改动旧应用数据）；用 native/scripts/window-ready.swift 或等价 CGWindowList 探针测 Popen→在屏 layer-0 窗口时间",
+      "启动后等 3 s，记录 footprint -p（Footprint/phys_footprint_peak）、ps -o rss=,%cpu=，冷启动用新副本首次启动、热启动用同一副本再次启动，至少 3 次取中位数",
+      "如旧版仍不出窗口，记录为旧版在当前系统的兼容性问题，不将其当作新实现性能基线"
+    ]
+  }
+}
