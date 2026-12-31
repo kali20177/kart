@@ -1,0 +1,9 @@
+viva trace: w1 open "KART 平铺容器原型" 960x640
+viva trace: w1 frame 1 reason=open passes=2 retries=0 paint=53.097ms publish=0.044ms instances=24 changed=all labels=15 accessibility nodes=10
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 2 reason=resize,scale passes=1 retries=0 paint=0.078ms publish=0.014ms instances=24 changed=22 present=0.037ms
+viva trace: w1 event resize 960x640@1
+viva trace: w1 frame 3 reason=resize passes=1 retries=0 paint=0.091ms publish=0.010ms instances=24 changed=0 empty present=0.001ms
+viva trace: w1 event focus activate
+viva trace: w1 event visibility shown
+viva trace: w1 frame 4 reason=focus passes=1 retries=0 paint=0.073ms publish=0.012ms instances=24 changed=0 empty present=0.002ms

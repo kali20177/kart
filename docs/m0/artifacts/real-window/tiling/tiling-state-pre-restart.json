@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tree": {
+    "kind": "split",
+    "id": "root",
+    "axis": "horizontal",
+    "ratio": 0.6550420168067227,
+    "first": {
+      "kind": "leaf",
+      "panel": "messages"
+    },
+    "second": {
+      "kind": "split",
+      "id": "right",
+      "axis": "vertical",
+      "ratio": 0.5,
+      "first": {
+        "kind": "leaf",
+        "panel": "waveform",
+        "closed": true
+      },
+      "second": {
+        "kind": "leaf",
+        "panel": "terminal"
+      }
+    }
+  },
+  "active": "terminal"
+}

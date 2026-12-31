@@ -123,7 +123,7 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 
 - Windows PowerShell + ConPTY 的启动、UTF-8、resize、vim/nano；代码仅交叉编译通过（`GOOS=windows` `internal/terminal`、`internal/proto`）。
 - Linux 运行、终端 resize/窗口管理器行为、Linux 剪贴板与 IME（Viva issue #75 对原生文本框的影响不因本自绘终端自动解决，仍需按 M0 要求处理）。
-- macOS 真实 GUI 窗口内的 vim/nano 交互：本票的 vim/nano/alt-screen 自动化仍经真实 PTY + headless/vivahead 同一页面与渲染管线验证；真实窗口内的鼠标选区/输入法/剪贴板已在本页“解锁后真机复验”一节复验，但真实窗口内驱动 vim/nano 未单独人工取证。
+- 【2026-12-31 补充复验】macOS 真实 GUI 窗口内的 vim/nano 交互：已在真实窗口中用 CGEvent 键盘驱动 vim 9.1（alt-screen、插入 `KART-VIM-中文`、`:q!` 后主屏恢复）与 nano（UW PICO 5.09，Ctrl+X 退出），并复验彩色/中文/emoji、5040 行输出与 60 Hz 滚轮回看帧耗时；详见 [real-window-verification.md](real-window-verification.md)。
 
 ## Canvas 渲染与像素快照
 
@@ -225,6 +225,16 @@ PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -e
 
 证据目录：`docs/m0/artifacts/ticket-03/ime-clipboard/`（`00-initial-window.png` … `24-focus-residue-clean-display.png`，`ime-raw-clean.bin`/`.hex`/`.txt`、`ime-raw-focus-residue.bin`/`.hex`/`.txt`、`baseline.txt`、`cleanup.log`、`ime-session.log`、`ime-raw2.log`、`clipboard-checks.log`、`clip-source.txt`/`all.txt`/`cmdv.txt`/`rightclick.txt`/`buttonpaste.txt`）。证据中的原始字节与文件哈希/内容见 `clipboard-checks.log`；截图来自 `screencapture -x -R` 或 `-l`，未裁剪原图（放大图仅用于目视首字符，文件名含 `zoom`）。
 
+### 补充：真实窗口 vim/nano 与滚动帧节奏（2026-12-31，[real-window-verification.md](real-window-verification.md)）
+
+在已解锁 macOS 桌面用 `KART_PROTO_SHELL=/bin/sh KART_PROTO_ARGS=-i VIVA_TRACE=1 ./build/proto-terminal` 启动 900×640 真实 Metal 窗口（CGEvent 键盘/鼠标，窗口截图 `docs/m0/artifacts/real-window/terminal/`）：
+
+- 真实窗口内 `vim -u NONE -N -n -i NONE build/realwin/vim-test.txt` 进入 alt-screen（状态行 `alt-screen · 98×34`，显示 `VIM-FILE-CONTENT 中文行`），`i` 输入 `KART-VIM-中文` 后块光标落在「文」上，`Esc` + `:q!` 退出后恢复主屏与 shell；`nano`（UW PICO 5.09）同样进入/退出 alt-screen。彩色 16/256/真彩、中文/日文/emoji 宽字符渲染正确。
+- 5040 行彩色/中文/emoji 输出后，60+120 次 60 Hz 滚轮回看产生 180 个变化帧：paint p50 0.510 / p95 0.990 ms、publish p50 0.132 ms、present p50 0.783 / p95 1.170 ms、input-to-present p50 1.611 / p95 2.459 ms、present-interval p50 18.186 / p95 24.431 ms（剔除闲置间隔；由注入节奏 + V-Sync 决定），未见卡顿/掉帧；5040 行渲染过程 14 帧里最慢一帧 paint 10.933 ms / present 22.318 ms。
+- 进程 footprint（`VIVA_TRACE` 开启、运行 vim/nano 并输出 5040 行后）：phys_footprint 67 MB、peak 97 MB、RSS 23,168 KB、空闲 CPU 0.0%；关闭追踪时原记录为 57 MB，数值不可直接比较。
+
+口径仍是 `VIVA_TRACE` 应用侧逐帧追踪，不是屏幕光学测量；Windows/Linux 与 GNU nano 仍未测。
+
 ## 性能与内存测量
 
 ### 复现与结果（2026-12-31，Apple M2，macOS arm64）
@@ -297,7 +307,7 @@ PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -e
 | # | 票面验收项 | 结论 | 证据与边界 |
 | --- | --- | --- | --- |
 | 1 | PTY 可启动 Unix shell，Windows 可验证 PowerShell 与 ConPTY，输出进入 cvt 并显示在 Viva Canvas 网格 | Unix macOS arm64 ✓【已验证】；Windows PowerShell/ConPTY【未认证】 | `/bin/sh -i` 真实 PTY 输入输出/退出码 7、resize `stty size` 6 20→11 37；PTY 输出经 `Kernel.Feed` 进入 cvt，Canvas `LabelRuns` 绘制并经像素快照/`vivahead` 截图验证；Windows 仅 `GOOS=windows` 交叉编译通过，未运行 PowerShell/ConPTY |
-| 2 | vim 与 nano 可进入和退出 alt-screen，画面恢复；颜色与 SGR、宽字符与中文显示正确，滚动区、插入删除行与光标行为通过基准 | vim/nano/颜色/宽字符/中文/光标基准 ✓【已验证】；cvt 偏移滚动区 IL/DL 光标缺陷已报告；GNU nano 未安装 | 真实 vim 9.1 与 `/usr/bin/nano`（UW PICO 5.09）PTY 进出 alt-screen、主屏标记恢复、退出后 shell 可继续；内核解析基准覆盖光标/滚动区/IL-DL/SGR/256/真彩/反显/粗体/下划线/OSC 标题/宽字符中文/emoji/组合字符；像素快照覆盖彩色/中文/光标/选区/alt-screen；**cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷**有可复现测试与说明，未修复/未换内核。GNU nano 与真实 GUI 视觉未认证 |
+| 2 | vim 与 nano 可进入和退出 alt-screen，画面恢复；颜色与 SGR、宽字符与中文显示正确，滚动区、插入删除行与光标行为通过基准 | vim/nano/颜色/宽字符/中文/光标基准 ✓【已验证】；cvt 偏移滚动区 IL/DL 光标缺陷已报告；GNU nano 未安装 | 真实 vim 9.1 与 `/usr/bin/nano`（UW PICO 5.09）PTY 进出 alt-screen、主屏标记恢复、退出后 shell 可继续；内核解析基准覆盖光标/滚动区/IL-DL/SGR/256/真彩/反显/粗体/下划线/OSC 标题/宽字符中文/emoji/组合字符；像素快照覆盖彩色/中文/光标/选区/alt-screen；**cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷**有可复现测试与说明，未修复/未换内核。GNU nano 未安装；真实 GUI 窗口内 vim/nano 已补充复验（[real-window-verification.md](real-window-verification.md)） |
 | 3 | 中文和日文 IME 组合输入可以在终端聚焦时完成，组合按键不误发到 shell；选区与复制粘贴可用 | 无头/行协议路径 ✓【已验证】；macOS 真实简体拼音 IME 与真实系统剪贴板/鼠标选区 ✓【已验证（macOS 实机），附限制】；Windows/Linux 与日文真实 IME【未认证】 | headless 测试与 vivahead：中文/日文 preedit 经 `editor` 可见，组合中 backspace/left/right/enter/esc 不进入 PTY（raw 文件为空），提交后 raw 文件精确 `日本語你好`/`你好日本語`；拖选中文不裂、Cmd+C/Cmd+V/右键/复制全部/粘贴按钮通过 headless 私有剪贴板验证。真实窗口（macOS 27.3.1，SCIM ITABC）：候选窗、空格/数字选词、Esc 取消、Backspace/方向键不泄漏、点击工具条取消无残留、Enter 提交原始拼音（无 CR/LF）；真实鼠标拖选 `KART复制测试 ABC 123` 高亮，Cmd+C/复制选中/复制全部/Cmd+V/右键/粘贴按钮经 `pbpaste` 与落盘文件字节校验一致。限制：终端内嵌 preedit 只显示首字符；切到其它应用再返回会残留旧组合并在下次确认时一并提交（见“解锁后真机复验”）。Windows/Linux、日文真实 IME、系统菜单复制粘贴未认证 |
 | 4 | 测试包含解析基准与可选的无头像素快照；记录帧耗时、内存与缺失 API 的适配或替代方案 | ✓【已验证】 | 解析基准/内核测试、benchmark（table）、`-tags vivahead` 像素快照与断言（4+6 张 PNG）、e2e 行协议脚本；帧耗时（headless paint p95 约 0.55–1.0 ms，feed+frame p95 约 0.91–1.25 ms）、heap（5000 行 delta 约 19.8 MiB）、真实窗口 footprint（空闲 33 MB、5000 行后 57 MB，peak 36/66 MB）；缺失 API 见上一节（标题 getter、滚动视图 cell、主题调色板、IME 守卫、TERM、go-pty 竞态、cvt IL/DL 缺陷、OSC52/鼠标/Kitty/同步输出/闪烁/图形/无障碍缺项） |
 | 5 | 任何关键能力缺失都被报告，不悄悄删掉 vim 或 alt-screen 要求 | ✓【已验证】 | 本页“已知缺陷/能力缺项”逐项列出；vim/nano/alt-screen 真实 PTY 与 vivahead 像素均保留；cvt IL/DL 光标缺陷、macOS 真实 IME/剪贴板的两项限制与跨平台未认证均明确标注；未用删除能力的方式通过测试 |
@@ -310,7 +320,7 @@ PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -e
 4. **GNU nano 未安装**：本机 `/usr/bin/nano` 是 macOS 的 UW PICO 5.09 符号链接；如果验收特指 GNU nano，需要另装后重跑 `TestPTYNanoEntersLeavesAltScreenAndRestoresMain` 与 `testdata/headless/terminal.txt` 的 nano 段（协议同为 CSI ?1049h/l，预期成立但未实测）。
 5. **性能口径**：帧耗时是 headless `Frame()`（声明/布局/Canvas 绘制），不是真实窗口在屏呈现/GPU 光栅时间；内存为单次 `footprint` 采样与 GC 后 heap，未做长时间、1 MiB/s 串口持续流、或多会话压力测试；快照每帧约 380 KB 分配是 P0 优化点。
 6. **未接线能力**：OSC 52、鼠标上报、Kitty 键盘协议/KeyReleases、同步输出重绘定时器、光标闪烁、图形/超链接、终端网格无障碍/键盘移出焦点；均记录在上一节，P0 应按需要补齐，本票未声称支持。
-7. 真实窗口已完成启动、footprint 及真实 IME/剪贴板/鼠标拖选复验（见“解锁后真机复验”）；真实窗口内的 vim/nano 交互未单独人工取证，本票 vim/nano/alt-screen 自动化仍为真实 PTY + headless/vivahead 同一页面与渲染路径；若 M0 要求真实窗口 vim/nano 人工基线，应另行人工验收。
+7. 真实窗口已完成启动、footprint、真实 IME/剪贴板/鼠标拖选复验（见“解锁后真机复验”）以及真实窗口内 vim/nano 交互、彩色/宽字符与 60 Hz 滚动帧节奏复验（见 [real-window-verification.md](real-window-verification.md)）；Windows/Linux 与 GNU nano 仍未测。
 
 ### 归档证据（`docs/m0/artifacts/ticket-03/`）
 

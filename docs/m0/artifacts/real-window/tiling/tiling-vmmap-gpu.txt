@@ -1,0 +1,8 @@
+IOAccelerator               1354f8000-1354fc000    [   16K    16K    16K     0K] r--/r-- SM=SHM  
+IOAccelerator               135d54000-135d60000    [   48K    48K    48K     0K] r--/r-- SM=SHM  
+mapped file                 155e04000-155f94000    [ 1600K     0K     0K     0K] r--/rwx SM=COW          /System/Library/Extensions/AGXMetalG14G.bundle/Contents/Resources/ds.binary.metallib.g14g-b0
+__TEXT                      16f4d4000-16f4f0000    [  112K    48K     0K     0K] r-x/rwx SM=COW          /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libMetalMetricsInterpose.dylib
+__DATA_CONST                16f4f0000-16f4f4000    [   16K     0K     0K    16K] r--/rwx SM=COW          /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libMetalMetricsInterpose.dylib
+__LINKEDIT                  16f4f8000-16f510000    [   96K     0K     0K     0K] r--/rwx SM=COW          /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libMetalMetricsInterpose.dylib
+__TEXT                      19b153000-19b18f000    [  240K   176K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/IOGPU.framework/Versions/A/IOGPU
+__TEXT                      19b18f000-19b416000    [ 2588K   748K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Metal.framework/Versions/A/Metal

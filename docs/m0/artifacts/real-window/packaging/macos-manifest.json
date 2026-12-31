@@ -1,0 +1,25 @@
+{
+  "target": "darwin/arm64",
+  "platform": "macOS 12+ (LSMinimumSystemVersion 12.0)",
+  "signed": false,
+  "notarized": false,
+  "version": "0.1.0",
+  "appId": "dev.kart.native",
+  "dmg": {
+    "file": "kart-0.1.0-darwin-arm64.dmg",
+    "bytes": 3867715,
+    "sha256": "e339c19d5025fd57ddc2d108dafd9eefb66c2138369c29b2a3786c9515643839"
+  },
+  "app": {
+    "file": "KART.app",
+    "bytes": 7996140,
+    "binaryBytes": 7750386,
+    "binarySha256": "05764d4d83d45d939474f3f8927242c8d137de5768f12c33ce9cf97e4eeb6b4c"
+  },
+  "host": {
+    "machine": "arm64",
+    "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+    "go": "go version go1.27.5 darwin/arm64"
+  },
+  "instructions": "Build: native/scripts/package-macos.sh. The DMG is produced by hdiutil from the bundle viva package built; LICENSE and THIRD_PARTY_NOTICES.md are injected into Contents/Resources first."
+}

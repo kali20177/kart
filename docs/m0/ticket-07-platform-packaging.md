@@ -18,7 +18,7 @@
 
 | # | 票面验收项 | 状态 | 依据 |
 |---|---|---|---|
-| 1 | 产出 macOS 12+ arm64 DMG、Windows 10/11 x64 NSIS、Ubuntu 22.04/24.04/26.04 amd64 deb 的未签名试样；记录各平台首次放行与 SmartScreen 的实测结果 | **部分完成**：macOS DMG【已验证（本机）】；Ubuntu deb【已验证（交叉构建与结构）】、安装运行【未认证】；Windows NSIS【未认证】未构建；macOS 首次放行的交互流程与 SmartScreen 实测【未认证】 | 见 §2、§3、§4 |
+| 1 | 产出 macOS 12+ arm64 DMG、Windows 10/11 x64 NSIS、Ubuntu 22.04/24.04/26.04 amd64 deb 的未签名试样；记录各平台首次放行与 SmartScreen 的实测结果 | **部分完成**：macOS DMG【已验证（本机）】；Ubuntu deb【已验证（交叉构建与结构）】、安装运行【未认证】；Windows NSIS【未认证】未构建；macOS 首次打开已在真实 GUI 复验为「已损坏」拦截且系统不提供「仍要打开」（[real-window-verification.md](real-window-verification.md)），「仍要打开」路径未实测（系统不提供）；SmartScreen 实测【未认证】 | 见 §2、§3、§4 |
 | 2 | 在 Linux 上验证或提出替代方案处理原生文本选择与剪贴板问题（上游 issue #75）；验证 zenity 或 kdialog 存在与缺失时的文件对话框行为 | **源码核对完成、方案已定；Linux 运行【未认证】**：#75 已在 v0.2.2 修复并包含于 v0.7.3，无需自绘替换；对话框/通知行为仅基于 v0.7.3 源码与可执行探针，未在 Linux 上运行 | 见 §5、§6 |
 | 3 | Windows 10/11 实机或可用虚拟机启动冒烟；CPU 光栅在无 GPU 虚拟机中可用 | **【未认证】**：无 Windows 主机或镜像，无 NSIS 包；只验证了交叉编译与 PE 子系统版本 10.0。macOS 上打包产物的 CPU 光栅窗口冒烟【已验证】；Windows/Linux 无 GPU 虚拟机未测 | 见 §4、§7 |
 | 4 | 收集可用目标平台机器的冷启动、热启动、空闲内存与安装包体积基线；未验证平台明确列出 | **macOS arm64【已验证】；Windows、Linux【未认证】** | 见 §8 |
@@ -201,6 +201,8 @@ Sealed Resources=none
 - 在目标 Mac（macOS 12–14）：双击 DMG → 拖到 Applications → 第一次打开被拦时，在 Finder 中右键 `KART.app` → “打开” → 确认“打开”。
 - macOS 15 及更新：第一次打开后到“系统设置 → 隐私与安全性”，在“安全性”区域对 KART 点“仍要打开”（Open Anyway），按提示验证；之后可正常启动。
 - 验证后记录 `xattr -l`、`spctl` 输出与截图；本票只记录了上面的自动化结果。
+
+**2026-12-31 真实 GUI 交互式复验**（详见 [real-window-verification.md](real-window-verification.md)，证据 `docs/m0/artifacts/real-window/gatekeeper/`）：用 `package-macos.sh` 重新产出的 DMG（3,867,715 B，SHA-256 `e339c19d5025fd57ddc2d108dafd9eefb66c2138369c29b2a3786c9515643839`）复制 `KART.app` 到临时目录并写入 `com.apple.quarantine "0083;…;KART-realwin;"` 后 `open -n`：进程从 AppTranslocation 启动但 CGWindowList 中无任何在屏窗口，屏幕弹出 `CoreServicesUIAgent` 提示「“KART.app”已损坏，无法打开。你应该将它移到废纸篓。“qi083”于未知日期下载了此文件。」，按钮只有 `取消`/`移到废纸篓`；点 `取消` 后进程消失。打开「系统设置 → 隐私与安全性」滚到「安全性」区域，没有 KART 的阻止条目，也没有「仍要打开」按钮。原因：当前 bundle 的可执行文件只有 linker ad-hoc 签名且 `Info.plist=not bound`（`Identifier=a.out`），被系统判为「已损坏」而非「无法验证开发者」，因此 Open Anyway 路径不存在。要验证/提供「仍要打开」，至少需先给 `.app` 做有效 bundle ad-hoc 重签（使提示变为「无法验证开发者」），或按发布要求做 Developer ID 签名与公证；本次未改包、未改系统安全设置，临时副本已删除。
 
 **macOS 12 兼容性**：`LSMinimumSystemVersion=12.0` 已写入 Info.plist；构建仍有 Go 标准库对象以 13.0 构建、链接目标 12.0 的已知 `ld` 警告。本机是 macOS 27.3.1，没有 macOS 12 机器 → macOS 12 真机启动【未认证】。
 
@@ -513,13 +515,13 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 
 1. **Windows**：NSIS 安装包未构建；Windows 10/11 实机或虚拟机的安装、启动、SmartScreen、CPU 光栅、串口、对话框、卸载均未认证；需要 Windows 或 Linux + `makensis` 构建机与 Windows VM/主机。
 2. **Ubuntu**：22.04/24.04/26.04 三个版本的 apt/dpkg 安装、X11/Wayland 启动、IME、文件对话框、通知、串口、卸载均未认证；需要三台 VM/主机。deb 由 Python 重写，已通过结构与 md5 校验，但尚未经 `dpkg-deb`/`dpkg` 实跑。
-3. **macOS**：macOS 12 真机未测（构建有已知 `ld` 警告）；交互式 Gatekeeper “仍要打开”/右键打开的首次放行流程未执行；干净机器、真实下载隔离、macOS 13–26 的行为未测；本机合成隔离副本在 `spctl` 拒绝的情况下仍被 `open` 启动（AppTranslocation），不能推广为“不会拦截”。
+3. **macOS**：macOS 12 真机未测（构建有已知 `ld` 警告）；交互式 Gatekeeper 首次打开已在真实 GUI 复验：带隔离属性的当前产物被系统判为「已损坏」，对话框只有 取消/移到废纸篓，系统设置无「仍要打开」条目（[real-window-verification.md](real-window-verification.md)），因此「仍要打开」/右键打开路径未实测（系统不提供）；要获得该路径需先修复 bundle 签名（有效 ad-hoc 重签使提示为「无法验证开发者」，或 Developer ID 签名+公证）。干净机器、真实浏览器下载隔离、macOS 13–26 的行为未测；此前无交互会话中合成隔离副本在 `spctl` 拒绝下仍被 `open` 启动（AppTranslocation）与本次 GUI 拦截相反，不能推广为“不会拦截”。
 4. **最小窗口尺寸**：只有配置与单测（520×420），OS 层强制未验证。
 5. **旧 Electron 基线**：本票未测，“较旧版降低 50%”未评估；DMG/deb 体积与启动/内存数据只能证明本实现自身的基线。
 6. **CI 草案**：未在 GitHub Actions 运行；`ubuntu-26.04` runner 标签可用性待确认；CI 不能替代 Windows/macOS/Linux 人工验收。
 7. **KART 功能与 Linux 依赖**：M0 的界面尚无文件对话框/通知调用点；接入后需按 §6 的矩阵复测。`libnotify-bin` 未列硬依赖，等有通知功能再决定。
 8. **Linux 原生文本输入**：v0.7.3 已有修复（上游 X11/KDE 验证），但目标 Ubuntu 的 Wayland/GTK shell、IME、中键 PRIMARY 粘贴未验证；失败时的自绘替代方案与验收见 §5.3，尚未实现。
-9. **签名**：Viva 未签名 `KART.app` 的 `codesign --verify` 在注入前后都失败（linker ad-hoc、Info.plist 未绑定）；本票未做 ad-hoc bundle 重签，也没有 Developer ID/公证（按 spec 不做）。这属于未签名产物的已知状态。
+9. **签名**：Viva 未签名 `KART.app` 的 `codesign --verify` 在注入前后都失败（linker ad-hoc、Info.plist 未绑定）；本票未做 ad-hoc bundle 重签，也没有 Developer ID/公证（按 spec 不做）。这属于未签名产物的已知状态；2026-12-31 真实 GUI 首次打开因此显示「已损坏」且没有「仍要打开」（[real-window-verification.md](real-window-verification.md)），P0 若要允许用户手动放行需先评估 bundle ad-hoc 重签。
 10. **DMG 不逐字节可重现**（HFS+ 时间戳）；deb 的最终字节由 Python gzip 决定，跨 Python 版本可能不同；都需要记录每次构建的 SHA-256。
 
 **对 M0 判断的建议**：macOS 侧已有可复核的 DMG、启动冒烟与性能基线；Linux 侧只有可复核的 deb 试样与结构校验；Windows 侧没有安装包。三平台 M0 门禁（尤其 Windows 10/11 实测与 Ubuntu X11/Wayland 实测）需在拿到对应主机/虚拟机后按本票的脚本与步骤补齐，本票不代填“已通过”。

@@ -1,0 +1,6 @@
+== open -n /tmp/kart-gk-realwin.uRZbaZ/quarantine/KART.app
+open_exit=0
+== processes after 3s
+10503 /private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/AppTranslocation/93DAA2FF-E4A9-4D09-81A3-34ACD4AF5793/d/KART.app/Contents/MacOS/kart
+== frontmost
+Google Chrome

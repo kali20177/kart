@@ -1,0 +1,7 @@
+--- idle ps after interactions
+  PID    RSS  %CPU ELAPSED
+ 3281  12880   0.0   06:14
+--- footprint
+  69 MB    6032 KB          0 B       8964    TOTAL
+    phys_footprint: 69 MB
+    phys_footprint_peak: 90 MB

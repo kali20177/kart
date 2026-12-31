@@ -1,0 +1,89 @@
+=========== TILING (VIVA_TRACE, window 960x640, default Metal) ===========
+drag root +120px: pointer frames=50 changed frames=50
+drag root -260px: pointer frames=62 changed frames=62
+drag vertical divider +90px: pointer frames=43 changed frames=43
+drag root to left clamp: pointer frames=35 changed frames=34
+drag root to right clamp: pointer frames=40 changed frames=38
+## tiling drag frames with visible change (5 drags)
+   frames=227
+   paint: n=227 p50=0.072 p95=0.159 max=10.369 mean=0.198
+   publish: n=227 p50=0.016 p95=0.033 max=0.877 mean=0.029
+   present: n=227 p50=0.561 p95=0.952 max=11.679 mean=0.709
+   input-to-present: n=227 p50=0.800 p95=7.673 max=37.958 mean=1.806
+   present-interval(<100ms): n=219 p50=16.918 p95=23.839 max=94.647 mean=18.940
+   present-interval>=100ms excluded: [34089.8, 100.7, 22485.9, 710.6, 82328.7, 253.3, 1096.9, 323.2]
+
+=========== TERMINAL (VIVA_TRACE, window 900x640) ===========
+## terminal wheel scroll (180 events: 60+120 at ~16ms)
+   frames=180
+   paint: n=180 p50=0.510 p95=0.990 max=5.806 mean=0.625
+   publish: n=180 p50=0.132 p95=0.193 max=0.409 mean=0.141
+   present: n=180 p50=0.783 p95=1.170 max=11.674 mean=0.916
+   input-to-present: n=180 p50=1.611 p95=2.459 max=17.115 mean=1.870
+   present-interval(<100ms): n=178 p50=18.186 p95=24.431 max=29.273 mean=18.514
+   present-interval>=100ms excluded: [43068.0, 26308.8]
+
+## terminal 5040 colored/wide lines render (frames 37-50)
+   frames=14
+   paint: n=14 p50=0.358 p95=6.531 max=10.933 mean=1.854
+   publish: n=14 p50=0.151 p95=0.888 max=1.424 mean=0.310
+   present: n=14 p50=9.765 p95=12.949 max=22.318 mean=8.739
+   input-to-present: n=1 p50=24.169 p95=24.169 max=24.169 mean=24.169
+   present-interval(<100ms): n=10 p50=13.329 p95=27.027 max=27.027 mean=12.524
+   present-interval>=100ms excluded: [77548.2, 65296.7, 541.0]
+
+## terminal key/text input frames
+   frames=9
+   paint: n=9 p50=0.507 p95=6.531 max=6.531 mean=1.681
+   publish: n=9 p50=0.159 p95=1.424 max=1.424 mean=0.303
+   present: n=9 p50=1.535 p95=51.332 max=51.332 mean=8.503
+   input-to-present: n=8 p50=3.297 p95=56.753 max=56.753 mean=13.236
+   present-interval(<100ms): n/a
+   present-interval>=100ms excluded: [82765.0, 23475.0, 1126.6, 21056.2, 304.1, 731.9, 45149.7, 65296.7]
+
+## terminal all frames after open
+   frames=233
+   paint: n=233 p50=0.505 p95=1.284 max=10.933 mean=0.756
+   publish: n=233 p50=0.133 p95=0.243 max=4.680 mean=0.183
+   present: n=233 p50=0.784 p95=9.354 max=51.332 mean=2.027
+   input-to-present: n=191 p50=1.619 p95=4.404 max=75.520 mean=2.826
+   present-interval(<100ms): n=197 p50=18.058 p95=24.619 max=60.290 mean=18.182
+   present-interval>=100ms excluded: [82765.0, 291.9, 23475.0, 394.9, 1126.6, 252.8, 21056.2, 318.6, 1738.0, 304.1, 649.7, 731.9, 320.3, 45149.7, 322.3, 1792.1, 77548.2, 65296.7, 541.0, 43068.0, 26308.8, 1066.5, 149.3]
+
+=========== WAVEFORM (VIVA_TRACE, window 960x640) ===========
+## waveform load-demo first big frame (frame 7)
+   frames=1
+   paint: n=1 p50=167.276 p95=167.276 max=167.276 mean=167.276
+   publish: n=1 p50=4.369 p95=4.369 max=4.369 mean=4.369
+   present: n=1 p50=22.272 p95=22.272 max=22.272 mean=22.272
+   input-to-present: n=1 p50=194.155 p95=194.155 max=194.155 mean=194.155
+   present-interval(<100ms): n/a
+   present-interval>=100ms excluded: [194.8]
+
+## waveform 60Hz pointer motion over 200k chart (frames 9-246)
+   frames=238
+   paint: n=238 p50=1.662 p95=2.009 max=7.067 mean=1.704
+   publish: n=238 p50=0.637 p95=0.899 max=1.115 mean=0.674
+   present: n=238 p50=0.340 p95=0.500 max=1.807 mean=0.364
+   input-to-present: n=238 p50=2.848 p95=3.493 max=8.135 mean=2.922
+   present-interval(<100ms): n=238 p50=18.532 p95=24.596 max=32.376 mean=18.727
+   present-interval>=100ms excluded: []
+
+## waveform wheel zoom-in 20 events (frames 250-268)
+   frames=19
+   paint: n=19 p50=1.026 p95=1.381 max=4.317 mean=1.180
+   publish: n=19 p50=1.468 p95=1.984 max=2.576 mean=1.487
+   present: n=19 p50=1.211 p95=2.095 max=3.053 mean=1.306
+   input-to-present: n=19 p50=3.981 p95=5.115 max=10.311 mean=4.154
+   present-interval(<100ms): n=19 p50=17.906 p95=21.536 max=21.601 mean=17.157
+   present-interval>=100ms excluded: []
+
+## waveform paused pan drag right (frames 338-396)
+   frames=59
+   paint: n=59 p50=0.812 p95=0.977 max=8.680 mean=1.067
+   publish: n=59 p50=0.964 p95=1.256 max=4.640 mean=1.026
+   present: n=59 p50=0.901 p95=1.532 max=4.590 mean=1.081
+   input-to-present: n=59 p50=2.842 p95=6.253 max=16.681 mean=3.422
+   present-interval(<100ms): n=57 p50=13.982 p95=19.218 max=75.122 mean=16.208
+   present-interval>=100ms excluded: [88343.7, 595.9]
+
