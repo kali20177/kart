@@ -264,3 +264,65 @@ func TestArrivalClockThroughPrototype(t *testing.T) {
 		t.Fatalf("arrival X=%v, want [1000 1001 1002]", snap.X)
 	}
 }
+
+func TestDemoDataValuesChannelsAndAnchorPreserved(t *testing.T) {
+	proto := waveformui.New()
+	proto.LoadDemoData()
+	snap := proto.Snapshot()
+	if len(snap.X) != waveform.DefaultMaxHistoryPoints || len(snap.Channels) != 3 {
+		t.Fatalf("demo snapshot len=%d channels=%d, want 200000/3", len(snap.X), len(snap.Channels))
+	}
+	if labels := proto.ChannelNames(); len(labels) != 3 || labels[0] != "Sin" || labels[1] != "Cos" || labels[2] != "Pressure" {
+		t.Fatalf("demo labels=%v", labels)
+	}
+	if got := snap.Labels; len(got) != 3 || got[0] != "Sin" || got[1] != "Cos" || got[2] != "Pressure" {
+		t.Fatalf("demo buffer labels=%v", got)
+	}
+	var prev float64
+	for i, x := range snap.X {
+		if i > 0 && !(x > prev) {
+			t.Fatalf("demo X not strictly increasing at %d: %v -> %v", i, prev, x)
+		}
+		prev = x
+	}
+	if snap.X[0] <= demoNow {
+		t.Fatalf("demo first X=%v, want after base epoch %v", snap.X[0], demoNow)
+	}
+	checks := []struct {
+		idx             int
+		sin, cos, press float64
+	}{
+		{0, 0, 30, 1013},
+		{100, 19.757, 28.453, 1016.585},
+		{199500, 40.147, -26.636, 1400}, // isolated spike
+		{199501, 40.054, -26.68, 1009.16},
+		{199999, -41.365, -12.757, 1009.426},
+	}
+	for _, c := range checks {
+		if got := snap.Channels[0][c.idx]; got != c.sin {
+			t.Fatalf("Sin[%d]=%v, want %v", c.idx, got, c.sin)
+		}
+		if got := snap.Channels[1][c.idx]; got != c.cos {
+			t.Fatalf("Cos[%d]=%v, want %v", c.idx, got, c.cos)
+		}
+		if got := snap.Channels[2][c.idx]; got != c.press {
+			t.Fatalf("Pressure[%d]=%v, want %v", c.idx, got, c.press)
+		}
+	}
+
+	// A later text batch keeps the demo labels and continues after the demo X
+	// anchor even when its arrival timestamp is the same fixed demo base.
+	lastDemoX := snap.X[len(snap.X)-1]
+	r := proto.Ingest([]byte("Sin:1,Cos:2,Pressure:3\n"), demoNow)
+	if len(r.Xs) != 1 || !(r.Xs[0] > lastDemoX) {
+		t.Fatalf("text ingest after demo X=%v, want > %v", r.Xs, lastDemoX)
+	}
+	after := proto.Snapshot()
+	if len(after.X) != waveform.DefaultMaxHistoryPoints || proto.Buffer().Dropped() != 1 {
+		t.Fatalf("after ingest len=%d dropped=%d, want 200000/1", len(after.X), proto.Buffer().Dropped())
+	}
+	last := len(after.X) - 1
+	if after.Channels[0][last] != 1 || after.Channels[1][last] != 2 || after.Channels[2][last] != 3 {
+		t.Fatalf("after ingest last samples=%v/%v/%v, want 1/2/3", after.Channels[0][last], after.Channels[1][last], after.Channels[2][last])
+	}
+}

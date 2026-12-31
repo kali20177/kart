@@ -36,7 +36,7 @@ echo '== waveform data-plane benchmarks =='
 go test ./internal/waveform -run '^$' -bench . -benchmem -count=1 | tee "$OUT/bench-waveform.txt"
 
 echo '== waveform chart draw/frame measurements =='
-go test ./internal/waveformui -run 'TestDrawChartAllocationsAndCost|TestMeasureDriverPaint' -v -count=1 | tee "$OUT/measure-waveformui.txt"
+go test ./internal/waveformui -run 'TestDemoLoadFirstFrameBudget|TestDrawChartAllocationsAndCost|TestMeasureDriverPaint' -v -count=1 | tee "$OUT/measure-waveformui.txt"
 
 echo '== waveform chart benchmarks =='
 go test ./internal/waveformui -run '^$' -bench . -benchmem -count=1 | tee "$OUT/bench-waveformui.txt"
