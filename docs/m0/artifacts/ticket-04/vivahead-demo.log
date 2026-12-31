@@ -1,0 +1,15 @@
+ok ready 960x640 scale=1
+ok 960x640 scale=1
+role=button id=page/#0/#0/#16777216 label="暂停回看" state=focusable x=561.96106 y=8 w=83.5642 h=32
+role=button id=page/#0/#0/#16777217 label="清空波形" state=focusable x=653.52527 y=8 w=83.5642 h=32
+role=button id=page/#0/#0/#16777218 label="载入演示数据" state=focusable x=745.0895 y=8 w=111.346306 h=32
+role=button id=page/#0/#0/#16777219 label="追加数据" state=focusable x=864.4358 y=8 w=83.5642 h=32
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t04/native/../docs/m0/artifacts/ticket-04/10-vivahead-demo.png
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t04/native/../docs/m0/artifacts/ticket-04/11-vivahead-zoom.png
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t04/native/../docs/m0/artifacts/ticket-04/12-vivahead-resume.png
+ok bye
