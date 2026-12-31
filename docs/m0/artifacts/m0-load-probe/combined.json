@@ -1,0 +1,117 @@
+{
+  "probe": "combined_5000_messages_200k_waveform_5000_terminal_lines",
+  "env": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "go_version": "go1.27.5",
+    "num_cpu": 8,
+    "gomaxprocs": 8,
+    "started_at": "2026-12-31T20:36:07.28315+08:00"
+  },
+  "memory": [
+    {
+      "phase": "baseline",
+      "heap_alloc_bytes": 276032,
+      "heap_inuse_bytes": 761856,
+      "heap_sys_bytes": 3833856,
+      "heap_objects": 727,
+      "stack_inuse_bytes": 360448,
+      "total_alloc_bytes": 301240,
+      "mallocs": 998,
+      "num_gc": 2,
+      "goroutines": 1,
+      "rss_bytes": 12288000,
+      "rss_available": true,
+      "footprint_bytes": 5276320,
+      "footprint_peak_bytes": 5276320,
+      "footprint_available": true
+    },
+    {
+      "phase": "messages_5000",
+      "heap_alloc_bytes": 944848,
+      "heap_inuse_bytes": 1449984,
+      "heap_sys_bytes": 7929856,
+      "heap_objects": 5757,
+      "stack_inuse_bytes": 458752,
+      "total_alloc_bytes": 1203456,
+      "mallocs": 16074,
+      "num_gc": 4,
+      "goroutines": 1,
+      "rss_bytes": 13778944,
+      "rss_available": true,
+      "footprint_bytes": 6488736,
+      "footprint_peak_bytes": 6505120,
+      "footprint_available": true
+    },
+    {
+      "phase": "messages_5000_waveform_200k_x3",
+      "heap_alloc_bytes": 7369840,
+      "heap_inuse_bytes": 7880704,
+      "heap_sys_bytes": 20512768,
+      "heap_objects": 5772,
+      "stack_inuse_bytes": 458752,
+      "total_alloc_bytes": 15934472,
+      "mallocs": 17387,
+      "num_gc": 8,
+      "goroutines": 1,
+      "rss_bytes": 27410432,
+      "rss_available": true,
+      "footprint_bytes": 20103840,
+      "footprint_peak_bytes": 20103840,
+      "footprint_available": true
+    },
+    {
+      "phase": "combined_messages_waveform_terminal",
+      "heap_alloc_bytes": 32673104,
+      "heap_inuse_bytes": 33275904,
+      "heap_sys_bytes": 37191680,
+      "heap_objects": 11180,
+      "stack_inuse_bytes": 557056,
+      "total_alloc_bytes": 43388944,
+      "mallocs": 27979,
+      "num_gc": 12,
+      "goroutines": 2,
+      "rss_bytes": 47054848,
+      "rss_available": true,
+      "footprint_bytes": 39486160,
+      "footprint_peak_bytes": 39486160,
+      "footprint_available": true
+    }
+  ],
+  "messages": {
+    "capacity": 5000,
+    "messages": 5000,
+    "retained_bytes": 408160,
+    "evicted_messages": 0,
+    "evicted_bytes": 0,
+    "typical_message_bytes": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "long_frame_index": 2500,
+    "long_frame_raw_bytes": 8192,
+    "long_frame_preview_bytes": 512
+  },
+  "waveform": {
+    "retained_points": 200000,
+    "capacity_per_channel": 200000,
+    "channels": 3,
+    "appended_points": 250000,
+    "dropped_points": 50000,
+    "column_storage_bytes": 6400000,
+    "labels": [
+      "Sin",
+      "Cos",
+      "Pressure"
+    ]
+  },
+  "terminal": {
+    "cols": 98,
+    "rows": 34,
+    "scrollback_len": 5000,
+    "scrollback_cap": 5000,
+    "colored_cjk_emoji_payload": true
+  }
+}

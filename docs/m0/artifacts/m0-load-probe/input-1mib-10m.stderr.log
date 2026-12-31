@@ -1,0 +1,21 @@
+input: 30s/600s fed=30.0 MiB frames=393216 evicted=29.6 MiB elapsed=30.00s
+input: 60s/600s fed=60.0 MiB frames=786433 evicted=59.6 MiB elapsed=60.00s
+input: 90s/600s fed=90.0 MiB frames=1179649 evicted=89.6 MiB elapsed=90.00s
+input: 120s/600s fed=120.0 MiB frames=1572864 evicted=119.6 MiB elapsed=120.00s
+input: 150s/600s fed=150.0 MiB frames=1966081 evicted=149.6 MiB elapsed=150.00s
+input: 180s/600s fed=180.0 MiB frames=2359297 evicted=179.6 MiB elapsed=180.00s
+input: 210s/600s fed=210.0 MiB frames=2752512 evicted=209.6 MiB elapsed=210.00s
+input: 240s/600s fed=240.0 MiB frames=3145728 evicted=239.6 MiB elapsed=240.00s
+input: 270s/600s fed=270.0 MiB frames=3538945 evicted=269.6 MiB elapsed=270.00s
+input: 300s/600s fed=300.0 MiB frames=3932161 evicted=299.6 MiB elapsed=300.00s
+input: 330s/600s fed=330.0 MiB frames=4325376 evicted=329.6 MiB elapsed=330.00s
+input: 360s/600s fed=360.0 MiB frames=4718593 evicted=359.6 MiB elapsed=360.00s
+input: 390s/600s fed=390.0 MiB frames=5111809 evicted=389.6 MiB elapsed=390.00s
+input: 420s/600s fed=420.0 MiB frames=5505024 evicted=419.6 MiB elapsed=420.00s
+input: 450s/600s fed=450.0 MiB frames=5898240 evicted=449.6 MiB elapsed=450.00s
+input: 480s/600s fed=480.0 MiB frames=6291457 evicted=479.6 MiB elapsed=480.00s
+input: 510s/600s fed=510.0 MiB frames=6684673 evicted=509.6 MiB elapsed=510.00s
+input: 540s/600s fed=540.0 MiB frames=7077888 evicted=539.6 MiB elapsed=540.00s
+input: 570s/600s fed=570.0 MiB frames=7471105 evicted=569.6 MiB elapsed=570.00s
+input: 600s/600s fed=600.0 MiB frames=7864321 evicted=599.6 MiB elapsed=600.00s
+input: planned=600s actual=600.01s fed=629145600 B (1.0000 MiB/s) frames=7864321 handler p95=0.1420 ms max=28.8749 ms (>16ms: 3) lateness max=86.2115 ms (>16ms: 43) evicted=599.6 MiB overlong=0.0 MiB pending=16 conservation=true unexpected=0 heap=1480344 B footprint=12649144 B peak=12649144 B rss=14286848 B

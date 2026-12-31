@@ -1,0 +1,3 @@
+ok  	github.com/kali20177/kart/native/internal/m0probe	1.531s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	2.359s
+race exit=0
