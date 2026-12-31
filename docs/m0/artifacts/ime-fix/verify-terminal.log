@@ -1,0 +1,93 @@
+== gofmt -l . ==
+== go test ./... ==
+?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
+?   	github.com/kali20177/kart/native/cmd/probe-load	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
+ok  	github.com/kali20177/kart/native/e2e	10.782s
+ok  	github.com/kali20177/kart/native/internal/app	0.725s
+ok  	github.com/kali20177/kart/native/internal/m0probe	0.385s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.471s
+ok  	github.com/kali20177/kart/native/internal/mcp	2.064s
+ok  	github.com/kali20177/kart/native/internal/proto	1.213s
+ok  	github.com/kali20177/kart/native/internal/serial	0.477s
+ok  	github.com/kali20177/kart/native/internal/terminal	0.612s
+ok  	github.com/kali20177/kart/native/internal/theme	0.121s
+ok  	github.com/kali20177/kart/native/internal/tiling	0.128s
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.227s
+ok  	github.com/kali20177/kart/native/internal/ui	0.102s
+ok  	github.com/kali20177/kart/native/internal/waveform	0.474s
+ok  	github.com/kali20177/kart/native/internal/waveformui	1.764s
+== go test -race ./internal/terminal ./internal/proto ==
+ok  	github.com/kali20177/kart/native/internal/terminal	1.902s
+ok  	github.com/kali20177/kart/native/internal/proto	4.246s
+== go vet ./... ==
+== go tool viva vet ./... ==
+== frame timing and memory metrics ==
+=== RUN   TestTerminalFrameTimingAndMemory
+    metrics_test.go:118: cell grid: 104x34
+    metrics_test.go:119: paint-only frame (200 samples): p50=265.833µs p95=554.292µs max=1.111667ms mean=316.067µs
+    metrics_test.go:120: feed+frame (80 samples): p50=518.125µs p95=952.709µs max=1.636083ms mean=579.809µs
+    metrics_test.go:121: heap: before=6020280 B after5000=26330720 B delta=20310440 B (19834.4 KiB); TotalAlloc=357443104 B; HeapObjects=6590; GCs=59; goroutines=5
+--- PASS: TestTerminalFrameTimingAndMemory (0.15s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/proto	0.321s
+== kernel benchmarks ==
+goos: darwin
+goarch: arm64
+pkg: github.com/kali20177/kart/native/internal/terminal
+cpu: Apple M2
+BenchmarkKernelFeedColored-8          	  447694	      2669 ns/op	  47.95 MB/s	      77 B/op	       1 allocs/op
+BenchmarkKernelFeedChinese-8          	  181867	      6074 ns/op	  29.96 MB/s	     375 B/op	       0 allocs/op
+BenchmarkKernelSnapshot-8             	   10000	    108359 ns/op	  379936 B/op	      42 allocs/op
+BenchmarkKernelScroll5000Snapshot-8   	   16826	     71313 ns/op	  379904 B/op	      41 allocs/op
+PASS
+ok  	github.com/kali20177/kart/native/internal/terminal	4.719s
+== vivahead pixel snapshots (cvt grid, colors, wide Chinese, cursor, selection, alt-screen) ==
+=== RUN   TestCanvasPixelsCoverColoredOutputWideChineseCursorAndSelection
+--- PASS: TestCanvasPixelsCoverColoredOutputWideChineseCursorAndSelection (0.19s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/proto	0.362s
+== vivahead terminal e2e (real PTY shell, vim, nano, IME, screenshots) ==
+=== RUN   TestVivaheadTerminalPrototype
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-color.png: 900x640, 41090 bytes, >=42 distinct colours
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-vim.png: 900x640, 34922 bytes, >=42 distinct colours
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-vim-insert.png: 900x640, 32178 bytes, >=42 distinct colours
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-after-vim.png: 900x640, 63147 bytes, >=42 distinct colours
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-nano.png: 900x640, 41793 bytes, >=42 distinct colours
+    terminal_vivahead_test.go:119: screenshot /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/docs/m0/artifacts/ime-fix/terminal/vivahead-terminal-ime-compose.png: 900x640, 84819 bytes, >=42 distinct colours
+--- PASS: TestVivaheadTerminalPrototype (4.44s)
+PASS
+ok  	github.com/kali20177/kart/native/e2e	4.547s
+
+verify-terminal: PASS
+artifacts:
+total 2640
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-01-initial.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-02-dragged.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 e2e-03-waveform-closed.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-04-waveform-reopened.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:25 e2e-05-restart-restored.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-06-restart-reopened.png
+-rw-r--r--@ 1 kali  staff    37K Dec 31 23:25 e2e-07-empty-state.png
+-rw-r--r--@ 1 kali  staff    68K Dec 31 23:25 e2e-08-modal-open.png
+-rw-r--r--@ 1 kali  staff    50K Dec 31 23:25 e2e-09-modal-closed.png
+-rw-r--r--@ 1 kali  staff    21B Dec 31 23:26 ime-raw.txt
+-rw-r--r--@ 1 kali  staff   7.3K Dec 31 23:25 proto-session1.log
+-rw-r--r--@ 1 kali  staff   5.6K Dec 31 23:25 proto-session2.log
+-rw-r--r--@ 1 kali  staff    26K Dec 31 23:26 terminal-alt-screen.png
+-rw-r--r--@ 1 kali  staff    30K Dec 31 23:26 terminal-color.png
+-rw-r--r--@ 1 kali  staff    32K Dec 31 23:26 terminal-selection.png
+-rw-r--r--@ 1 kali  staff    30K Dec 31 23:26 terminal-underline-cursor.png
+-rw-r--r--@ 1 kali  staff    39K Dec 31 23:26 vivahead-cpu-raster.png
+-rw-r--r--@ 1 kali  staff   101K Dec 31 23:26 vivahead-light-cycle.png
+-rw-r--r--@ 1 kali  staff   100K Dec 31 23:26 vivahead-light-dark.png
+-rw-r--r--@ 1 kali  staff    62K Dec 31 23:26 vivahead-terminal-after-vim.png
+-rw-r--r--@ 1 kali  staff    40K Dec 31 23:26 vivahead-terminal-color.png
+-rw-r--r--@ 1 kali  staff    83K Dec 31 23:26 vivahead-terminal-ime-compose.png
+-rw-r--r--@ 1 kali  staff    41K Dec 31 23:26 vivahead-terminal-nano.png
+-rw-r--r--@ 1 kali  staff    31K Dec 31 23:26 vivahead-terminal-vim-insert.png
+-rw-r--r--@ 1 kali  staff    34K Dec 31 23:26 vivahead-terminal-vim.png

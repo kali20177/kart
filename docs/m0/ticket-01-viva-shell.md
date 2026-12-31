@@ -187,9 +187,9 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 | Esc 在组合中 | `Compose("xyz")`，`Keys("esc")`，再 `Type("A")` | Esc 在无头驱动里不取消组合；`Message` 仍为 `xyz`，随后 `Type("A")` 替换标记文本得到 `A` | 【已验证为无头限制】 |
 | 焦点切换到另一输入框 | `Message="前"` + `Compose("ni")` → 点“备注” | `Message="前ni"`（文档字段在交接时保留可见文本并转为普通文本），`Note=""`，`Sent=0`，焦点移到“备注”；输入 `あと` 只进 `Note`；点“发送”发的是 `前ni` | 【已验证】未泄漏到目标框、未误发 |
 | Tab 切焦点 | `前` + `Compose("ni")` → `Keys("tab")` | `Message="前ni"`，焦点离开输入框，`Sent=0`，未误发 | 【已验证】 |
-| 组合中点“发送” | `前` + `Compose("ni")` → 点“发送” | 无头下一次点击完成“提交 preedit + 触发按钮”：`Sent=1`，`LastSent="前ni"` | 【已验证，仅无头语义】 |
+| 组合中点“发送” | `前` + `Compose("ni")` → 点“发送” | **修复前**：无头下一次点击完成“提交 preedit + 触发按钮”：`Sent=1`，`LastSent="前ni"`。**修复后**：点击被忽略、组合保留，`Sent=0`；重新聚焦确认候选 `你好` 后 `Message="前你好"`，再点发送 → `Sent=1`，`LastSent="前你好"`（真机复测待解锁） | 【已验证，仅无头语义；见 [ime-defects-fix.md](ime-defects-fix.md)】 |
 
-要点：Viva 的字符串绑定与无障碍 `Value` 在组合期间都包含可见 preedit（标记文本），只有提交/替换后才成为确定内容；本外壳的“发送”只在按钮被点击时读取 `Message`，组合本身不会自动发送。
+要点：Viva 的字符串绑定与无障碍 `Value` 在组合期间都包含可见 preedit（标记文本），只有提交/替换后才成为确定内容；本外壳的“发送”只在按钮被点击时读取已提交文本，组合本身不会自动发送。**修复后**外壳改用 `ui.Field` 绑定 `text.Editor`，`send()` 在 `Composition()` 为真时忽略点击，只用 `CommittedString()` 发送；窗口级失焦取消组合，切到“备注”仍按既有行为把可见 preedit 转为普通文本。详见 [ime-defects-fix.md](ime-defects-fix.md)。
 
 ### 真实系统输入法：macOS 简体拼音已实测，其余未认证
 
@@ -200,7 +200,7 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 - Esc 取消组合：`你好ni hao` + 候选窗 → Esc 后字段回到“你好”，候选窗消失，状态不变。证据 05、06 号截图。
 - 组合中焦点切换：输入 `shijie` 候选可见时点“备注” → 输入消息保留为普通文本“你好shi jie”（Viva 将可见 preedit 以原始拼音提交，未转中文），备注为空、焦点在备注、未误发；在备注继续输入 `nihao` 空格确认得“你好”，切回输入消息输入 `ceshi` 空格确认得“测试”。证据 07–12 号截图。
 - 组合中 Backspace 只删组合末尾字母（`ni hao`→`ni ha`）、Enter 提交原始拼音 `nihao`（无空格、不发送）、方向键被 IME 消费（preedit 不变、不误发）、Tab 被 IME 消费（preedit 变 `nī hao`、候选换为“妮/呢/…”）；非组合时 Tab 把焦点移到“发送”按钮但不触发发送。证据 13–16、21–24 号截图。
-- 组合中点击“发送”：**真实 macOS 下首次点击不会被 IME 吞掉**——同一次点击把未确认的 preedit 以原始拼音 `ni hao` 作为普通文本提交并立即发送（输入框 `你好shi jie测试ni hao`，状态“已发送 2 次：…”）。证据 17、18 号截图。这是已记录的行为限制（与无头语义一致，但真实 IME 下是原始拼音而非候选中文），不是“未确认内容绝不发送”。
+- 组合中点击“发送”（修复前记录）：**真实 macOS 下首次点击不会被 IME 吞掉**——同一次点击把未确认的 preedit 以原始拼音 `ni hao` 作为普通文本提交并立即发送（输入框 `你好shi jie测试ni hao`，状态“已发送 2 次：…”）。证据 17、18 号截图。**修复后**组合中点击发送被忽略、保留组合、不发送原始拼音（无头/vivahead 回归通过；真机复测待解锁，见 [ime-defects-fix.md](ime-defects-fix.md)）。
 
 **仍未认证**：
 
@@ -228,9 +228,9 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 
 ### 已知限制与实现注意
 
-- 【已验证】Viva 的标准文档字段在失焦/切换到其它字段时会把可见组合文本保留为普通文本（`settleTextInput` 对文档字段做 `CompositionCommit`；探索笔记与本次无头测试一致）；终端/`RoleTerminal` 则会丢弃 preedit。P0 若需要“未确认的组合绝不随点击发送”，需要改用 `ui.Field`（可读 `text.Editor.Composition` 状态）或自绘 `RoleTextField` 控件，在界面层区分组合中与已提交文本；本票外壳未做该策略。
+- 【已验证】Viva 的标准文档字段在失焦/切换到其它字段时会把可见组合文本保留为普通文本（`settleTextInput` 对文档字段做 `CompositionCommit`；探索笔记与本次无头测试一致）；终端/`RoleTerminal` 则会丢弃 preedit。**已修复**：外壳改用 `ui.Field` 绑定 `text.Editor`（可读 `Composition()` / `CommittedString()`），组合中点击发送被忽略并保留组合，窗口级失焦取消组合；切到另一输入框仍保留可见 preedit 为普通文本。见 [ime-defects-fix.md](ime-defects-fix.md)。
 - 【已验证】无头 `backspace` 在组合中一次删除整段标记文本（等效取消），而真实 IME 通常逐字母删除拼音；`Compose("")`（`TextUnmark`）保留可见文本、不是取消；无头 `esc` 不取消组合。这些是测试替代路径的语义，不等同于真实 IME 验收。
-- 【已验证】无头下组合中点击按钮会在同一手势里提交 preedit 并触发按钮；真实 macOS 是否如此未认证。
+- 【已验证（修复前）】无头下组合中点击按钮会在同一手势里提交 preedit 并触发按钮；真实 macOS 是否如此未认证。**修复后**无头/行协议下组合中点击“发送”被忽略并保留组合（见 [ime-defects-fix.md](ime-defects-fix.md)）；真实 macOS 复测待解锁。
 - 【已验证】模型与无障碍 `Value` 在组合中包含 preedit；不要把它当已提交内容做持久化或自动发送。
 - 【仅文档/源码】Linux 普通 `TextField` 缺鼠标选择与标准剪贴板编辑、长选区可能溢出（Viva 上游 issue #75，无计划修复）；需要按规格在 M0 解决或替换（本票未处理）。Linux X11/Wayland 外壳、zenity/kdialog 依赖也未在本机验证。
 - 【仅文档/源码】`VIVA_HEADLESS_METAL_DEVICE=low-power`、`VIVA_HEADLESS_SCALE` 等环境变量本票只实际用了 `VIVA_HEADLESS_SCALE=1`（验证为 720×560 PNG）。
@@ -241,14 +241,14 @@ role=textfield id=page/#0/#83886081    label="备注"     state=focusable x=24  
 | # | 票面验收项 | 结论 | 证据与边界 |
 | --- | --- | --- | --- |
 | 1 | Go 与 Viva 骨架能启动原生窗口，不依赖 WebView；窗口包含至少一个文本输入与一个控件 | ✓【已验证】macOS arm64 | `cmd/kart` + Viva v0.7.3；`go tool viva build` 成功；`measure.sh` 真实窗口启动并绘制；`check-window.sh` 见在屏 layer 0 窗口 `owner=kart name=KART`；可访问树有 `role=textfield label="输入消息"`、`role=textfield label="备注"`、`role=button label="发送"` 等；`go.mod` 只依赖 Viva（无 WebView/Electron/Tauri）。Windows/Linux 未认证 |
-| 2 | 文本框可通过中文 IME 组合输入、确认与取消；失败或焦点切换行为记录 | 无头通路 ✓【已验证】；macOS 简体拼音真实系统 IME ✓【已验证】（2026-12-31 解锁后复验）；日语/Windows/Linux 真实 IME 未认证 | 组合/提交（中、日）、删除组合等效取消、焦点切换与 Tab 不泄漏/不误发均在 headless 与 vivahead 脚本中验证；真实 macOS 简体拼音下候选窗/下划线/空格与数字选词/Esc 取消/焦点切换/Backspace/Enter/方向键已实测（证据见“中文/日文 IME”与 [ticket-01-ime-verification.md](ticket-01-ime-verification.md)）；真实行为限制：组合中点击“发送”会以原始拼音提交并发送，焦点丢失时源字段保留原始拼音正常文本，候选窗在最左时遮住“发送”上部；日语/Windows/Linux/剪贴板未认证 |
+| 2 | 文本框可通过中文 IME 组合输入、确认与取消；失败或焦点切换行为记录 | 无头通路 ✓【已验证】；macOS 简体拼音真实系统 IME ✓【已验证】（2026-12-31 解锁后复验）；日语/Windows/Linux 真实 IME 未认证 | 组合/提交（中、日）、删除组合等效取消、焦点切换与 Tab 不泄漏/不误发均在 headless 与 vivahead 脚本中验证；真实 macOS 简体拼音下候选窗/下划线/空格与数字选词/Esc 取消/焦点切换/Backspace/Enter/方向键已实测（证据见“中文/日文 IME”与 [ticket-01-ime-verification.md](ticket-01-ime-verification.md)）；**修复前**限制：组合中点击“发送”会以原始拼音提交并发送，焦点丢失时源字段保留原始拼音正常文本；**已修复**组合中点击发送不发送、窗口级失焦取消组合（headless/vivahead 回归通过，真机复测待解锁，见 [ime-defects-fix.md](ime-defects-fix.md)）；候选窗在最左时遮住“发送”上部仍未认证；日语/Windows/Linux/剪贴板未认证 |
 | 3 | 主题与字体切换即时可见；CPU 光栅回退路径可用，并记录无可用的硬件 GPU 时的启动方式 | ✓【已验证】（离屏像素） | 5 套主题背景像素逐一断言并截图；字体切换改变 14,879 像素并更新标签；`check layout` 0 问题；CPU：`VIVA_SOFTWARE_RENDERING=1` 下 24 用例通过、行协议 720×560 PNG、真实窗口启动/内存数据；启动命令见上。后端名称无日志可读【仅文档/源码】 |
 | 4 | Viva 无头驱动可加载真实页面、按可访问名称找到控件、执行点击与输入并保存截图；vivahead 行协议的通路已验证或明确记录不可用 | ✓【已验证】 | `headless.Open` 测试 + `e2e/vivahead_test.go` 构建 `-tags vivahead` 二进制，`VIVA_HEADLESS=1` 跑 `tree/texts/find/click/type/compose/key/editor/waitfor/focus/layout/shot/settle/quit`，输出归档日志与 PNG（1440×1120 与 720×560）；无标签构建的截图限制已记录 |
 | 5 | 记录冷启动、空闲内存、可访问性树与中文 IME 的已知限制，并连同测量数据交给 M0 判定 | ✓ | 本文档 + `artifacts/ticket-01/`（measure.md/json、行协议日志、截图）；口径与未认证项已分列。M0 全局判定仍需其它票与跨平台实测，本票不自行给出“M0 通过” |
 
 ## 风险、未认证项与对 M0 判定的建议输入
 
-1. **真实 IME 的剩余缺口**：macOS 简体拼音（中文）真实 IME 已于 2026-12-31 解锁后复验通过（组合/确认/取消/焦点切换/候选窗下划线/组合按键），但日语罗马字、Windows 10/11 与 Ubuntu（X11/Wayland）的真实 IME 仍未认证，交付前需在对应平台补测。已实测的真实行为限制：组合中点击“发送”会把未确认的 preedit 以原始拼音提交并发送，焦点丢失时源字段保留原始拼音普通文本；若 P0 要求“未确认组合不得随点击发送”，需先选 `ui.Field`/自绘输入控件的方案。
+1. **真实 IME 的剩余缺口**：macOS 简体拼音（中文）真实 IME 已于 2026-12-31 解锁后复验通过（组合/确认/取消/焦点切换/候选窗下划线/组合按键），但日语罗马字、Windows 10/11 与 Ubuntu（X11/Wayland）的真实 IME 仍未认证，交付前需在对应平台补测。已实测的真实行为限制（修复前）：组合中点击“发送”会把未确认的 preedit 以原始拼音提交并发送，焦点丢失时源字段保留原始拼音普通文本；**已修复**为组合中点击发送被忽略并保留组合、窗口级失焦取消组合、只用已提交文本发送（headless/vivahead 回归通过；真机复测待解锁，见 [ime-defects-fix.md](ime-defects-fix.md)）。
 2. **Linux 文本框限制**（issue #75）不在本票范围但属于 M0 必解项（`M0 必须解决或替换`）；本票没有实证，不能视为通过。
 3. `go tool viva build` 在 macOS 本机出现 ld 警告：链接目标 macOS 12.0，而 Go 标准库某对象按 13.0 构建；构建成功。macOS 12 真机运行未验证；浏览/打包产物也未在本票做（`package --format dmg` 未跑）。
 4. “冷启动”数字只到首次 `Paint` 回调（外部中位 12.29 ms，含首次冷盘离群 262.30 ms；内部中位 5.01 ms），不等于窗口在屏可见时间；`ps RSS` 86.4 MB 含共享页，物理足迹为 27 MB（默认）/26 MB（CPU），与规格“单会话空闲内存 ≤80 MiB”比较时应使用物理足迹口径。
