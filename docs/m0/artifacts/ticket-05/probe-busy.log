@@ -1,1 +1,1 @@
-OPEN error path=/dev/cu.usbserial-2430 kind=busy err=serial: open /dev/cu.usbserial-2430: Serial port busy elapsed=62µs
+OPEN error path=/dev/cu.usbserial-2430 kind=busy err=serial: open /dev/cu.usbserial-2430: Serial port busy elapsed=75µs

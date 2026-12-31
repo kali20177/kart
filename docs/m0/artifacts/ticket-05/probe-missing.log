@@ -1,1 +1,1 @@
-OPEN error path=/dev/kart-no-such-port kind=not-found err=serial: open /dev/kart-no-such-port: no such file or directory elapsed=38µs
+OPEN error path=/dev/kart-no-such-port kind=not-found err=serial: open /dev/kart-no-such-port: no such file or directory elapsed=36µs

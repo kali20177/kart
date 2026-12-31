@@ -157,7 +157,7 @@
 === RUN   TestPTYRoundTripWithParameters/115200_5O1
 === RUN   TestPTYRoundTripWithParameters/115200_6N2_hardware_flow
 --- PASS: TestPTYRoundTripWithParameters (0.01s)
-    --- PASS: TestPTYRoundTripWithParameters/115200_8N1 (0.00s)
+    --- PASS: TestPTYRoundTripWithParameters/115200_8N1 (0.01s)
     --- PASS: TestPTYRoundTripWithParameters/230400_8N1 (0.00s)
     --- PASS: TestPTYRoundTripWithParameters/115200_7E2 (0.00s)
     --- PASS: TestPTYRoundTripWithParameters/115200_5O1 (0.00s)
@@ -167,7 +167,7 @@
 === RUN   TestPTYRealCloseWakesBlockedRead
 --- PASS: TestPTYRealCloseWakesBlockedRead (0.03s)
 === RUN   TestPTYRealCloseWakesBlockedWrite
---- PASS: TestPTYRealCloseWakesBlockedWrite (0.11s)
+--- PASS: TestPTYRealCloseWakesBlockedWrite (0.10s)
 === RUN   TestPTYRealContextCancelWakesBlockedWrite
 --- PASS: TestPTYRealContextCancelWakesBlockedWrite (0.10s)
 === RUN   TestReconnectIntervalIsFixedTwoSeconds
@@ -219,4 +219,4 @@
 === RUN   TestSessionEventsReportTransitions
 --- PASS: TestSessionEventsReportTransitions (0.00s)
 PASS
-ok  	github.com/kali20177/kart/native/internal/serial	0.510s
+ok  	github.com/kali20177/kart/native/internal/serial	0.425s

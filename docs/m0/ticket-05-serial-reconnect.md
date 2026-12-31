@@ -9,7 +9,7 @@
 对票面 4 条验收项：
 
 1. 真实与虚拟串口按参数读写、收发字节一致；枚举区分占用/权限不足/缺失快照：**【已验证】**（虚拟 PTY 字节一致、真实 CH340 参数矩阵/写入/占用实测、错误分类表与真实探针）。**真实 CH340 上"收发字节一致"【未认证】**：本机只有一块 CH340，无 TX/RX 回环也无对端设备，只能验证打开/配置/写入成功；读取无数据（300 ms 超时为 `context deadline exceeded`）。PTY 对端收发字节逐字节一致。
-2. DTR/RTS 对端可观测；Break 一次 250 ms 脉冲且自动释放；自动重连不重放 Break：命令面与状态机 **【已验证】**（CH340 上 SetDTR/SetRTS 成功、Break 实测 251.735 ms（最终归档；过程运行 252.95/253.66 ms）、库源码确认自动释放、重连后新端口 Break 调用数为 0）；**DTR/RTS/Break 的对端电气观测【未认证】**（无回环/示波器/第二串口；CH340 的 modem 输入线不随输出线变化，PTY 在 macOS 不支持 modem ioctl）。
+2. DTR/RTS 对端可观测；Break 一次 250 ms 脉冲且自动释放；自动重连不重放 Break：命令面与状态机 **【已验证】**（CH340 上 SetDTR/SetRTS 成功、Break 实测 252.864 ms（多次运行 251.7–253.7 ms）、库源码确认自动释放、重连后新端口 Break 调用数为 0）；**DTR/RTS/Break 的对端电气观测【未认证】**（无回环/示波器/第二串口；CH340 的 modem 输入线不随输出线变化，PTY 在 macOS 不支持 modem ioctl）。
 3. 意外断开且开关开启时每 2 秒重试、重试前刷新端口、成功后重放 DTR/RTS；主动断开与关闭开关立即停止：**【已验证】**（假时钟状态机全转换测试；真实 PTY 上断开→重连实测：检测约 1–3 ms、首次重试 2.00 s、第二次重试 4.00 s 恢复，恢复后回环再次通过）。**真实 CH340 拔线/重新枚举的恢复时延【未认证】**（无物理拔插/可控 USB hub）。
 4. 状态机可注入假时钟、不使用 sleep；记录真实硬件断开恢复时延及错误分类：假时钟/无 sleep **【已验证】**；错误分类 **【已验证】**（真实 CH340 的占用/权限/缺失/非法端口/无效参数/流控不支持实测）；**真实 CH340 断开/恢复时延【未认证】**（未拔线，见手工步骤）；虚拟 PTY 的断开检测与恢复时延已实测记录。
 
@@ -153,7 +153,7 @@ go build -o build/proto-serial ./cmd/proto-serial
 ### 单元/集成测试与静态检查（本机全部实际运行）
 
 - `go test ./internal/serial -count=1`：通过（67 个顶层测试函数，含参数化子测试）；覆盖配置校验、错误分类表、传输取消/关闭唤醒、串行写、Break、Manager 枚举/探针/端口注册表、状态机全部转换，以及真实 PTY 集成。
-- `go test -race ./internal/serial -count=1`：通过（约 1.5–1.7 s）。
+- `go test -race ./internal/serial -count=1`：通过（约 1.4–1.7 s）。
 - `go test ./... -count=1`：全部包通过（含 e2e、app、terminal、waveform 等既有测试）。
 - `go vet ./...`、`go tool viva vet ./...`：通过（无输出）。
 - 交叉编译：`GOOS=linux/windows GOARCH=amd64 CGO_ENABLED=0 go build ./internal/serial` 与 `./cmd/proto-serial` 均通过；**仅编译，未在 Linux/Windows 运行**。
@@ -172,21 +172,21 @@ go build -o build/proto-serial ./cmd/proto-serial
 | 115200 stop 1.5 | FAIL `kind=invalid-config`：库/Unix 不支持 1.5 停止位 |
 | 115200 hardware flow | FAIL `kind=unsupported`：`driver did not retain CRTSCTS`（macOS CH340 驱动不保留） |
 
-真实 CH340 写入：115200 与 921600 各写入 17 字节成功（`WRITE ok n=17`，写入耗时 86 µs / 48 µs，打开约 4.5–4.9 ms，关闭约 1.5–1.7 ms）。`echo` 在无回环/对端时 300 ms 超时并归类 `timeout`（符合预期）；**未验证收到对端数据**。
+真实 CH340 写入：115200 与 921600 各写入 17 字节成功（`WRITE ok n=17`，写入耗时 33–86 µs / 40–58 µs，打开约 4.0–4.9 ms，关闭约 1.1–1.7 ms）。`echo` 在无回环/对端时 300 ms 超时并归类 `timeout`（符合预期）；**未验证收到对端数据**。
 
 ### 信号与 Break（`signals.log`、`break.log`）
 
 - CH340：`signals --dtr on --rts off --modem` → `DTR set=true ok`、`RTS set=false ok`、`DESIRED dtr=true rts=false`、`MODEM cts=false dsr=false dcd=false ri=false`；交换电平同样成功。`SetDTR/SetRTS` 调用与返回已验证；modem 输入线不变（无回环/对端），**对端观测未认证**。
-- `break /dev/cu.usbserial-2430`：最终归档 `BREAK ok elapsed=251.735ms want=250ms`（过程运行 252.952 ms、253.66 ms）；库源码确认自动释放；**TX 线对端观测未认证**。
+- `break /dev/cu.usbserial-2430`：最终归档 `BREAK ok elapsed=252.864ms want=250ms`（多次运行 251.735–253.66 ms）；库源码确认自动释放；**TX 线对端观测未认证**。
 - 状态机单测：重连成功后新端口收到上一次 DTR/RTS 期望（`[{true,true}]` 或重连等待期间改成的 `[{false,true}]`），新端口 Break 调用数为 0；Break 只影响当前端口；首次连接前设置的信号会在 Connect 成功后应用。
 
 ### 占用与错误分类（`list*.log`、`probe-*.log`）
 
 | 场景 | 实测结果 |
 | --- | --- |
-| 空闲枚举 | `available / busy=false`，枚举耗时约 11 ms（最终 10.96 ms） |
-| 另一进程 `hold` 占用时枚举 | `busy / busy=true`，耗时约 3–4 ms；第二次 `probe` 返回 `kind=busy`（`Serial port busy`） |
-| 释放后刷新枚举 | `available / busy=false`，耗时约 10 ms（最终 9.81 ms；每次刷新重新探测，无缓存） |
+| 空闲枚举 | `available / busy=false`，枚举耗时约 11–12 ms（最终 12.10 ms） |
+| 另一进程 `hold` 占用时枚举 | `busy / busy=true`，耗时约 3–6 ms；第二次 `probe` 返回 `kind=busy`（`Serial port busy`） |
+| 释放后刷新枚举 | `available / busy=false`，耗时约 10–12 ms（最终 11.63 ms；每次刷新重新探测，无缓存） |
 | 设备不存在 `/dev/kart-no-such-port` | `kind=not-found`（`no such file or directory`） |
 | 权限不足（`chmod 000` 临时文件） | `kind=permission`（`Permission denied`） |
 | 普通文件 | `kind=invalid-port`（`Invalid serial port`） |
@@ -196,10 +196,10 @@ go build -o build/proto-serial ./cmd/proto-serial
 
 `./build/proto-serial vpty` 用真实 PTY + 真实串口后端 + 真实 Session 状态机 + 真实时钟（2 s 固定重试）：
 
-- 初始连接/回环：open 244 µs；`roundtrip-before ok`（写→对端收到 6 字节、对端回写→Session 读到 `reply:before`）。
-- 对端挂断/移除路径：`READ-ERROR` 事件 + `state-changed reconnecting` 均在 1 ms 时间戳；轮询观测到 `disconnect-detected=2.535 ms`（含 2 ms 轮询粒度；`READ-ERROR`/事件时间戳均为 1 ms）。
+- 初始连接/回环：open 178 µs；`roundtrip-before ok`（写→对端收到 6 字节、对端回写→Session 读到 `reply:before`）。
+- 对端挂断/移除路径：`READ-ERROR` 事件 + `state-changed reconnecting` 与挂断同时间戳（归档运行 t=0 ms；另一运行 1 ms）；轮询观测 `disconnect-detected=12 µs`（另一运行 2.535 ms，取决于调度与 2 ms 轮询粒度，约 0–3 ms）。
 - 第一次重试：`attempt-1-at=2.002 s`，刷新结果端口缺失（`ErrPortMissing`，`kind=not-found`），未尝试打开；下一重试排到 `+4.001 s`。
-- 在约 2.004 s 时用新 PTY 对端原子替换符号链接（模拟设备重新枚举）；`attempt 2` 于 4.002 s 成功连接（`ports=1`）；`recovered-after-restore=2 s`（输出取整；轮询粒度 2 ms），**从挂断到恢复总计 4.003 s**（两次 2 s 重试节奏）。
+- 在约 2.004 s 时用新 PTY 对端原子替换符号链接（模拟设备重新枚举）；`attempt 2` 于 4.002 s 成功连接（`ports=1`）；`recovered-after-restore=1.999 s`（另一运行取整为 2 s），**从挂断到恢复总计 4.002 s**（另一运行 4.003 s；两次 2 s 重试节奏）。
 - 恢复后 `roundtrip-after ok` 再次通过。
 - PTY 上 `SetDTR` 返回 `kind=unsupported`（`inappropriate ioctl for device`），符合平台限制，不影响连接。
 
@@ -220,7 +220,7 @@ go build -o build/proto-serial ./cmd/proto-serial
 | 真实 CH340 的硬件流控（RTS/CTS） | **未认证/不支持** | macOS CH340 驱动不保留 `CRTSCTS`，实现按设计返回 `ErrFlowControlUnsupported`（不静默忽略）；PTY 上仅验证了 termios 标志可置位 | 换用保留 `CRTSCTS` 的适配器/驱动（如 Linux 下的 FTDI/CP210x/CH340）或目标平台，运行 `matrix` 中 hardware flow 项并接回环验证 RTS/CTS 流控行为。 |
 | 其他平台（Windows、Linux）运行行为 | **未认证** | 仅交叉编译通过；Linux 未接真实串口运行；Windows 未运行，且 Windows 上的可取消非阻塞写未实现（仍走阻塞 raw.Write，Close 唤醒写未认证；POSIX 流控/句柄反射不适用于 Windows，hardware flow 会返回不支持） | 在 Linux/Windows 实机重复 `go test ./...`、`proto-serial matrix`、`vpty`（Linux 有 creack/pty；Windows 无 vpty 实现）与回环/占用/断线步骤，并记录平台差异。 |
 | 真实 CH340 的运行时拔线错误类别（不经过关闭） | **未认证** | 无法在本机触发硬件拔出；类型化错误表覆盖 `PortClosed`/EIO/ENXIO/ENODEV/EPIPE/EOF 等并映射 `disconnected`；PTY 对端挂断实测返回 `Port has been closed`→`disconnected` | 拔线时观察 `reconnect` 工具输出中的 `kind=...` 与 `reconnect-attempt` 的 `err`，确认归类 `disconnected`，并补充到测试/文档。 |
-| 真实硬件断开/恢复时延 | **未认证** | 同上；虚拟 PTY 实测挂断检测约 1–3 ms、恢复总计 4.003 s（两次 2 s 节奏） | 同第一项，用 `reconnect` 记录 `READ error` 与 `CONNECTED` 的时间戳差。 |
+| 真实硬件断开/恢复时延 | **未认证** | 同上；虚拟 PTY 实测挂断检测约 0–3 ms、恢复总计约 4.00 s（两次 2 s 节奏） | 同第一项，用 `reconnect` 记录 `READ error` 与 `CONNECTED` 的时间戳差。 |
 
 实现层面的已知限制/取舍：
 
