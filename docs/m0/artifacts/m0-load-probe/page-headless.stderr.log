@@ -1,0 +1,1 @@
+page: paint full p50=1.234 ms p95=1.915 ms max=2.258 ms bytes/frame=293380 allocs/frame=310; scroll p50=2.431 ms p95=3.433 ms max=3.873 ms rows 0..480 drawn=30; heap=44172448 B footprint=70124264 B peak=88965864 B rss=97435648 B
