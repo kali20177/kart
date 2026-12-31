@@ -1,0 +1,6 @@
+date: 2026-12-31 23:49:30 +0800
+mode: headless
+lock: "CGSSessionScreenIsLocked"=Yes
+sw_vers: ProductName:		macOS ProductVersion:		27.3.1 BuildVersion:		26C91 
+go: go version go1.27.5 darwin/arm64
+7a17ca0093b30e080aa4f07dff3f212e55a8cd09368beebd389fba508df52793  build/probe-window-load

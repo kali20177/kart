@@ -1,0 +1,1274 @@
+viva trace: w1 open "KART G9 窗口线程探针" 1280x800
+viva trace: w1 frame 1 reason=open passes=1 retries=0 paint=2.669ms publish=3.772ms instances=14596 changed=all labels=34 runs=312 accessibility nodes=3
+viva trace: w1 frame 2 reason=invalidate passes=1 retries=0 paint=0.982ms publish=0.428ms instances=14596 changed=0 empty
+viva trace: w1 frame 3 reason=invalidate passes=1 retries=0 paint=1.047ms publish=0.502ms instances=14596 changed=0 empty
+viva trace: w1 frame 4 reason=invalidate passes=1 retries=0 paint=1.437ms publish=1.123ms instances=14596 changed=0 empty
+viva trace: w1 frame 5 reason=invalidate passes=1 retries=0 paint=1.040ms publish=0.452ms instances=14596 changed=0 empty
+viva trace: w1 frame 6 reason=invalidate passes=1 retries=0 paint=1.142ms publish=0.470ms instances=14596 changed=0 empty
+viva trace: w1 frame 7 reason=invalidate passes=1 retries=0 paint=1.602ms publish=0.508ms instances=14596 changed=0 empty
+viva trace: w1 frame 8 reason=invalidate passes=1 retries=0 paint=1.147ms publish=0.511ms instances=14596 changed=0 empty
+viva trace: w1 frame 9 reason=invalidate passes=1 retries=0 paint=1.227ms publish=0.549ms instances=14596 changed=0 empty
+viva trace: w1 frame 10 reason=invalidate passes=1 retries=0 paint=1.214ms publish=0.544ms instances=14596 changed=0 empty
+viva trace: w1 frame 11 reason=invalidate passes=1 retries=0 paint=2.165ms publish=0.680ms instances=14596 changed=0 empty
+viva trace: w1 frame 12 reason=invalidate passes=1 retries=0 paint=1.373ms publish=0.611ms instances=14596 changed=0 empty
+viva trace: w1 frame 13 reason=invalidate passes=1 retries=0 paint=1.390ms publish=0.619ms instances=14596 changed=0 empty
+viva trace: w1 frame 14 reason=invalidate passes=1 retries=0 paint=1.326ms publish=0.700ms instances=14596 changed=0 empty
+viva trace: w1 frame 15 reason=invalidate passes=1 retries=0 paint=2.072ms publish=0.718ms instances=14596 changed=0 empty
+viva trace: w1 frame 16 reason=invalidate passes=1 retries=0 paint=1.391ms publish=0.658ms instances=14596 changed=0 empty
+viva trace: w1 frame 17 reason=invalidate passes=1 retries=0 paint=1.352ms publish=0.612ms instances=14596 changed=0 empty
+viva trace: w1 frame 18 reason=invalidate passes=1 retries=0 paint=1.357ms publish=0.607ms instances=14596 changed=0 empty
+viva trace: w1 frame 19 reason=invalidate passes=1 retries=0 paint=2.132ms publish=0.726ms instances=14596 changed=0 empty
+viva trace: w1 frame 20 reason=invalidate passes=1 retries=0 paint=1.382ms publish=0.615ms instances=14596 changed=0 empty
+viva trace: w1 frame 21 reason=invalidate passes=1 retries=0 paint=1.379ms publish=0.612ms instances=14596 changed=0 empty
+viva trace: w1 frame 22 reason=invalidate passes=1 retries=0 paint=1.550ms publish=0.708ms instances=14596 changed=0 empty
+viva trace: w1 frame 23 reason=invalidate passes=1 retries=0 paint=1.974ms publish=0.567ms instances=14596 changed=0 empty
+viva trace: w1 frame 24 reason=invalidate passes=1 retries=0 paint=1.268ms publish=0.584ms instances=14596 changed=0 empty
+viva trace: w1 frame 25 reason=invalidate passes=1 retries=0 paint=1.272ms publish=0.550ms instances=14596 changed=0 empty
+viva trace: w1 frame 26 reason=invalidate passes=1 retries=0 paint=1.374ms publish=0.929ms instances=14596 changed=0 empty
+viva trace: w1 frame 27 reason=invalidate passes=1 retries=0 paint=1.787ms publish=0.630ms instances=14596 changed=0 empty
+viva trace: w1 frame 28 reason=invalidate passes=1 retries=0 paint=1.384ms publish=0.611ms instances=14596 changed=0 empty
+viva trace: w1 frame 29 reason=invalidate passes=1 retries=0 paint=1.376ms publish=0.609ms instances=14596 changed=0 empty
+viva trace: w1 frame 30 reason=invalidate passes=1 retries=0 paint=1.599ms publish=0.733ms instances=14596 changed=0 empty
+viva trace: w1 frame 31 reason=invalidate passes=1 retries=0 paint=1.947ms publish=0.717ms instances=14596 changed=0 empty
+viva trace: w1 frame 32 reason=invalidate passes=1 retries=0 paint=1.381ms publish=0.609ms instances=14596 changed=0 empty
+viva trace: w1 frame 33 reason=invalidate passes=1 retries=0 paint=1.574ms publish=0.708ms instances=14596 changed=0 empty
+viva trace: w1 frame 34 reason=invalidate passes=1 retries=0 paint=1.565ms publish=0.706ms instances=14596 changed=0 empty
+viva trace: w1 frame 35 reason=invalidate passes=1 retries=0 paint=1.599ms publish=0.823ms instances=14596 changed=0 empty
+viva trace: w1 frame 36 reason=invalidate passes=1 retries=0 paint=1.599ms publish=0.713ms instances=14596 changed=0 empty
+viva trace: w1 frame 37 reason=invalidate passes=1 retries=0 paint=1.566ms publish=0.715ms instances=14596 changed=0 empty
+viva trace: w1 frame 38 reason=invalidate passes=1 retries=0 paint=1.596ms publish=0.699ms instances=14596 changed=0 empty
+viva trace: w1 frame 39 reason=invalidate passes=1 retries=0 paint=1.910ms publish=1.002ms instances=14596 changed=0 empty
+viva trace: w1 frame 40 reason=invalidate passes=1 retries=0 paint=1.574ms publish=0.718ms instances=14596 changed=0 empty
+viva trace: w1 frame 41 reason=invalidate passes=1 retries=0 paint=1.601ms publish=0.703ms instances=14596 changed=0 empty
+viva trace: w1 frame 42 reason=invalidate passes=1 retries=0 paint=1.849ms publish=0.829ms instances=14596 changed=0 empty
+viva trace: w1 frame 43 reason=invalidate passes=1 retries=0 paint=2.150ms publish=0.828ms instances=14596 changed=0 empty
+viva trace: w1 frame 44 reason=invalidate passes=1 retries=0 paint=1.883ms publish=0.825ms instances=14596 changed=0 empty
+viva trace: w1 frame 45 reason=invalidate passes=1 retries=0 paint=1.826ms publish=0.818ms instances=14596 changed=0 empty
+viva trace: w1 frame 46 reason=invalidate passes=1 retries=0 paint=1.717ms publish=0.706ms instances=14596 changed=0 empty
+viva trace: w1 frame 47 reason=invalidate passes=1 retries=0 paint=1.849ms publish=0.886ms instances=14596 changed=0 empty
+viva trace: w1 frame 48 reason=invalidate passes=1 retries=0 paint=1.585ms publish=0.698ms instances=14596 changed=0 empty
+viva trace: w1 frame 49 reason=invalidate passes=1 retries=0 paint=1.588ms publish=0.707ms instances=14596 changed=0 empty
+viva trace: w1 frame 50 reason=invalidate passes=1 retries=0 paint=1.582ms publish=0.700ms instances=14596 changed=0 empty
+viva trace: w1 frame 51 reason=invalidate passes=1 retries=0 paint=1.976ms publish=0.910ms instances=14596 changed=0 empty
+viva trace: w1 frame 52 reason=invalidate passes=1 retries=0 paint=1.610ms publish=0.719ms instances=14596 changed=0 empty
+viva trace: w1 frame 53 reason=invalidate passes=1 retries=0 paint=1.642ms publish=0.708ms instances=14596 changed=0 empty
+viva trace: w1 frame 54 reason=invalidate passes=1 retries=0 paint=1.577ms publish=0.698ms instances=14596 changed=0 empty
+viva trace: w1 frame 55 reason=invalidate passes=1 retries=0 paint=2.171ms publish=0.855ms instances=14596 changed=0 empty
+viva trace: w1 frame 56 reason=invalidate passes=1 retries=0 paint=1.564ms publish=0.686ms instances=14596 changed=0 empty
+viva trace: w1 frame 57 reason=invalidate passes=1 retries=0 paint=1.370ms publish=0.957ms instances=14596 changed=0 empty
+viva trace: w1 frame 58 reason=invalidate passes=1 retries=0 paint=1.223ms publish=0.565ms instances=14596 changed=0 empty
+viva trace: w1 frame 59 reason=invalidate passes=1 retries=0 paint=1.905ms publish=0.573ms instances=14596 changed=0 empty
+viva trace: w1 frame 60 reason=invalidate passes=1 retries=0 paint=1.258ms publish=0.597ms instances=14596 changed=0 empty
+viva trace: w1 frame 61 reason=invalidate passes=1 retries=0 paint=1.395ms publish=0.610ms instances=14596 changed=0 empty
+viva trace: w1 frame 62 reason=invalidate passes=1 retries=0 paint=1.790ms publish=1.094ms instances=14596 changed=0 empty
+viva trace: w1 frame 63 reason=invalidate passes=1 retries=0 paint=2.128ms publish=0.727ms instances=14596 changed=0 empty
+viva trace: w1 frame 64 reason=invalidate passes=1 retries=0 paint=1.574ms publish=0.480ms instances=14596 changed=0 empty
+viva trace: w1 frame 65 reason=invalidate passes=1 retries=0 paint=0.944ms publish=0.474ms instances=14596 changed=0 empty
+viva trace: w1 frame 66 reason=invalidate passes=1 retries=0 paint=0.984ms publish=0.412ms instances=14596 changed=0 empty
+viva trace: w1 frame 67 reason=invalidate passes=1 retries=0 paint=0.868ms publish=0.398ms instances=14596 changed=0 empty
+viva trace: w1 frame 68 reason=invalidate passes=1 retries=0 paint=0.913ms publish=1.811ms instances=14514 changed=14509 shrink labels=64 runs=354
+viva trace: w1 frame 69 reason=invalidate passes=1 retries=0 paint=1.238ms publish=1.440ms instances=14433 changed=14402 shrink labels=64 runs=356
+viva trace: w1 frame 70 reason=invalidate passes=1 retries=0 paint=0.935ms publish=1.320ms instances=14332 changed=14301 shrink labels=64 runs=354
+viva trace: w1 frame 71 reason=invalidate passes=1 retries=0 paint=1.069ms publish=0.493ms instances=14332 changed=0 labels=64 runs=354
+viva trace: w1 frame 72 reason=invalidate passes=1 retries=0 paint=1.043ms publish=1.507ms instances=14239 changed=14208 shrink labels=64 runs=356
+viva trace: w1 frame 73 reason=invalidate passes=1 retries=0 paint=1.575ms publish=1.496ms instances=14142 changed=14111 shrink labels=64 runs=354
+viva trace: w1 frame 74 reason=invalidate passes=1 retries=0 paint=1.068ms publish=1.499ms instances=14054 changed=14021 shrink labels=64 runs=355
+viva trace: w1 frame 75 reason=invalidate passes=1 retries=0 paint=1.122ms publish=1.550ms instances=13996 changed=13963 shrink labels=64 runs=354
+viva trace: w1 frame 76 reason=invalidate passes=1 retries=0 paint=1.248ms publish=1.674ms instances=13885 changed=13852 shrink labels=64 runs=354
+viva trace: w1 frame 77 reason=invalidate passes=1 retries=0 paint=2.150ms publish=0.644ms instances=13885 changed=0 labels=64 runs=353
+viva trace: w1 frame 78 reason=invalidate passes=1 retries=0 paint=1.252ms publish=1.830ms instances=13814 changed=13781 shrink labels=64 runs=354
+viva trace: w1 frame 79 reason=invalidate passes=1 retries=0 paint=1.254ms publish=1.756ms instances=13711 changed=13680 shrink labels=64 runs=351
+viva trace: w1 frame 80 reason=invalidate passes=1 retries=0 paint=1.203ms publish=1.644ms instances=13660 changed=13629 shrink labels=64 runs=352
+viva trace: w1 frame 81 reason=invalidate passes=1 retries=0 paint=1.816ms publish=1.661ms instances=13551 changed=13520 shrink labels=64 runs=349
+viva trace: w1 frame 82 reason=invalidate passes=1 retries=0 paint=1.179ms publish=1.634ms instances=13444 changed=13413 shrink labels=64 runs=350
+viva trace: w1 frame 83 reason=invalidate passes=1 retries=0 paint=1.245ms publish=0.612ms instances=13444 changed=0 labels=64 runs=349
+viva trace: w1 frame 84 reason=invalidate passes=1 retries=0 paint=1.389ms publish=1.901ms instances=13380 changed=13349 shrink labels=64 runs=347
+viva trace: w1 frame 85 reason=invalidate passes=1 retries=0 paint=2.333ms publish=1.894ms instances=13275 changed=13244 shrink labels=64 runs=347
+viva trace: w1 frame 86 reason=invalidate passes=1 retries=0 paint=1.292ms publish=1.830ms instances=13204 changed=13171 shrink labels=64 runs=345
+viva trace: w1 frame 87 reason=invalidate passes=1 retries=0 paint=1.300ms publish=1.746ms instances=13098 changed=13065 shrink labels=64 runs=345
+viva trace: w1 frame 88 reason=invalidate passes=1 retries=0 paint=1.274ms publish=1.752ms instances=13001 changed=12968 shrink labels=64 runs=344
+viva trace: w1 frame 89 reason=invalidate passes=1 retries=0 paint=2.405ms publish=1.464ms instances=13001 changed=0 labels=64 runs=343
+viva trace: w1 frame 90 reason=invalidate passes=1 retries=0 paint=1.377ms publish=1.921ms instances=12883 changed=12850 shrink labels=64 runs=342
+viva trace: w1 frame 91 reason=invalidate passes=1 retries=0 paint=1.271ms publish=1.708ms instances=12805 changed=12772 shrink labels=64 runs=343
+viva trace: w1 frame 92 reason=invalidate passes=1 retries=0 paint=1.294ms publish=1.959ms instances=12721 changed=12688 shrink labels=64 runs=340
+viva trace: w1 frame 93 reason=invalidate passes=1 retries=0 paint=2.057ms publish=1.834ms instances=12630 changed=12597 shrink labels=64 runs=341
+viva trace: w1 frame 94 reason=invalidate passes=1 retries=0 paint=1.269ms publish=1.597ms instances=12558 changed=12525 shrink labels=64 runs=338
+viva trace: w1 frame 95 reason=invalidate passes=1 retries=0 paint=1.275ms publish=0.629ms instances=12558 changed=0 labels=64 runs=337
+viva trace: w1 frame 96 reason=invalidate passes=1 retries=0 paint=1.247ms publish=1.813ms instances=12434 changed=12401 shrink labels=64 runs=338
+viva trace: w1 frame 97 reason=invalidate passes=1 retries=0 paint=1.839ms publish=1.651ms instances=12343 changed=12310 shrink labels=64 runs=336
+viva trace: w1 frame 98 reason=invalidate passes=1 retries=0 paint=1.223ms publish=1.655ms instances=12266 changed=12233 shrink labels=64 runs=336
+viva trace: w1 frame 99 reason=invalidate passes=1 retries=0 paint=1.230ms publish=1.628ms instances=12182 changed=12149 shrink labels=64 runs=335
+viva trace: w1 frame 100 reason=invalidate passes=1 retries=0 paint=1.191ms publish=1.621ms instances=12075 changed=12042 shrink labels=64 runs=334
+viva trace: w1 frame 101 reason=invalidate passes=1 retries=0 paint=1.976ms publish=0.708ms instances=12075 changed=0 labels=64 runs=333
+viva trace: w1 frame 102 reason=invalidate passes=1 retries=0 paint=1.395ms publish=1.983ms instances=11991 changed=11958 shrink labels=64 runs=333
+viva trace: w1 frame 103 reason=invalidate passes=1 retries=0 paint=1.132ms publish=1.433ms instances=11890 changed=11857 shrink labels=64 runs=331
+viva trace: w1 frame 104 reason=invalidate passes=1 retries=0 paint=1.207ms publish=1.580ms instances=11805 changed=11772 shrink labels=64 runs=332
+viva trace: w1 frame 105 reason=invalidate passes=1 retries=0 paint=2.047ms publish=1.598ms instances=11715 changed=11682 shrink labels=64 runs=329
+viva trace: w1 frame 106 reason=invalidate passes=1 retries=0 paint=1.239ms publish=1.585ms instances=11602 changed=11569 shrink labels=64 runs=330
+viva trace: w1 frame 107 reason=invalidate passes=1 retries=0 paint=1.179ms publish=0.571ms instances=11602 changed=0 labels=64 runs=330
+viva trace: w1 frame 108 reason=invalidate passes=1 retries=0 paint=1.375ms publish=2.000ms instances=11516 changed=11483 shrink labels=64 runs=328
+viva trace: w1 frame 109 reason=invalidate passes=1 retries=0 paint=1.512ms publish=1.585ms instances=11393 changed=11360 shrink labels=64 runs=329
+viva trace: w1 frame 110 reason=invalidate passes=1 retries=0 paint=1.179ms publish=1.574ms instances=11321 changed=11288 shrink labels=64 runs=328
+viva trace: w1 frame 111 reason=invalidate passes=1 retries=0 paint=1.133ms publish=1.510ms instances=11192 changed=11159 shrink labels=64 runs=329
+viva trace: w1 frame 112 reason=invalidate passes=1 retries=0 paint=1.122ms publish=1.485ms instances=11102 changed=11069 shrink labels=64 runs=329
+viva trace: w1 frame 113 reason=invalidate passes=1 retries=0 paint=2.136ms publish=0.637ms instances=11102 changed=0 labels=64 runs=329
+viva trace: w1 frame 114 reason=invalidate passes=1 retries=0 paint=1.157ms publish=1.620ms instances=10976 changed=10943 shrink labels=64 runs=328
+viva trace: w1 frame 115 reason=invalidate passes=1 retries=0 paint=1.130ms publish=1.469ms instances=10887 changed=10854 shrink labels=64 runs=330
+viva trace: w1 frame 116 reason=invalidate passes=1 retries=0 paint=1.108ms publish=1.454ms instances=10803 changed=10770 shrink labels=64 runs=328
+viva trace: w1 frame 117 reason=invalidate passes=1 retries=0 paint=1.671ms publish=1.476ms instances=10694 changed=10661 shrink labels=64 runs=330
+viva trace: w1 frame 118 reason=invalidate passes=1 retries=0 paint=1.124ms publish=1.437ms instances=10597 changed=10564 shrink labels=64 runs=328
+viva trace: w1 frame 119 reason=invalidate passes=1 retries=0 paint=1.267ms publish=0.603ms instances=10597 changed=0 labels=64 runs=328
+viva trace: w1 frame 120 reason=invalidate passes=1 retries=0 paint=1.292ms publish=1.745ms instances=10483 changed=10450 shrink labels=64 runs=329
+viva trace: w1 frame 121 reason=invalidate passes=1 retries=0 paint=1.742ms publish=1.629ms instances=10413 changed=10380 shrink labels=64 runs=328
+viva trace: w1 frame 122 reason=invalidate passes=1 retries=0 paint=1.258ms publish=1.609ms instances=10324 changed=10291 shrink labels=64 runs=329
+viva trace: w1 frame 123 reason=invalidate passes=1 retries=0 paint=1.274ms publish=1.632ms instances=10248 changed=10215 shrink labels=64 runs=329
+viva trace: w1 frame 124 reason=invalidate passes=1 retries=0 paint=1.246ms publish=1.587ms instances=10125 changed=10092 shrink labels=64 runs=328
+viva trace: w1 frame 125 reason=invalidate passes=1 retries=0 paint=2.352ms publish=0.718ms instances=10125 changed=0 labels=64 runs=328
+viva trace: w1 frame 126 reason=invalidate passes=1 retries=0 paint=1.244ms publish=1.657ms instances=10023 changed=9990 shrink labels=64 runs=330
+viva trace: w1 frame 127 reason=invalidate passes=1 retries=0 paint=1.407ms publish=1.797ms instances=9957 changed=9924 shrink labels=64 runs=328
+viva trace: w1 frame 128 reason=invalidate passes=1 retries=0 paint=1.210ms publish=1.685ms instances=9842 changed=9809 shrink labels=64 runs=330
+viva trace: w1 frame 129 reason=invalidate passes=1 retries=0 paint=1.858ms publish=1.711ms instances=9771 changed=9738 shrink labels=64 runs=328
+viva trace: w1 frame 130 reason=invalidate passes=1 retries=0 paint=1.239ms publish=1.497ms instances=9646 changed=9613 shrink labels=64 runs=330
+viva trace: w1 frame 131 reason=invalidate passes=1 retries=0 paint=1.161ms publish=0.555ms instances=9646 changed=0 labels=64 runs=330
+viva trace: w1 frame 132 reason=invalidate passes=1 retries=0 paint=1.233ms publish=1.824ms instances=9550 changed=9517 shrink labels=64 runs=328
+viva trace: w1 frame 133 reason=invalidate passes=1 retries=0 paint=1.304ms publish=1.500ms instances=9452 changed=9421 shrink labels=64 runs=329
+viva trace: w1 frame 134 reason=invalidate passes=1 retries=0 paint=1.155ms publish=1.492ms instances=9378 changed=9345 shrink labels=64 runs=328
+viva trace: w1 frame 135 reason=invalidate passes=1 retries=0 paint=1.192ms publish=1.445ms instances=9250 changed=9217 shrink labels=64 runs=329
+viva trace: w1 frame 136 reason=invalidate passes=1 retries=0 paint=1.124ms publish=1.435ms instances=9126 changed=9093 shrink labels=64 runs=330
+viva trace: w1 frame 137 reason=invalidate passes=1 retries=0 paint=1.574ms publish=0.476ms instances=9126 changed=0 labels=64 runs=330
+viva trace: w1 frame 138 reason=invalidate passes=1 retries=0 paint=1.022ms publish=1.361ms instances=9046 changed=9013 shrink labels=64 runs=328
+viva trace: w1 frame 139 reason=invalidate passes=1 retries=0 paint=0.994ms publish=1.238ms instances=8968 changed=8935 shrink labels=64 runs=330
+viva trace: w1 frame 140 reason=invalidate passes=1 retries=0 paint=0.944ms publish=1.230ms instances=8885 changed=8852 shrink labels=64 runs=328
+viva trace: w1 frame 141 reason=invalidate passes=1 retries=0 paint=1.563ms publish=1.410ms instances=8818 changed=8785 shrink labels=64 runs=330
+viva trace: w1 frame 142 reason=invalidate passes=1 retries=0 paint=1.094ms publish=1.369ms instances=8729 changed=8696 shrink labels=64 runs=328
+viva trace: w1 frame 143 reason=invalidate passes=1 retries=0 paint=1.138ms publish=0.526ms instances=8729 changed=0 labels=64 runs=328
+viva trace: w1 frame 144 reason=invalidate passes=1 retries=0 paint=1.295ms publish=1.720ms instances=8612 changed=8579 shrink labels=64 runs=329
+viva trace: w1 frame 145 reason=invalidate passes=1 retries=0 paint=1.485ms publish=1.340ms instances=8552 changed=8519 shrink labels=64 runs=328
+viva trace: w1 frame 146 reason=invalidate passes=1 retries=0 paint=1.250ms publish=1.556ms instances=8457 changed=8424 shrink labels=64 runs=329
+viva trace: w1 frame 147 reason=invalidate passes=1 retries=0 paint=1.221ms publish=1.503ms instances=8348 changed=8315 shrink labels=64 runs=329
+viva trace: w1 frame 148 reason=invalidate passes=1 retries=0 paint=1.224ms publish=1.516ms instances=8299 changed=8266 shrink labels=64 runs=328
+viva trace: w1 frame 149 reason=invalidate passes=1 retries=0 paint=1.559ms publish=0.609ms instances=8299 changed=0 labels=64 runs=328
+viva trace: w1 frame 150 reason=invalidate passes=1 retries=0 paint=1.234ms publish=1.768ms instances=8190 changed=8157 shrink labels=64 runs=330
+viva trace: w1 frame 151 reason=invalidate passes=1 retries=0 paint=1.461ms publish=1.608ms instances=8121 changed=8088 shrink labels=64 runs=328
+viva trace: w1 frame 152 reason=invalidate passes=1 retries=0 paint=1.434ms publish=1.711ms instances=8039 changed=8006 shrink labels=64 runs=330
+viva trace: w1 frame 153 reason=invalidate passes=1 retries=0 paint=1.849ms publish=1.834ms instances=7961 changed=7928 shrink labels=64 runs=328
+viva trace: w1 frame 154 reason=invalidate passes=1 retries=0 paint=1.885ms publish=2.243ms instances=7830 changed=7797 shrink labels=64 runs=330
+viva trace: w1 frame 155 reason=invalidate passes=1 retries=0 paint=1.458ms publish=0.683ms instances=7830 changed=0 labels=64 runs=330
+viva trace: w1 frame 156 reason=invalidate passes=1 retries=0 paint=1.516ms publish=1.830ms instances=7746 changed=7713 shrink labels=64 runs=328
+viva trace: w1 frame 157 reason=invalidate passes=1 retries=0 paint=1.351ms publish=2.189ms instances=7670 changed=7637 shrink labels=64 runs=329
+viva trace: w1 frame 158 reason=invalidate passes=1 retries=0 paint=1.500ms publish=1.468ms instances=7553 changed=7520 shrink labels=64 runs=329
+viva trace: w1 frame 159 reason=invalidate passes=1 retries=0 paint=1.168ms publish=1.422ms instances=7464 changed=7431 shrink labels=64 runs=329
+viva trace: w1 frame 160 reason=invalidate passes=1 retries=0 paint=1.148ms publish=1.456ms instances=7372 changed=7339 shrink labels=64 runs=330
+viva trace: w1 frame 161 reason=invalidate passes=1 retries=0 paint=1.443ms publish=0.472ms instances=7372 changed=0 labels=64 runs=330
+viva trace: w1 frame 162 reason=invalidate passes=1 retries=0 paint=0.976ms publish=1.182ms instances=7273 changed=7240 shrink labels=64 runs=328
+viva trace: w1 frame 163 reason=invalidate passes=1 retries=0 paint=0.929ms publish=1.147ms instances=7202 changed=7169 shrink labels=64 runs=330
+viva trace: w1 frame 164 reason=invalidate passes=1 retries=0 paint=0.939ms publish=1.324ms instances=7106 changed=7073 shrink labels=64 runs=328
+viva trace: w1 frame 165 reason=invalidate passes=1 retries=0 paint=1.330ms publish=1.378ms instances=7001 changed=6968 shrink labels=64 runs=330
+viva trace: w1 frame 166 reason=invalidate passes=1 retries=0 paint=1.071ms publish=1.284ms instances=6884 changed=6851 shrink labels=64 runs=328
+viva trace: w1 frame 167 reason=invalidate passes=1 retries=0 paint=0.991ms publish=0.427ms instances=6884 changed=0 labels=64 runs=328
+viva trace: w1 frame 168 reason=invalidate passes=1 retries=0 paint=0.909ms publish=1.123ms instances=6817 changed=6784 shrink labels=64 runs=329
+viva trace: w1 frame 169 reason=invalidate passes=1 retries=0 paint=1.483ms publish=1.345ms instances=6728 changed=6695 shrink labels=64 runs=328
+viva trace: w1 frame 170 reason=invalidate passes=1 retries=0 paint=0.908ms publish=1.094ms instances=6651 changed=6618 shrink labels=64 runs=329
+viva trace: w1 frame 171 reason=invalidate passes=1 retries=0 paint=0.914ms publish=1.058ms instances=6566 changed=6533 shrink labels=64 runs=329
+viva trace: w1 frame 172 reason=invalidate passes=1 retries=0 paint=0.858ms publish=0.914ms instances=6496 changed=6463 shrink labels=64 runs=328
+viva trace: w1 frame 173 reason=invalidate passes=1 retries=0 paint=1.350ms publish=0.501ms instances=6496 changed=0 labels=64 runs=328
+viva trace: w1 frame 174 reason=invalidate passes=1 retries=0 paint=0.751ms publish=0.979ms instances=6379 changed=6346 shrink labels=64 runs=330
+viva trace: w1 frame 175 reason=invalidate passes=1 retries=0 paint=0.870ms publish=1.026ms instances=6314 changed=6281 shrink labels=64 runs=328
+viva trace: w1 frame 176 reason=invalidate passes=1 retries=0 paint=0.855ms publish=1.007ms instances=6223 changed=6190 shrink labels=64 runs=330
+viva trace: w1 frame 177 reason=invalidate passes=1 retries=0 paint=1.413ms publish=1.027ms instances=6125 changed=6092 shrink labels=64 runs=328
+viva trace: w1 frame 178 reason=invalidate passes=1 retries=0 paint=0.857ms publish=1.001ms instances=6021 changed=5988 shrink labels=64 runs=329
+viva trace: w1 frame 179 reason=invalidate passes=1 retries=0 paint=0.931ms publish=0.387ms instances=6021 changed=0 labels=64 runs=329
+viva trace: w1 frame 180 reason=invalidate passes=1 retries=0 paint=0.838ms publish=0.975ms instances=5945 changed=5912 shrink labels=64 runs=328
+viva trace: w1 frame 181 reason=invalidate passes=1 retries=0 paint=1.552ms publish=1.147ms instances=5855 changed=5822 shrink labels=64 runs=329
+viva trace: w1 frame 182 reason=invalidate passes=1 retries=0 paint=0.952ms publish=0.956ms instances=5750 changed=5717 shrink labels=64 runs=329
+viva trace: w1 frame 183 reason=invalidate passes=1 retries=0 paint=0.838ms publish=0.980ms instances=5651 changed=5618 shrink labels=64 runs=328
+viva trace: w1 frame 184 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.671ms instances=26 changed=3 shrink labels=61 runs=330
+viva trace: w1 frame 185 reason=invalidate passes=1 retries=0 paint=0.377ms publish=0.107ms instances=26 changed=0 empty
+viva trace: w1 frame 186 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 187 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.118ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 188 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.123ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 189 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.169ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 190 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 191 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.076ms instances=26 changed=0 empty
+viva trace: w1 frame 192 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.139ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 193 reason=invalidate passes=1 retries=0 paint=0.437ms publish=0.137ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 194 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 195 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.106ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 196 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.100ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 197 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.122ms instances=26 changed=0 empty
+viva trace: w1 frame 198 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.118ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 199 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 200 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 201 reason=invalidate passes=1 retries=0 paint=0.382ms publish=0.195ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 202 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 203 reason=invalidate passes=1 retries=0 paint=0.255ms publish=0.096ms instances=26 changed=0 empty
+viva trace: w1 frame 204 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.131ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 205 reason=invalidate passes=1 retries=0 paint=0.336ms publish=0.170ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 206 reason=invalidate passes=1 retries=0 paint=0.335ms publish=0.143ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 207 reason=invalidate passes=1 retries=0 paint=0.301ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 208 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.135ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 209 reason=invalidate passes=1 retries=0 paint=0.333ms publish=0.105ms instances=26 changed=0 empty
+viva trace: w1 frame 210 reason=invalidate passes=1 retries=0 paint=0.573ms publish=0.152ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 211 reason=invalidate passes=1 retries=0 paint=0.325ms publish=0.138ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 212 reason=invalidate passes=1 retries=0 paint=0.148ms publish=0.064ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 213 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 214 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.068ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 215 reason=invalidate passes=1 retries=0 paint=0.331ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 216 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.067ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 217 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.067ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 218 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.068ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 219 reason=invalidate passes=1 retries=0 paint=0.298ms publish=0.135ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 220 reason=invalidate passes=1 retries=0 paint=0.307ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 221 reason=invalidate passes=1 retries=0 paint=0.345ms publish=0.107ms instances=26 changed=0 empty
+viva trace: w1 frame 222 reason=invalidate passes=1 retries=0 paint=0.314ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 223 reason=invalidate passes=1 retries=0 paint=0.307ms publish=0.165ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 224 reason=invalidate passes=1 retries=0 paint=0.191ms publish=0.070ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 225 reason=invalidate passes=1 retries=0 paint=0.353ms publish=0.158ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 226 reason=invalidate passes=1 retries=0 paint=0.494ms publish=0.141ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 227 reason=invalidate passes=1 retries=0 paint=0.241ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 228 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.066ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 229 reason=invalidate passes=1 retries=0 paint=0.525ms publish=0.504ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 230 reason=invalidate passes=1 retries=0 paint=0.169ms publish=0.074ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 231 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 232 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 233 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.106ms instances=26 changed=0 empty
+viva trace: w1 frame 234 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.101ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 235 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 236 reason=invalidate passes=1 retries=0 paint=0.295ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 237 reason=invalidate passes=1 retries=0 paint=0.300ms publish=0.132ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 238 reason=invalidate passes=1 retries=0 paint=0.285ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 239 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 240 reason=invalidate passes=1 retries=0 paint=0.288ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 241 reason=invalidate passes=1 retries=0 paint=0.346ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 242 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.118ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 243 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.100ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 244 reason=invalidate passes=1 retries=0 paint=0.292ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 245 reason=invalidate passes=1 retries=0 paint=0.588ms publish=0.186ms instances=26 changed=0 empty
+viva trace: w1 frame 246 reason=invalidate passes=1 retries=0 paint=0.562ms publish=0.170ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 247 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 248 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 249 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 250 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 251 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.076ms instances=26 changed=0 empty
+viva trace: w1 frame 252 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 253 reason=invalidate passes=1 retries=0 paint=0.316ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 254 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.099ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 255 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 256 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 257 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.091ms instances=26 changed=0 empty
+viva trace: w1 frame 258 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 259 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.153ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 260 reason=invalidate passes=1 retries=0 paint=0.301ms publish=0.159ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 261 reason=invalidate passes=1 retries=0 paint=0.440ms publish=0.159ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 262 reason=invalidate passes=1 retries=0 paint=0.293ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 263 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 264 reason=invalidate passes=1 retries=0 paint=0.331ms publish=0.172ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 265 reason=invalidate passes=1 retries=0 paint=0.533ms publish=0.270ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 266 reason=invalidate passes=1 retries=0 paint=0.295ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 267 reason=invalidate passes=1 retries=0 paint=0.304ms publish=0.162ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 268 reason=invalidate passes=1 retries=0 paint=0.301ms publish=0.164ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 269 reason=invalidate passes=1 retries=0 paint=0.388ms publish=0.116ms instances=26 changed=0 empty
+viva trace: w1 frame 270 reason=invalidate passes=1 retries=0 paint=0.411ms publish=0.207ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 271 reason=invalidate passes=1 retries=0 paint=0.406ms publish=0.146ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 272 reason=invalidate passes=1 retries=0 paint=0.393ms publish=0.161ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 273 reason=invalidate passes=1 retries=0 paint=0.447ms publish=0.262ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 274 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 275 reason=invalidate passes=1 retries=0 paint=0.377ms publish=0.117ms instances=26 changed=0 empty
+viva trace: w1 frame 276 reason=invalidate passes=1 retries=0 paint=0.251ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 277 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.365ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 278 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.130ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 279 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 280 reason=invalidate passes=1 retries=0 paint=0.255ms publish=0.138ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 281 reason=invalidate passes=1 retries=0 paint=0.285ms publish=0.094ms instances=26 changed=0 empty
+viva trace: w1 frame 282 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.142ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 283 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 284 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.131ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 285 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 286 reason=invalidate passes=1 retries=0 paint=0.239ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 287 reason=invalidate passes=1 retries=0 paint=0.287ms publish=0.088ms instances=26 changed=0 empty
+viva trace: w1 frame 288 reason=invalidate passes=1 retries=0 paint=0.177ms publish=0.091ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 289 reason=invalidate passes=1 retries=0 paint=0.342ms publish=0.090ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 290 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.094ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 291 reason=invalidate passes=1 retries=0 paint=0.176ms publish=0.093ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 292 reason=invalidate passes=1 retries=0 paint=0.192ms publish=0.099ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 293 reason=invalidate passes=1 retries=0 paint=0.200ms publish=0.197ms instances=26 changed=0 empty
+viva trace: w1 frame 294 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 295 reason=invalidate passes=1 retries=0 paint=0.200ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 296 reason=invalidate passes=1 retries=0 paint=0.196ms publish=0.109ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 297 reason=invalidate passes=1 retries=0 paint=0.377ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 298 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 299 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 300 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.127ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 301 reason=invalidate passes=1 retries=0 paint=0.380ms publish=0.148ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 302 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 303 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.114ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 304 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 305 reason=invalidate passes=1 retries=0 paint=0.444ms publish=0.090ms instances=26 changed=0 empty
+viva trace: w1 frame 306 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 307 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.124ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 308 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 309 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.127ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 310 reason=invalidate passes=1 retries=0 paint=0.209ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 311 reason=invalidate passes=1 retries=0 paint=0.195ms publish=0.073ms instances=26 changed=0 empty
+viva trace: w1 frame 312 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 313 reason=invalidate passes=1 retries=0 paint=0.201ms publish=0.218ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 314 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 315 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.119ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 316 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 317 reason=invalidate passes=1 retries=0 paint=0.384ms publish=0.113ms instances=26 changed=0 empty
+viva trace: w1 frame 318 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 319 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.136ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 320 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 321 reason=invalidate passes=1 retries=0 paint=0.238ms publish=0.129ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 322 reason=invalidate passes=1 retries=0 paint=0.844ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 323 reason=invalidate passes=1 retries=0 paint=0.466ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 324 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.098ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 325 reason=invalidate passes=1 retries=0 paint=0.396ms publish=0.153ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 326 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 327 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.123ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 328 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 329 reason=invalidate passes=1 retries=0 paint=0.452ms publish=0.234ms instances=26 changed=0 empty
+viva trace: w1 frame 330 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 331 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 332 reason=invalidate passes=1 retries=0 paint=0.201ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 333 reason=invalidate passes=1 retries=0 paint=0.326ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 334 reason=invalidate passes=1 retries=0 paint=0.340ms publish=0.232ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 335 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.069ms instances=26 changed=0 empty
+viva trace: w1 frame 336 reason=invalidate passes=1 retries=0 paint=0.192ms publish=0.110ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 337 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.172ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 338 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 339 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 340 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.129ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 341 reason=invalidate passes=1 retries=0 paint=0.389ms publish=0.103ms instances=26 changed=0 empty
+viva trace: w1 frame 342 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.143ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 343 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 344 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 345 reason=invalidate passes=1 retries=0 paint=0.324ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 346 reason=invalidate passes=1 retries=0 paint=0.182ms publish=0.103ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 347 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.070ms instances=26 changed=0 empty
+viva trace: w1 frame 348 reason=invalidate passes=1 retries=0 paint=0.200ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 349 reason=invalidate passes=1 retries=0 paint=0.362ms publish=0.124ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 350 reason=invalidate passes=1 retries=0 paint=0.190ms publish=0.104ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 351 reason=invalidate passes=1 retries=0 paint=0.185ms publish=0.099ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 352 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 353 reason=invalidate passes=1 retries=0 paint=0.383ms publish=0.103ms instances=26 changed=0 empty
+viva trace: w1 frame 354 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 355 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.119ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 356 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 357 reason=invalidate passes=1 retries=0 paint=0.344ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 358 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 359 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.086ms instances=26 changed=0 empty
+viva trace: w1 frame 360 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.130ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 361 reason=invalidate passes=1 retries=0 paint=0.361ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 362 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 363 reason=invalidate passes=1 retries=0 paint=0.267ms publish=0.139ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 364 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 365 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.091ms instances=26 changed=0 empty
+viva trace: w1 frame 366 reason=invalidate passes=1 retries=0 paint=0.307ms publish=0.132ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 367 reason=invalidate passes=1 retries=0 paint=0.332ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 368 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.090ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 369 reason=invalidate passes=1 retries=0 paint=0.499ms publish=0.204ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 370 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.101ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 371 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.070ms instances=26 changed=0 empty
+viva trace: w1 frame 372 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.110ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 373 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 374 reason=invalidate passes=1 retries=0 paint=0.253ms publish=0.120ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 375 reason=invalidate passes=1 retries=0 paint=0.264ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 376 reason=invalidate passes=1 retries=0 paint=0.288ms publish=0.132ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 377 reason=invalidate passes=1 retries=0 paint=0.371ms publish=0.129ms instances=26 changed=0 empty
+viva trace: w1 frame 378 reason=invalidate passes=1 retries=0 paint=0.301ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 379 reason=invalidate passes=1 retries=0 paint=0.326ms publish=0.149ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 380 reason=invalidate passes=1 retries=0 paint=0.338ms publish=0.154ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 381 reason=invalidate passes=1 retries=0 paint=0.396ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 382 reason=invalidate passes=1 retries=0 paint=0.328ms publish=0.174ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 383 reason=invalidate passes=1 retries=0 paint=0.350ms publish=0.170ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 384 reason=invalidate passes=1 retries=0 paint=0.346ms publish=0.112ms instances=26 changed=0 empty
+viva trace: w1 frame 385 reason=invalidate passes=1 retries=0 paint=0.382ms publish=0.354ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 386 reason=invalidate passes=1 retries=0 paint=0.629ms publish=0.227ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 387 reason=invalidate passes=1 retries=0 paint=0.433ms publish=0.162ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 388 reason=invalidate passes=1 retries=0 paint=0.362ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 389 reason=invalidate passes=1 retries=0 paint=0.475ms publish=0.167ms instances=26 changed=0 empty
+viva trace: w1 frame 390 reason=invalidate passes=1 retries=0 paint=0.566ms publish=0.153ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 391 reason=invalidate passes=1 retries=0 paint=0.330ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 392 reason=invalidate passes=1 retries=0 paint=0.338ms publish=0.118ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 393 reason=invalidate passes=1 retries=0 paint=0.456ms publish=0.232ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 394 reason=invalidate passes=1 retries=0 paint=0.271ms publish=0.123ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 395 reason=invalidate passes=1 retries=0 paint=0.352ms publish=0.096ms instances=26 changed=0 empty
+viva trace: w1 frame 396 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 397 reason=invalidate passes=1 retries=0 paint=0.533ms publish=0.172ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 398 reason=invalidate passes=1 retries=0 paint=0.295ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 399 reason=invalidate passes=1 retries=0 paint=0.350ms publish=0.140ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 400 reason=invalidate passes=1 retries=0 paint=0.300ms publish=0.144ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 401 reason=invalidate passes=1 retries=0 paint=0.463ms publish=0.120ms instances=26 changed=0 empty
+viva trace: w1 frame 402 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.141ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 403 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.126ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 404 reason=invalidate passes=1 retries=0 paint=0.255ms publish=0.114ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 405 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 406 reason=invalidate passes=1 retries=0 paint=0.259ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 407 reason=invalidate passes=1 retries=0 paint=0.255ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 408 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.131ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 409 reason=invalidate passes=1 retries=0 paint=0.583ms publish=0.209ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 410 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.120ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 411 reason=invalidate passes=1 retries=0 paint=0.326ms publish=0.165ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 412 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 413 reason=invalidate passes=1 retries=0 paint=0.329ms publish=0.120ms instances=26 changed=0 empty
+viva trace: w1 frame 414 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 415 reason=invalidate passes=1 retries=0 paint=0.259ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 416 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 417 reason=invalidate passes=1 retries=0 paint=0.488ms publish=0.215ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 418 reason=invalidate passes=1 retries=0 paint=0.786ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 419 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 420 reason=invalidate passes=1 retries=0 paint=0.259ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 421 reason=invalidate passes=1 retries=0 paint=0.392ms publish=0.168ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 422 reason=invalidate passes=1 retries=0 paint=0.302ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 423 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 424 reason=invalidate passes=1 retries=0 paint=0.321ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 425 reason=invalidate passes=1 retries=0 paint=0.534ms publish=0.174ms instances=26 changed=0 empty
+viva trace: w1 frame 426 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 427 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.099ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 428 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.107ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 429 reason=invalidate passes=1 retries=0 paint=0.396ms publish=0.237ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 430 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 431 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.083ms instances=26 changed=0 empty
+viva trace: w1 frame 432 reason=invalidate passes=1 retries=0 paint=0.298ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 433 reason=invalidate passes=1 retries=0 paint=0.297ms publish=0.131ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 434 reason=invalidate passes=1 retries=0 paint=0.281ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 435 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 436 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.120ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 437 reason=invalidate passes=1 retries=0 paint=0.360ms publish=0.113ms instances=26 changed=0 empty
+viva trace: w1 frame 438 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 439 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 440 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 441 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 442 reason=invalidate passes=1 retries=0 paint=0.285ms publish=0.136ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 443 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.083ms instances=26 changed=0 empty
+viva trace: w1 frame 444 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.130ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 445 reason=invalidate passes=1 retries=0 paint=0.381ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 446 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 447 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 448 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 449 reason=invalidate passes=1 retries=0 paint=0.359ms publish=0.122ms instances=26 changed=0 empty
+viva trace: w1 frame 450 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.099ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 451 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 452 reason=invalidate passes=1 retries=0 paint=0.265ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 453 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 454 reason=invalidate passes=1 retries=0 paint=0.271ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 455 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 456 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.109ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 457 reason=invalidate passes=1 retries=0 paint=0.343ms publish=0.234ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 458 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 459 reason=invalidate passes=1 retries=0 paint=0.261ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 460 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 461 reason=invalidate passes=1 retries=0 paint=0.698ms publish=0.135ms instances=26 changed=0 empty
+viva trace: w1 frame 462 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 463 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.119ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 464 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.121ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 465 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 466 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 467 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 468 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 469 reason=invalidate passes=1 retries=0 paint=0.308ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 470 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 471 reason=invalidate passes=1 retries=0 paint=0.293ms publish=0.164ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 472 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 473 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.091ms instances=26 changed=0 empty
+viva trace: w1 frame 474 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 475 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 476 reason=invalidate passes=1 retries=0 paint=0.251ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 477 reason=invalidate passes=1 retries=0 paint=0.393ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 478 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 479 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.091ms instances=26 changed=0 empty
+viva trace: w1 frame 480 reason=invalidate passes=1 retries=0 paint=0.261ms publish=0.140ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 481 reason=invalidate passes=1 retries=0 paint=0.364ms publish=0.153ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 482 reason=invalidate passes=1 retries=0 paint=0.269ms publish=0.137ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 483 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.120ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 484 reason=invalidate passes=1 retries=0 paint=0.180ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 485 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.101ms instances=26 changed=0 empty
+viva trace: w1 frame 486 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 487 reason=invalidate passes=1 retries=0 paint=0.209ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 488 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 489 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.214ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 490 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.137ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 491 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.094ms instances=26 changed=0 empty
+viva trace: w1 frame 492 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.164ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 493 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.161ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 494 reason=invalidate passes=1 retries=0 paint=0.399ms publish=0.174ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 495 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 496 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.156ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 497 reason=invalidate passes=1 retries=0 paint=0.359ms publish=0.098ms instances=26 changed=0 empty
+viva trace: w1 frame 498 reason=invalidate passes=1 retries=0 paint=0.279ms publish=0.114ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 499 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 500 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 501 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 502 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.135ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 503 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.115ms instances=26 changed=0 empty
+viva trace: w1 frame 504 reason=invalidate passes=1 retries=0 paint=0.374ms publish=0.162ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 505 reason=invalidate passes=1 retries=0 paint=0.701ms publish=1.944ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 506 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 507 reason=invalidate passes=1 retries=0 paint=0.303ms publish=0.145ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 508 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.137ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 509 reason=invalidate passes=1 retries=0 paint=0.449ms publish=0.115ms instances=26 changed=0 empty
+viva trace: w1 frame 510 reason=invalidate passes=1 retries=0 paint=0.325ms publish=0.166ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 511 reason=invalidate passes=1 retries=0 paint=0.325ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 512 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.151ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 513 reason=invalidate passes=1 retries=0 paint=0.363ms publish=0.201ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 514 reason=invalidate passes=1 retries=0 paint=0.876ms publish=0.185ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 515 reason=invalidate passes=1 retries=0 paint=0.339ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 516 reason=invalidate passes=1 retries=0 paint=0.319ms publish=0.141ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 517 reason=invalidate passes=1 retries=0 paint=0.518ms publish=0.178ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 518 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 519 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.124ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 520 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.126ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 521 reason=invalidate passes=1 retries=0 paint=0.404ms publish=0.124ms instances=26 changed=0 empty
+viva trace: w1 frame 522 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 523 reason=invalidate passes=1 retries=0 paint=0.253ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 524 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 525 reason=invalidate passes=1 retries=0 paint=0.278ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 526 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 527 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.081ms instances=26 changed=0 empty
+viva trace: w1 frame 528 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 529 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 530 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 531 reason=invalidate passes=1 retries=0 paint=0.195ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 532 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.114ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 533 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.088ms instances=26 changed=0 empty
+viva trace: w1 frame 534 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 535 reason=invalidate passes=1 retries=0 paint=0.201ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 536 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 537 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.217ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 538 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 539 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 540 reason=invalidate passes=1 retries=0 paint=0.202ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 541 reason=invalidate passes=1 retries=0 paint=0.720ms publish=0.193ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 542 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.102ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 543 reason=invalidate passes=1 retries=0 paint=0.201ms publish=0.125ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 544 reason=invalidate passes=1 retries=0 paint=0.185ms publish=0.098ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 545 reason=invalidate passes=1 retries=0 paint=0.360ms publish=0.215ms instances=26 changed=0 empty
+viva trace: w1 frame 546 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.100ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 547 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 548 reason=invalidate passes=1 retries=0 paint=0.209ms publish=0.110ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 549 reason=invalidate passes=1 retries=0 paint=0.426ms publish=0.201ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 550 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 551 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 552 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.120ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 553 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.132ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 554 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.129ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 555 reason=invalidate passes=1 retries=0 paint=0.241ms publish=0.131ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 556 reason=invalidate passes=1 retries=0 paint=0.253ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 557 reason=invalidate passes=1 retries=0 paint=0.369ms publish=0.162ms instances=26 changed=0 empty
+viva trace: w1 frame 558 reason=invalidate passes=1 retries=0 paint=0.304ms publish=0.139ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 559 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 560 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 561 reason=invalidate passes=1 retries=0 paint=0.403ms publish=0.144ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 562 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.137ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 563 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.083ms instances=26 changed=0 empty
+viva trace: w1 frame 564 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 565 reason=invalidate passes=1 retries=0 paint=0.278ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 566 reason=invalidate passes=1 retries=0 paint=0.192ms publish=0.098ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 567 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 568 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.121ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 569 reason=invalidate passes=1 retries=0 paint=0.408ms publish=0.127ms instances=26 changed=0 empty
+viva trace: w1 frame 570 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.124ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 571 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.144ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 572 reason=invalidate passes=1 retries=0 paint=0.238ms publish=0.130ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 573 reason=invalidate passes=1 retries=0 paint=0.283ms publish=0.157ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 574 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.121ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 575 reason=invalidate passes=1 retries=0 paint=0.193ms publish=0.070ms instances=26 changed=0 empty
+viva trace: w1 frame 576 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 577 reason=invalidate passes=1 retries=0 paint=0.335ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 578 reason=invalidate passes=1 retries=0 paint=0.188ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 579 reason=invalidate passes=1 retries=0 paint=0.191ms publish=0.108ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 580 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 581 reason=invalidate passes=1 retries=0 paint=0.352ms publish=0.195ms instances=26 changed=0 empty
+viva trace: w1 frame 582 reason=invalidate passes=1 retries=0 paint=0.276ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 583 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.131ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 584 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 585 reason=invalidate passes=1 retries=0 paint=0.413ms publish=0.132ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 586 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.121ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 587 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 588 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 589 reason=invalidate passes=1 retries=0 paint=0.349ms publish=0.152ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 590 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 591 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 592 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 593 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.101ms instances=26 changed=0 empty
+viva trace: w1 frame 594 reason=invalidate passes=1 retries=0 paint=0.247ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 595 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 596 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.109ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 597 reason=invalidate passes=1 retries=0 paint=0.353ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 598 reason=invalidate passes=1 retries=0 paint=0.239ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 599 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.072ms instances=26 changed=0 empty
+viva trace: w1 frame 600 reason=invalidate passes=1 retries=0 paint=0.183ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 601 reason=invalidate passes=1 retries=0 paint=0.339ms publish=0.179ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 602 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.102ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 603 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 604 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 605 reason=invalidate passes=1 retries=0 paint=0.554ms publish=0.173ms instances=26 changed=0 empty
+viva trace: w1 frame 606 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 607 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 608 reason=invalidate passes=1 retries=0 paint=0.262ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 609 reason=invalidate passes=1 retries=0 paint=0.308ms publish=0.163ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 610 reason=invalidate passes=1 retries=0 paint=0.472ms publish=0.145ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 611 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 612 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.143ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 613 reason=invalidate passes=1 retries=0 paint=0.597ms publish=0.196ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 614 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.138ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 615 reason=invalidate passes=1 retries=0 paint=0.271ms publish=0.141ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 616 reason=invalidate passes=1 retries=0 paint=0.278ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 617 reason=invalidate passes=1 retries=0 paint=0.445ms publish=0.154ms instances=26 changed=0 empty
+viva trace: w1 frame 618 reason=invalidate passes=1 retries=0 paint=0.323ms publish=0.179ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 619 reason=invalidate passes=1 retries=0 paint=0.310ms publish=0.165ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 620 reason=invalidate passes=1 retries=0 paint=0.332ms publish=0.164ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 621 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.180ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 622 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 623 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.096ms instances=26 changed=0 empty
+viva trace: w1 frame 624 reason=invalidate passes=1 retries=0 paint=0.294ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 625 reason=invalidate passes=1 retries=0 paint=0.372ms publish=0.256ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 626 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.155ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 627 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.155ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 628 reason=invalidate passes=1 retries=0 paint=0.405ms publish=0.141ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 629 reason=invalidate passes=1 retries=0 paint=0.712ms publish=0.172ms instances=26 changed=0 empty
+viva trace: w1 frame 630 reason=invalidate passes=1 retries=0 paint=0.298ms publish=0.155ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 631 reason=invalidate passes=1 retries=0 paint=0.303ms publish=0.160ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 632 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.161ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 633 reason=invalidate passes=1 retries=0 paint=0.392ms publish=0.163ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 634 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 635 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.081ms instances=26 changed=0 empty
+viva trace: w1 frame 636 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 637 reason=invalidate passes=1 retries=0 paint=0.345ms publish=0.241ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 638 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 639 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 640 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 641 reason=invalidate passes=1 retries=0 paint=0.281ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 642 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 643 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 644 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 645 reason=invalidate passes=1 retries=0 paint=0.411ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 646 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 647 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.089ms instances=26 changed=0 empty
+viva trace: w1 frame 648 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 649 reason=invalidate passes=1 retries=0 paint=0.373ms publish=0.166ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 650 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 651 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 652 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 653 reason=invalidate passes=1 retries=0 paint=0.351ms publish=0.142ms instances=26 changed=0 empty
+viva trace: w1 frame 654 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 655 reason=invalidate passes=1 retries=0 paint=0.247ms publish=0.128ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 656 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.099ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 657 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.160ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 658 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.119ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 659 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 660 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 661 reason=invalidate passes=1 retries=0 paint=0.336ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 662 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 663 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 664 reason=invalidate passes=1 retries=0 paint=0.194ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 665 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.087ms instances=26 changed=0 empty
+viva trace: w1 frame 666 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 667 reason=invalidate passes=1 retries=0 paint=0.285ms publish=0.110ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 668 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 669 reason=invalidate passes=1 retries=0 paint=0.423ms publish=0.171ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 670 reason=invalidate passes=1 retries=0 paint=0.267ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 671 reason=invalidate passes=1 retries=0 paint=0.281ms publish=0.104ms instances=26 changed=0 empty
+viva trace: w1 frame 672 reason=invalidate passes=1 retries=0 paint=0.269ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 673 reason=invalidate passes=1 retries=0 paint=0.390ms publish=0.197ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 674 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 675 reason=invalidate passes=1 retries=0 paint=0.271ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 676 reason=invalidate passes=1 retries=0 paint=0.253ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 677 reason=invalidate passes=1 retries=0 paint=0.290ms publish=0.090ms instances=26 changed=0 empty
+viva trace: w1 frame 678 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 679 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.097ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 680 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 681 reason=invalidate passes=1 retries=0 paint=0.372ms publish=0.267ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 682 reason=invalidate passes=1 retries=0 paint=0.262ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 683 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 684 reason=invalidate passes=1 retries=0 paint=0.297ms publish=0.129ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 685 reason=invalidate passes=1 retries=0 paint=0.432ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 686 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 687 reason=invalidate passes=1 retries=0 paint=0.247ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 688 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 689 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.081ms instances=26 changed=0 empty
+viva trace: w1 frame 690 reason=invalidate passes=1 retries=0 paint=0.330ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 691 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 692 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 693 reason=invalidate passes=1 retries=0 paint=0.356ms publish=0.185ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 694 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 695 reason=invalidate passes=1 retries=0 paint=0.279ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 696 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 697 reason=invalidate passes=1 retries=0 paint=0.362ms publish=0.157ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 698 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 699 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 700 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 701 reason=invalidate passes=1 retries=0 paint=0.488ms publish=0.162ms instances=26 changed=0 empty
+viva trace: w1 frame 702 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.119ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 703 reason=invalidate passes=1 retries=0 paint=0.329ms publish=0.119ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 704 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 705 reason=invalidate passes=1 retries=0 paint=1.833ms publish=0.156ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 706 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 707 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.077ms instances=26 changed=0 empty
+viva trace: w1 frame 708 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.128ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 709 reason=invalidate passes=1 retries=0 paint=1.185ms publish=0.249ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 710 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 711 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 712 reason=invalidate passes=1 retries=0 paint=0.264ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 713 reason=invalidate passes=1 retries=0 paint=0.407ms publish=0.218ms instances=26 changed=0 empty
+viva trace: w1 frame 714 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.102ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 715 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 716 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 717 reason=invalidate passes=1 retries=0 paint=0.668ms publish=0.222ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 718 reason=invalidate passes=1 retries=0 paint=0.251ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 719 reason=invalidate passes=1 retries=0 paint=0.255ms publish=0.105ms instances=26 changed=0 empty
+viva trace: w1 frame 720 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 721 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.129ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 722 reason=invalidate passes=1 retries=0 paint=0.303ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 723 reason=invalidate passes=1 retries=0 paint=0.278ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 724 reason=invalidate passes=1 retries=0 paint=0.285ms publish=0.131ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 725 reason=invalidate passes=1 retries=0 paint=0.495ms publish=0.109ms instances=26 changed=0 empty
+viva trace: w1 frame 726 reason=invalidate passes=1 retries=0 paint=0.278ms publish=0.142ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 727 reason=invalidate passes=1 retries=0 paint=0.300ms publish=0.135ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 728 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 729 reason=invalidate passes=1 retries=0 paint=0.366ms publish=0.202ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 730 reason=invalidate passes=1 retries=0 paint=0.380ms publish=0.145ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 731 reason=invalidate passes=1 retries=0 paint=0.370ms publish=0.120ms instances=26 changed=0 empty
+viva trace: w1 frame 732 reason=invalidate passes=1 retries=0 paint=0.299ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 733 reason=invalidate passes=1 retries=0 paint=0.383ms publish=0.161ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 734 reason=invalidate passes=1 retries=0 paint=0.247ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 735 reason=invalidate passes=1 retries=0 paint=0.301ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 736 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.119ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 737 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 738 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 739 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 740 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.127ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 741 reason=invalidate passes=1 retries=0 paint=0.449ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 742 reason=invalidate passes=1 retries=0 paint=0.323ms publish=0.160ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 743 reason=invalidate passes=1 retries=0 paint=0.312ms publish=0.110ms instances=26 changed=0 empty
+viva trace: w1 frame 744 reason=invalidate passes=1 retries=0 paint=0.401ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 745 reason=invalidate passes=1 retries=0 paint=0.639ms publish=0.158ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 746 reason=invalidate passes=1 retries=0 paint=0.368ms publish=0.193ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 747 reason=invalidate passes=1 retries=0 paint=0.444ms publish=0.152ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 748 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.154ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 749 reason=invalidate passes=1 retries=0 paint=0.629ms publish=0.236ms instances=26 changed=0 empty
+viva trace: w1 frame 750 reason=invalidate passes=1 retries=0 paint=0.358ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 751 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.142ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 752 reason=invalidate passes=1 retries=0 paint=0.295ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 753 reason=invalidate passes=1 retries=0 paint=0.315ms publish=0.140ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 754 reason=invalidate passes=1 retries=0 paint=0.485ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 755 reason=invalidate passes=1 retries=0 paint=0.315ms publish=0.102ms instances=26 changed=0 empty
+viva trace: w1 frame 756 reason=invalidate passes=1 retries=0 paint=0.300ms publish=0.141ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 757 reason=invalidate passes=1 retries=0 paint=0.619ms publish=0.279ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 758 reason=invalidate passes=1 retries=0 paint=0.281ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 759 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 760 reason=invalidate passes=1 retries=0 paint=0.325ms publish=0.171ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 761 reason=invalidate passes=1 retries=0 paint=0.481ms publish=0.136ms instances=26 changed=0 empty
+viva trace: w1 frame 762 reason=invalidate passes=1 retries=0 paint=0.318ms publish=0.120ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 763 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 764 reason=invalidate passes=1 retries=0 paint=0.279ms publish=0.142ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 765 reason=invalidate passes=1 retries=0 paint=0.417ms publish=0.142ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 766 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 767 reason=invalidate passes=1 retries=0 paint=0.308ms publish=0.103ms instances=26 changed=0 empty
+viva trace: w1 frame 768 reason=invalidate passes=1 retries=0 paint=0.282ms publish=0.138ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 769 reason=invalidate passes=1 retries=0 paint=0.316ms publish=0.140ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 770 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 771 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 772 reason=invalidate passes=1 retries=0 paint=0.197ms publish=0.104ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 773 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.076ms instances=26 changed=0 empty
+viva trace: w1 frame 774 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 775 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.124ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 776 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 777 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.146ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 778 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.121ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 779 reason=invalidate passes=1 retries=0 paint=0.313ms publish=0.095ms instances=26 changed=0 empty
+viva trace: w1 frame 780 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.120ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 781 reason=invalidate passes=1 retries=0 paint=0.405ms publish=0.147ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 782 reason=invalidate passes=1 retries=0 paint=0.391ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 783 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 784 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 785 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.077ms instances=26 changed=0 empty
+viva trace: w1 frame 786 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 787 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 788 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 789 reason=invalidate passes=1 retries=0 paint=0.353ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 790 reason=invalidate passes=1 retries=0 paint=0.332ms publish=0.138ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 791 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 792 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.090ms instances=26 changed=0 empty
+viva trace: w1 frame 793 reason=invalidate passes=1 retries=0 paint=0.446ms publish=0.139ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 794 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 795 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 796 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.108ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 797 reason=invalidate passes=1 retries=0 paint=0.310ms publish=0.097ms instances=26 changed=0 empty
+viva trace: w1 frame 798 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 799 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.175ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 800 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.129ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 801 reason=invalidate passes=1 retries=0 paint=1.201ms publish=0.229ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 802 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.128ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 803 reason=invalidate passes=1 retries=0 paint=0.331ms publish=0.094ms instances=26 changed=0 empty
+viva trace: w1 frame 804 reason=invalidate passes=1 retries=0 paint=0.269ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 805 reason=invalidate passes=1 retries=0 paint=0.347ms publish=0.239ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 806 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 807 reason=invalidate passes=1 retries=0 paint=0.264ms publish=0.109ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 808 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 809 reason=invalidate passes=1 retries=0 paint=0.422ms publish=0.170ms instances=26 changed=0 empty
+viva trace: w1 frame 810 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 811 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 812 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.118ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 813 reason=invalidate passes=1 retries=0 paint=0.287ms publish=0.169ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 814 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 815 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.094ms instances=26 changed=0 empty
+viva trace: w1 frame 816 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 817 reason=invalidate passes=1 retries=0 paint=0.290ms publish=0.169ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 818 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.117ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 819 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.150ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 820 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.136ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 821 reason=invalidate passes=1 retries=0 paint=0.501ms publish=0.171ms instances=26 changed=0 empty
+viva trace: w1 frame 822 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 823 reason=invalidate passes=1 retries=0 paint=0.238ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 824 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 825 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 826 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.121ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 827 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.091ms instances=26 changed=0 empty
+viva trace: w1 frame 828 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 829 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 830 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.100ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 831 reason=invalidate passes=1 retries=0 paint=0.190ms publish=0.098ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 832 reason=invalidate passes=1 retries=0 paint=0.177ms publish=0.096ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 833 reason=invalidate passes=1 retries=0 paint=0.299ms publish=0.109ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 834 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 835 reason=invalidate passes=1 retries=0 paint=0.200ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 836 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.109ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 837 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 838 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 839 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 840 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 841 reason=invalidate passes=1 retries=0 paint=0.567ms publish=0.277ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 842 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 843 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 844 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 845 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.081ms instances=26 changed=0 empty
+viva trace: w1 frame 846 reason=invalidate passes=1 retries=0 paint=0.198ms publish=0.102ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 847 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.142ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 848 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 849 reason=invalidate passes=1 retries=0 paint=0.240ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 850 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 851 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 852 reason=invalidate passes=1 retries=0 paint=0.177ms publish=0.100ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 853 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.167ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 854 reason=invalidate passes=1 retries=0 paint=0.198ms publish=0.098ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 855 reason=invalidate passes=1 retries=0 paint=0.205ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 856 reason=invalidate passes=1 retries=0 paint=0.198ms publish=0.107ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 857 reason=invalidate passes=1 retries=0 paint=0.489ms publish=0.142ms instances=26 changed=0 empty
+viva trace: w1 frame 858 reason=invalidate passes=1 retries=0 paint=0.281ms publish=0.145ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 859 reason=invalidate passes=1 retries=0 paint=0.292ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 860 reason=invalidate passes=1 retries=0 paint=0.294ms publish=0.161ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 861 reason=invalidate passes=1 retries=0 paint=0.409ms publish=0.167ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 862 reason=invalidate passes=1 retries=0 paint=0.506ms publish=0.198ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 863 reason=invalidate passes=1 retries=0 paint=0.306ms publish=0.110ms instances=26 changed=0 empty
+viva trace: w1 frame 864 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.136ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 865 reason=invalidate passes=1 retries=0 paint=0.515ms publish=0.155ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 866 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.144ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 867 reason=invalidate passes=1 retries=0 paint=0.284ms publish=0.139ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 868 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.130ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 869 reason=invalidate passes=1 retries=0 paint=0.405ms publish=0.149ms instances=26 changed=0 empty
+viva trace: w1 frame 870 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 871 reason=invalidate passes=1 retries=0 paint=0.283ms publish=0.159ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 872 reason=invalidate passes=1 retries=0 paint=0.280ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 873 reason=invalidate passes=1 retries=0 paint=0.551ms publish=0.165ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 874 reason=invalidate passes=1 retries=0 paint=0.262ms publish=0.128ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 875 reason=invalidate passes=1 retries=0 paint=0.253ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 876 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 877 reason=invalidate passes=1 retries=0 paint=0.455ms publish=0.191ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 878 reason=invalidate passes=1 retries=0 paint=0.265ms publish=0.119ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 879 reason=invalidate passes=1 retries=0 paint=0.238ms publish=0.123ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 880 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 881 reason=invalidate passes=1 retries=0 paint=0.261ms publish=0.121ms instances=26 changed=0 empty
+viva trace: w1 frame 882 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 883 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.160ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 884 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.130ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 885 reason=invalidate passes=1 retries=0 paint=0.342ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 886 reason=invalidate passes=1 retries=0 paint=0.231ms publish=0.118ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 887 reason=invalidate passes=1 retries=0 paint=0.195ms publish=0.068ms instances=26 changed=0 empty
+viva trace: w1 frame 888 reason=invalidate passes=1 retries=0 paint=0.191ms publish=0.100ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 889 reason=invalidate passes=1 retries=0 paint=0.274ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 890 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 891 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.120ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 892 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 893 reason=invalidate passes=1 retries=0 paint=0.287ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 894 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 895 reason=invalidate passes=1 retries=0 paint=0.196ms publish=0.109ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 896 reason=invalidate passes=1 retries=0 paint=0.196ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 897 reason=invalidate passes=1 retries=0 paint=0.618ms publish=1.643ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 898 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.120ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 899 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.076ms instances=26 changed=0 empty
+viva trace: w1 frame 900 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.118ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 901 reason=invalidate passes=1 retries=0 paint=0.276ms publish=0.136ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 902 reason=invalidate passes=1 retries=0 paint=0.204ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 903 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 904 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 905 reason=invalidate passes=1 retries=0 paint=0.238ms publish=0.128ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 906 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.079ms instances=26 changed=0 empty
+viva trace: w1 frame 907 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 908 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 909 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.097ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 910 reason=invalidate passes=1 retries=0 paint=0.197ms publish=0.102ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 911 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.067ms instances=26 changed=0 empty
+viva trace: w1 frame 912 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 913 reason=invalidate passes=1 retries=0 paint=0.380ms publish=0.163ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 914 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 915 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.119ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 916 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 917 reason=invalidate passes=1 retries=0 paint=0.436ms publish=0.104ms instances=26 changed=0 empty
+viva trace: w1 frame 918 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 919 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 920 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 921 reason=invalidate passes=1 retries=0 paint=0.276ms publish=0.146ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 922 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.100ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 923 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.067ms instances=26 changed=0 empty
+viva trace: w1 frame 924 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.119ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 925 reason=invalidate passes=1 retries=0 paint=0.380ms publish=0.197ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 926 reason=invalidate passes=1 retries=0 paint=0.201ms publish=0.100ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 927 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.120ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 928 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.118ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 929 reason=invalidate passes=1 retries=0 paint=0.307ms publish=0.128ms instances=26 changed=0 empty
+viva trace: w1 frame 930 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.121ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 931 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 932 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.117ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 933 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 934 reason=invalidate passes=1 retries=0 paint=0.221ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 935 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 936 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.119ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 937 reason=invalidate passes=1 retries=0 paint=0.310ms publish=0.149ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 938 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 939 reason=invalidate passes=1 retries=0 paint=0.215ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 940 reason=invalidate passes=1 retries=0 paint=0.209ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 941 reason=invalidate passes=1 retries=0 paint=0.754ms publish=0.116ms instances=26 changed=0 empty
+viva trace: w1 frame 942 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 943 reason=invalidate passes=1 retries=0 paint=0.287ms publish=0.163ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 944 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.104ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 945 reason=invalidate passes=1 retries=0 paint=0.329ms publish=0.158ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 946 reason=invalidate passes=1 retries=0 paint=0.317ms publish=0.175ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 947 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 948 reason=invalidate passes=1 retries=0 paint=0.198ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 949 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.138ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 950 reason=invalidate passes=1 retries=0 paint=0.198ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 951 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 952 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 953 reason=invalidate passes=1 retries=0 paint=0.391ms publish=0.175ms instances=26 changed=0 empty
+viva trace: w1 frame 954 reason=invalidate passes=1 retries=0 paint=0.296ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 955 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 956 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 957 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 958 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.131ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 959 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.093ms instances=26 changed=0 empty
+viva trace: w1 frame 960 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 961 reason=invalidate passes=1 retries=0 paint=0.318ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 962 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 963 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 964 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 965 reason=invalidate passes=1 retries=0 paint=0.389ms publish=0.123ms instances=26 changed=0 empty
+viva trace: w1 frame 966 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.256ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 967 reason=invalidate passes=1 retries=0 paint=0.372ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 968 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.109ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 969 reason=invalidate passes=1 retries=0 paint=0.377ms publish=0.206ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 970 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.106ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 971 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.086ms instances=26 changed=0 empty
+viva trace: w1 frame 972 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 973 reason=invalidate passes=1 retries=0 paint=0.351ms publish=0.159ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 974 reason=invalidate passes=1 retries=0 paint=0.344ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 975 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 976 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 977 reason=invalidate passes=1 retries=0 paint=0.407ms publish=0.114ms instances=26 changed=0 empty
+viva trace: w1 frame 978 reason=invalidate passes=1 retries=0 paint=0.352ms publish=0.162ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 979 reason=invalidate passes=1 retries=0 paint=0.275ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 980 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.126ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 981 reason=invalidate passes=1 retries=0 paint=0.329ms publish=0.158ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 982 reason=invalidate passes=1 retries=0 paint=0.360ms publish=0.158ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 983 reason=invalidate passes=1 retries=0 paint=0.469ms publish=0.137ms instances=26 changed=0 empty
+viva trace: w1 frame 984 reason=invalidate passes=1 retries=0 paint=0.356ms publish=0.159ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 985 reason=invalidate passes=1 retries=0 paint=0.583ms publish=0.154ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 986 reason=invalidate passes=1 retries=0 paint=0.335ms publish=0.163ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 987 reason=invalidate passes=1 retries=0 paint=0.408ms publish=0.165ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 988 reason=invalidate passes=1 retries=0 paint=0.377ms publish=0.165ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 989 reason=invalidate passes=1 retries=0 paint=0.535ms publish=0.220ms instances=26 changed=0 empty
+viva trace: w1 frame 990 reason=invalidate passes=1 retries=0 paint=0.291ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 991 reason=invalidate passes=1 retries=0 paint=0.300ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 992 reason=invalidate passes=1 retries=0 paint=0.835ms publish=0.253ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 993 reason=invalidate passes=1 retries=0 paint=0.283ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 994 reason=invalidate passes=1 retries=0 paint=0.311ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 995 reason=invalidate passes=1 retries=0 paint=0.313ms publish=0.093ms instances=26 changed=0 empty
+viva trace: w1 frame 996 reason=invalidate passes=1 retries=0 paint=0.309ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 997 reason=invalidate passes=1 retries=0 paint=0.533ms publish=0.257ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 998 reason=invalidate passes=1 retries=0 paint=0.560ms publish=0.184ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 999 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.101ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1000 reason=invalidate passes=1 retries=0 paint=0.199ms publish=0.082ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1001 reason=invalidate passes=1 retries=0 paint=0.595ms publish=0.138ms instances=26 changed=0 empty
+viva trace: w1 frame 1002 reason=invalidate passes=1 retries=0 paint=0.195ms publish=0.066ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1003 reason=invalidate passes=1 retries=0 paint=0.155ms publish=0.066ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1004 reason=invalidate passes=1 retries=0 paint=0.150ms publish=0.063ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1005 reason=invalidate passes=1 retries=0 paint=0.365ms publish=0.171ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1006 reason=invalidate passes=1 retries=0 paint=0.192ms publish=0.067ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1007 reason=invalidate passes=1 retries=0 paint=0.164ms publish=0.044ms instances=26 changed=0 empty
+viva trace: w1 frame 1008 reason=invalidate passes=1 retries=0 paint=0.326ms publish=0.135ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1009 reason=invalidate passes=1 retries=0 paint=2.378ms publish=0.067ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1010 reason=invalidate passes=1 retries=0 paint=0.159ms publish=0.064ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1011 reason=invalidate passes=1 retries=0 paint=0.153ms publish=0.064ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1012 reason=invalidate passes=1 retries=0 paint=0.384ms publish=0.180ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1013 reason=invalidate passes=1 retries=0 paint=0.572ms publish=0.143ms instances=26 changed=0 empty
+viva trace: w1 frame 1014 reason=invalidate passes=1 retries=0 paint=0.165ms publish=0.064ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1015 reason=invalidate passes=1 retries=0 paint=0.190ms publish=0.066ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1016 reason=invalidate passes=1 retries=0 paint=0.145ms publish=0.062ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1017 reason=invalidate passes=1 retries=0 paint=0.429ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1018 reason=invalidate passes=1 retries=0 paint=0.340ms publish=0.166ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1019 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.058ms instances=26 changed=0 empty
+viva trace: w1 frame 1020 reason=invalidate passes=1 retries=0 paint=0.349ms publish=0.165ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1021 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1022 reason=invalidate passes=1 retries=0 paint=0.371ms publish=0.184ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1023 reason=invalidate passes=1 retries=0 paint=0.295ms publish=0.133ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1024 reason=invalidate passes=1 retries=0 paint=0.274ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1025 reason=invalidate passes=1 retries=0 paint=0.448ms publish=0.144ms instances=26 changed=0 empty
+viva trace: w1 frame 1026 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.102ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1027 reason=invalidate passes=1 retries=0 paint=0.227ms publish=0.122ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1028 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.113ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1029 reason=invalidate passes=1 retries=0 paint=0.410ms publish=0.179ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1030 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1031 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.095ms instances=26 changed=0 empty
+viva trace: w1 frame 1032 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.110ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1033 reason=invalidate passes=1 retries=0 paint=0.262ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1034 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1035 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1036 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.103ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1037 reason=invalidate passes=1 retries=0 paint=0.371ms publish=0.140ms instances=26 changed=0 empty
+viva trace: w1 frame 1038 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.104ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1039 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.097ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1040 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.101ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1041 reason=invalidate passes=1 retries=0 paint=0.453ms publish=0.168ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1042 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1043 reason=invalidate passes=1 retries=0 paint=0.277ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 1044 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1045 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1046 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.129ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1047 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1048 reason=invalidate passes=1 retries=0 paint=0.239ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1049 reason=invalidate passes=1 retries=0 paint=0.349ms publish=0.133ms instances=26 changed=0 empty
+viva trace: w1 frame 1050 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1051 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1052 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1053 reason=invalidate passes=1 retries=0 paint=0.347ms publish=0.192ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1054 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.118ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1055 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.082ms instances=26 changed=0 empty
+viva trace: w1 frame 1056 reason=invalidate passes=1 retries=0 paint=0.251ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1057 reason=invalidate passes=1 retries=0 paint=0.423ms publish=0.174ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1058 reason=invalidate passes=1 retries=0 paint=0.289ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1059 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1060 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.100ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1061 reason=invalidate passes=1 retries=0 paint=0.392ms publish=0.096ms instances=26 changed=0 empty
+viva trace: w1 frame 1062 reason=invalidate passes=1 retries=0 paint=0.256ms publish=0.109ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1063 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1064 reason=invalidate passes=1 retries=0 paint=0.225ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1065 reason=invalidate passes=1 retries=0 paint=0.402ms publish=0.177ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1066 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1067 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 1068 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1069 reason=invalidate passes=1 retries=0 paint=0.358ms publish=0.210ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1070 reason=invalidate passes=1 retries=0 paint=0.381ms publish=0.139ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1071 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.112ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1072 reason=invalidate passes=1 retries=0 paint=0.206ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1073 reason=invalidate passes=1 retries=0 paint=0.384ms publish=0.146ms instances=26 changed=0 empty
+viva trace: w1 frame 1074 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.119ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1075 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.131ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1076 reason=invalidate passes=1 retries=0 paint=0.237ms publish=0.126ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1077 reason=invalidate passes=1 retries=0 paint=0.492ms publish=0.296ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1078 reason=invalidate passes=1 retries=0 paint=0.269ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1079 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.095ms instances=26 changed=0 empty
+viva trace: w1 frame 1080 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1081 reason=invalidate passes=1 retries=0 paint=0.331ms publish=0.252ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1082 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.107ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1083 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1084 reason=invalidate passes=1 retries=0 paint=0.214ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1085 reason=invalidate passes=1 retries=0 paint=0.350ms publish=0.122ms instances=26 changed=0 empty
+viva trace: w1 frame 1086 reason=invalidate passes=1 retries=0 paint=0.260ms publish=0.128ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1087 reason=invalidate passes=1 retries=0 paint=0.262ms publish=0.134ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1088 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1089 reason=invalidate passes=1 retries=0 paint=0.330ms publish=0.166ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1090 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1091 reason=invalidate passes=1 retries=0 paint=0.363ms publish=0.123ms instances=26 changed=0 empty
+viva trace: w1 frame 1092 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.170ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1093 reason=invalidate passes=1 retries=0 paint=0.873ms publish=0.238ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1094 reason=invalidate passes=1 retries=0 paint=0.230ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1095 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.128ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1096 reason=invalidate passes=1 retries=0 paint=0.241ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1097 reason=invalidate passes=1 retries=0 paint=0.346ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 1098 reason=invalidate passes=1 retries=0 paint=0.315ms publish=0.160ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1099 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1100 reason=invalidate passes=1 retries=0 paint=0.398ms publish=0.163ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1101 reason=invalidate passes=1 retries=0 paint=1.497ms publish=0.207ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1102 reason=invalidate passes=1 retries=0 paint=0.312ms publish=0.165ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1103 reason=invalidate passes=1 retries=0 paint=0.388ms publish=0.114ms instances=26 changed=0 empty
+viva trace: w1 frame 1104 reason=invalidate passes=1 retries=0 paint=0.343ms publish=0.156ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1105 reason=invalidate passes=1 retries=0 paint=0.390ms publish=0.177ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1106 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1107 reason=invalidate passes=1 retries=0 paint=0.292ms publish=0.142ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1108 reason=invalidate passes=1 retries=0 paint=0.293ms publish=0.168ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1109 reason=invalidate passes=1 retries=0 paint=0.460ms publish=0.108ms instances=26 changed=0 empty
+viva trace: w1 frame 1110 reason=invalidate passes=1 retries=0 paint=0.425ms publish=0.172ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1111 reason=invalidate passes=1 retries=0 paint=0.347ms publish=0.171ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1112 reason=invalidate passes=1 retries=0 paint=0.292ms publish=0.135ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1113 reason=invalidate passes=1 retries=0 paint=0.474ms publish=0.251ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1114 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1115 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.083ms instances=26 changed=0 empty
+viva trace: w1 frame 1116 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.113ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1117 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1118 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.096ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1119 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.101ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1120 reason=invalidate passes=1 retries=0 paint=0.196ms publish=0.099ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1121 reason=invalidate passes=1 retries=0 paint=0.312ms publish=0.098ms instances=26 changed=0 empty
+viva trace: w1 frame 1122 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1123 reason=invalidate passes=1 retries=0 paint=0.175ms publish=0.094ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1124 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1125 reason=invalidate passes=1 retries=0 paint=0.318ms publish=0.204ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1126 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.115ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1127 reason=invalidate passes=1 retries=0 paint=0.233ms publish=0.090ms instances=26 changed=0 empty
+viva trace: w1 frame 1128 reason=invalidate passes=1 retries=0 paint=0.226ms publish=0.119ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1129 reason=invalidate passes=1 retries=0 paint=0.298ms publish=0.247ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1130 reason=invalidate passes=1 retries=0 paint=0.217ms publish=0.116ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1131 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.127ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1132 reason=invalidate passes=1 retries=0 paint=0.241ms publish=0.135ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1133 reason=invalidate passes=1 retries=0 paint=0.387ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 1134 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.136ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1135 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1136 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1137 reason=invalidate passes=1 retries=0 paint=0.212ms publish=0.117ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1138 reason=invalidate passes=1 retries=0 paint=0.265ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1139 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.078ms instances=26 changed=0 empty
+viva trace: w1 frame 1140 reason=invalidate passes=1 retries=0 paint=0.195ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1141 reason=invalidate passes=1 retries=0 paint=0.288ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1142 reason=invalidate passes=1 retries=0 paint=0.188ms publish=0.098ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1143 reason=invalidate passes=1 retries=0 paint=0.190ms publish=0.099ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1144 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1145 reason=invalidate passes=1 retries=0 paint=0.345ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 1146 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.115ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1147 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.110ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1148 reason=invalidate passes=1 retries=0 paint=0.208ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1149 reason=invalidate passes=1 retries=0 paint=0.345ms publish=0.157ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1150 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1151 reason=invalidate passes=1 retries=0 paint=0.228ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 1152 reason=invalidate passes=1 retries=0 paint=0.189ms publish=0.097ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1153 reason=invalidate passes=1 retries=0 paint=0.369ms publish=0.162ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1154 reason=invalidate passes=1 retries=0 paint=0.268ms publish=0.102ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1155 reason=invalidate passes=1 retries=0 paint=0.239ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1156 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1157 reason=invalidate passes=1 retries=0 paint=0.556ms publish=0.252ms instances=26 changed=0 empty
+viva trace: w1 frame 1158 reason=invalidate passes=1 retries=0 paint=0.319ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1159 reason=invalidate passes=1 retries=0 paint=0.270ms publish=0.143ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1160 reason=invalidate passes=1 retries=0 paint=0.229ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1161 reason=invalidate passes=1 retries=0 paint=0.381ms publish=0.132ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1162 reason=invalidate passes=1 retries=0 paint=0.337ms publish=0.150ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1163 reason=invalidate passes=1 retries=0 paint=0.272ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 1164 reason=invalidate passes=1 retries=0 paint=0.245ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1165 reason=invalidate passes=1 retries=0 paint=0.243ms publish=0.129ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1166 reason=invalidate passes=1 retries=0 paint=0.223ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1167 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.114ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1168 reason=invalidate passes=1 retries=0 paint=0.197ms publish=0.108ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1169 reason=invalidate passes=1 retries=0 paint=0.345ms publish=0.099ms instances=26 changed=0 empty
+viva trace: w1 frame 1170 reason=invalidate passes=1 retries=0 paint=0.356ms publish=0.139ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1171 reason=invalidate passes=1 retries=0 paint=0.251ms publish=0.134ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1172 reason=invalidate passes=1 retries=0 paint=0.222ms publish=0.116ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1173 reason=invalidate passes=1 retries=0 paint=0.367ms publish=0.254ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1174 reason=invalidate passes=1 retries=0 paint=0.220ms publish=0.102ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1175 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.071ms instances=26 changed=0 empty
+viva trace: w1 frame 1176 reason=invalidate passes=1 retries=0 paint=0.177ms publish=0.088ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1177 reason=invalidate passes=1 retries=0 paint=0.375ms publish=0.078ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1178 reason=invalidate passes=1 retries=0 paint=0.147ms publish=0.068ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1179 reason=invalidate passes=1 retries=0 paint=0.139ms publish=0.065ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1180 reason=invalidate passes=1 retries=0 paint=0.244ms publish=0.129ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1181 reason=invalidate passes=1 retries=0 paint=0.560ms publish=0.143ms instances=26 changed=0 empty
+viva trace: w1 frame 1182 reason=invalidate passes=1 retries=0 paint=0.254ms publish=0.128ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1183 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.112ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1184 reason=invalidate passes=1 retries=0 paint=0.177ms publish=0.085ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1185 reason=invalidate passes=1 retries=0 paint=0.273ms publish=0.142ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1186 reason=invalidate passes=1 retries=0 paint=0.192ms publish=0.078ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1187 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 1188 reason=invalidate passes=1 retries=0 paint=0.248ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1189 reason=invalidate passes=1 retries=0 paint=0.329ms publish=0.325ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1190 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1191 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.137ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1192 reason=invalidate passes=1 retries=0 paint=0.246ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1193 reason=invalidate passes=1 retries=0 paint=0.395ms publish=0.390ms instances=26 changed=0 empty
+viva trace: w1 frame 1194 reason=invalidate passes=1 retries=0 paint=0.383ms publish=0.146ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1195 reason=invalidate passes=1 retries=0 paint=2.177ms publish=0.126ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1196 reason=invalidate passes=1 retries=0 paint=0.190ms publish=0.078ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1197 reason=invalidate passes=1 retries=0 paint=0.302ms publish=0.081ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1198 reason=invalidate passes=1 retries=0 paint=3.896ms publish=1.347ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1199 reason=invalidate passes=1 retries=0 paint=0.160ms publish=0.049ms instances=26 changed=0 empty
+viva trace: w1 frame 1200 reason=invalidate passes=1 retries=0 paint=0.315ms publish=0.139ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1201 reason=invalidate passes=1 retries=0 paint=0.146ms publish=0.063ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1202 reason=invalidate passes=1 retries=0 paint=0.158ms publish=0.074ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1203 reason=invalidate passes=1 retries=0 paint=0.187ms publish=0.062ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1204 reason=invalidate passes=1 retries=0 paint=0.151ms publish=0.064ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1205 reason=invalidate passes=1 retries=0 paint=0.250ms publish=0.122ms instances=26 changed=0 empty
+viva trace: w1 frame 1206 reason=invalidate passes=1 retries=0 paint=0.151ms publish=0.078ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1207 reason=invalidate passes=1 retries=0 paint=0.150ms publish=0.081ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1208 reason=invalidate passes=1 retries=0 paint=0.168ms publish=0.087ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1209 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.134ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1210 reason=invalidate passes=1 retries=0 paint=0.181ms publish=0.093ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1211 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.068ms instances=26 changed=0 empty
+viva trace: w1 frame 1212 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1213 reason=invalidate passes=1 retries=0 paint=0.257ms publish=0.147ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1214 reason=invalidate passes=1 retries=0 paint=0.232ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1215 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.136ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1216 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1217 reason=invalidate passes=1 retries=0 paint=0.324ms publish=0.105ms instances=26 changed=0 empty
+viva trace: w1 frame 1218 reason=invalidate passes=1 retries=0 paint=0.294ms publish=0.163ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1219 reason=invalidate passes=1 retries=0 paint=0.387ms publish=0.207ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1220 reason=invalidate passes=1 retries=0 paint=0.266ms publish=0.155ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1221 reason=invalidate passes=1 retries=0 paint=0.539ms publish=0.292ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1222 reason=invalidate passes=1 retries=0 paint=0.317ms publish=0.157ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1223 reason=invalidate passes=1 retries=0 paint=0.305ms publish=0.096ms instances=26 changed=0 empty
+viva trace: w1 frame 1224 reason=invalidate passes=1 retries=0 paint=0.258ms publish=0.131ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1225 reason=invalidate passes=1 retries=0 paint=0.318ms publish=0.158ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1226 reason=invalidate passes=1 retries=0 paint=0.347ms publish=0.173ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1227 reason=invalidate passes=1 retries=0 paint=0.267ms publish=0.132ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1228 reason=invalidate passes=1 retries=0 paint=0.322ms publish=0.167ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1229 reason=invalidate passes=1 retries=0 paint=0.485ms publish=0.168ms instances=26 changed=0 empty
+viva trace: w1 frame 1230 reason=invalidate passes=1 retries=0 paint=0.560ms publish=0.212ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1231 reason=invalidate passes=1 retries=0 paint=0.292ms publish=0.142ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1232 reason=invalidate passes=1 retries=0 paint=0.263ms publish=0.137ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1233 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.115ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1234 reason=invalidate passes=1 retries=0 paint=0.216ms publish=0.113ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1235 reason=invalidate passes=1 retries=0 paint=0.210ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 1236 reason=invalidate passes=1 retries=0 paint=0.209ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1237 reason=invalidate passes=1 retries=0 paint=0.327ms publish=0.301ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1238 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1239 reason=invalidate passes=1 retries=0 paint=0.211ms publish=0.111ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1240 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.130ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1241 reason=invalidate passes=1 retries=0 paint=0.607ms publish=0.246ms instances=26 changed=0 empty
+viva trace: w1 frame 1242 reason=invalidate passes=1 retries=0 paint=0.249ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1243 reason=invalidate passes=1 retries=0 paint=0.247ms publish=0.131ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1244 reason=invalidate passes=1 retries=0 paint=0.252ms publish=0.133ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1245 reason=invalidate passes=1 retries=0 paint=0.213ms publish=0.111ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1246 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1247 reason=invalidate passes=1 retries=0 paint=0.241ms publish=0.076ms instances=26 changed=0 empty
+viva trace: w1 frame 1248 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.130ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1249 reason=invalidate passes=1 retries=0 paint=0.443ms publish=0.203ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1250 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.110ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1251 reason=invalidate passes=1 retries=0 paint=0.286ms publish=0.133ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1252 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.129ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1253 reason=invalidate passes=1 retries=0 paint=0.306ms publish=0.092ms instances=26 changed=0 empty
+viva trace: w1 frame 1254 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1255 reason=invalidate passes=1 retries=0 paint=0.235ms publish=0.120ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1256 reason=invalidate passes=1 retries=0 paint=0.191ms publish=0.098ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1257 reason=invalidate passes=1 retries=0 paint=0.203ms publish=0.185ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1258 reason=invalidate passes=1 retries=0 paint=0.219ms publish=0.101ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1259 reason=invalidate passes=1 retries=0 paint=0.242ms publish=0.080ms instances=26 changed=0 empty
+viva trace: w1 frame 1260 reason=invalidate passes=1 retries=0 paint=0.207ms publish=0.111ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1261 reason=invalidate passes=1 retries=0 paint=0.326ms publish=0.212ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1262 reason=invalidate passes=1 retries=0 paint=0.234ms publish=0.121ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1263 reason=invalidate passes=1 retries=0 paint=0.224ms publish=0.118ms instances=26 changed=0 labels=61 runs=330
+viva trace: w1 frame 1264 reason=invalidate passes=1 retries=0 paint=0.218ms publish=0.116ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1265 reason=invalidate passes=1 retries=0 paint=0.481ms publish=0.298ms instances=26 changed=0 empty
+viva trace: w1 frame 1266 reason=invalidate passes=1 retries=0 paint=0.236ms publish=0.114ms instances=26 changed=0 labels=61 runs=329
+viva trace: w1 frame 1267 reason=invalidate passes=1 retries=0 paint=0.531ms publish=0.112ms instances=26 changed=0 labels=61 runs=328
+viva trace: w1 frame 1268 reason=invalidate passes=1 retries=0 paint=0.310ms publish=0.057ms instances=26 changed=0 empty
+viva trace: w1 frame 1269 reason=invalidate passes=1 retries=0 paint=0.613ms publish=0.117ms instances=26 changed=0 empty
+viva trace: w1 frame 1270 reason=invalidate passes=1 retries=0 paint=0.269ms publish=0.050ms instances=26 changed=0 empty
+viva trace: w1 frame 1271 reason=invalidate passes=1 retries=0 paint=0.175ms publish=0.046ms instances=26 changed=0 empty
+viva trace: w1 frame 1272 reason=invalidate passes=1 retries=0 paint=0.188ms publish=0.041ms instances=26 changed=0 empty
+viva trace: w1 close
