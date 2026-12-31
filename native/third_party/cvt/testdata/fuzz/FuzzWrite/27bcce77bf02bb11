@@ -1,0 +1,4 @@
+go test fuzz v1
+byte('D')
+byte('\x18')
+[]byte("10\x00\x0010")

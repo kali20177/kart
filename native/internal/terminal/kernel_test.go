@@ -127,16 +127,19 @@ func TestScrollRegionInsertAndDeleteLines(t *testing.T) {
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Fatalf("after IL inside region = %q, want %q", got, want)
 	}
-	// cvt v1.1.0 moves the cursor down by the scroll-region top margin after
-	// IL/DL. Re-position explicitly so the DL content benchmark is
-	// deterministic; the defect is documented in
-	// TestKnownCvtILDLMarginCursorDefect and in the ticket report.
-	feed(t, k, "\x1b[2;1H")
+	// The cursor must stay on the same row at the left margin, so the DL
+	// below acts at the top of the region without an explicit reposition.
+	if s := k.Snapshot(); s.Cursor.X != 0 || s.Cursor.Y != 1 {
+		t.Fatalf("after IL cursor = (%d,%d), want (0,1)", s.Cursor.X, s.Cursor.Y)
+	}
 	feed(t, k, "\x1b[M")
 	got = lines(k.Snapshot(), 6)
 	want = []string{"L1", "L2", "L3", "L4", "", "L6"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Fatalf("after DL inside region = %q, want %q", got, want)
+	}
+	if s := k.Snapshot(); s.Cursor.X != 0 || s.Cursor.Y != 1 {
+		t.Fatalf("after DL cursor = (%d,%d), want (0,1)", s.Cursor.X, s.Cursor.Y)
 	}
 	// A line feed at the bottom margin scrolls only the region.
 	feed(t, k, "\x1b[5;1H\r\n")
@@ -154,24 +157,138 @@ func TestScrollRegionInsertAndDeleteLines(t *testing.T) {
 	}
 }
 
-// TestKnownCvtILDLMarginCursorDefect records a defect in cvt v1.1.0: CSI L/M
-// inside a scroll region whose top margin is not row 1 leaves the cursor
-// wrong (shifted down by the top margin). The lines themselves move
-// correctly. Fixing this needs an upstream cvt fix or a local adapter patch;
-// it is reported in docs/m0/ticket-03-terminal-pty-vim.md.
-func TestKnownCvtILDLMarginCursorDefect(t *testing.T) {
-	k := newKernel(t, 10, 6)
-	feed(t, k, "L1\r\nL2\r\nL3\r\nL4\r\nL5\r\nL6")
-	feed(t, k, "\x1b[2;5r\x1b[2;1H") // cursor at row index 1 (second row)
-	if s := k.Snapshot(); s.Cursor.Y != 1 {
-		t.Fatalf("precondition cursor Y = %d, want 1", s.Cursor.Y)
+// TestILDLInOffsetScrollRegionCursorPosition is the regression for the cvt
+// v1.1.0 defect where CSI L/M inside a scroll region whose top margin is not
+// row 1 shifted the cursor down by the top margin. Like xterm, IL and DL keep
+// the cursor row, move it to the left margin, and leave lines outside the
+// scroll region untouched. This test drives the public Kernel.Feed/Snapshot
+// seam; the vendored cvt patch is described in docs/m0/cvt-il-dl-fix.md.
+func TestILDLInOffsetScrollRegionCursorPosition(t *testing.T) {
+	const base = "L1\r\nL2\r\nL3\r\nL4\r\nL5\r\nL6"
+	allLines := []string{"L1", "L2", "L3", "L4", "L5", "L6"}
+	cases := []struct {
+		name  string
+		seq   string
+		setup string
+		lines []string
+		wantX int
+		wantY int
+	}{
+		{
+			name:  "IL keeps row and moves to left margin",
+			setup: "\x1b[2;5r\x1b[2;5H", // region rows 2..5, cursor (4,1)
+			seq:   "\x1b[L",
+			lines: []string{"L1", "", "L2", "L3", "L4", "L6"},
+			wantX: 0, wantY: 1,
+		},
+		{
+			name:  "DL keeps row and moves to left margin",
+			setup: "\x1b[2;5r\x1b[3;5H", // region rows 2..5, cursor (4,2)
+			seq:   "\x1b[M",
+			lines: []string{"L1", "L2", "L4", "L5", "", "L6"},
+			wantX: 0, wantY: 2,
+		},
+		{
+			name:  "IL with top margin 4",
+			setup: "\x1b[4;6r\x1b[4;3H", // region rows 4..6, cursor (2,3)
+			seq:   "\x1b[L",
+			lines: []string{"L1", "L2", "L3", "", "L4", "L5"},
+			wantX: 0, wantY: 3,
+		},
+		{
+			name:  "DL with top margin 2",
+			setup: "\x1b[2;5r\x1b[2;4H", // region rows 2..5, cursor (3,1)
+			seq:   "\x1b[M",
+			lines: []string{"L1", "L3", "L4", "L5", "", "L6"},
+			wantX: 0, wantY: 1,
+		},
+		{
+			name:  "IL count 2",
+			setup: "\x1b[2;5r\x1b[3;4H", // region rows 2..5, cursor (3,2)
+			seq:   "\x1b[2L",
+			lines: []string{"L1", "L2", "", "", "L3", "L6"},
+			wantX: 0, wantY: 2,
+		},
+		{
+			name:  "DL count 2",
+			setup: "\x1b[2;5r\x1b[2;4H", // region rows 2..5, cursor (3,1)
+			seq:   "\x1b[2M",
+			lines: []string{"L1", "L4", "L5", "", "", "L6"},
+			wantX: 0, wantY: 1,
+		},
+		{
+			name:  "IL outside region is a no-op",
+			setup: "\x1b[2;4r\x1b[5;4H", // region rows 2..4, cursor below it
+			seq:   "\x1b[L",
+			lines: allLines,
+			wantX: 3, wantY: 4,
+		},
+		{
+			name:  "DL outside region is a no-op",
+			setup: "\x1b[2;4r\x1b[1;4H", // region rows 2..4, cursor above it
+			seq:   "\x1b[M",
+			lines: allLines,
+			wantX: 3, wantY: 0,
+		},
 	}
-	feed(t, k, "\x1b[L")
-	if s := k.Snapshot(); s.Cursor.Y != 1 {
-		t.Logf("cvt v1.1.0 IL moved cursor Y from 1 to %d (known defect); line content is correct", s.Cursor.Y)
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			k := newKernel(t, 10, 6)
+			feed(t, k, base)
+			feed(t, k, tc.setup)
+			feed(t, k, tc.seq)
+			gotLines := lines(k.Snapshot(), 6)
+			if strings.Join(gotLines, "|") != strings.Join(tc.lines, "|") {
+				t.Fatalf("lines after %q = %q, want %q", tc.seq, gotLines, tc.lines)
+			}
+			s := k.Snapshot()
+			if s.Cursor.X != tc.wantX || s.Cursor.Y != tc.wantY {
+				t.Fatalf("cursor after %q = (%d,%d), want (%d,%d)", tc.seq, s.Cursor.X, s.Cursor.Y, tc.wantX, tc.wantY)
+			}
+		})
 	}
-	if got := line(k.Snapshot(), 2); got != "L2" {
-		t.Fatalf("IL line content row 2 = %q, want L2", got)
+
+	t.Run("IL moves to left margin with left/right margins", func(t *testing.T) {
+		k := newKernel(t, 10, 6)
+		feed(t, k, base)
+		feed(t, k, "\x1b[?69h\x1b[2;4s\x1b[2;6r\x1b[3;3H") // cols 2..4, rows 2..6, cursor (2,2)
+		feed(t, k, "\x1b[L")
+		s := k.Snapshot()
+		if s.Cursor.X != 1 || s.Cursor.Y != 2 {
+			t.Fatalf("cursor after IL with margins = (%d,%d), want (1,2)", s.Cursor.X, s.Cursor.Y)
+		}
+	})
+}
+
+// TestILDLInScrollRegionClearsPendingWrap checks that an IL/DL at the right
+// margin clears the deferred wrap, like xterm: the next printable character
+// lands at the new cursor position instead of wrapping first.
+func TestILDLInScrollRegionClearsPendingWrap(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		seq       string
+		wantLine0 string
+		wantLine1 string
+	}{
+		{name: "IL", seq: "\x1b[L", wantLine0: "X", wantLine1: "ABCDEF"},
+		{name: "DL", seq: "\x1b[M", wantLine0: "X", wantLine1: ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			k := newKernel(t, 6, 4)
+			feed(t, k, "\x1b[1;4r\x1b[1;1HABCDEF") // region first, then pending wrap at right margin
+			feed(t, k, tc.seq)
+			feed(t, k, "X")
+			s := k.Snapshot()
+			if got := line(s, 0); got != tc.wantLine0 {
+				t.Fatalf("line 1 after %s and X = %q, want %q (next char must not wrap)", tc.seq, got, tc.wantLine0)
+			}
+			if got := line(s, 1); got != tc.wantLine1 {
+				t.Fatalf("line 2 after %s and X = %q, want %q", tc.seq, got, tc.wantLine1)
+			}
+			if s.Cursor.X != 1 || s.Cursor.Y != 0 {
+				t.Fatalf("cursor after %s and X = (%d,%d), want (1,0)", tc.seq, s.Cursor.X, s.Cursor.Y)
+			}
+		})
 	}
 }
 
