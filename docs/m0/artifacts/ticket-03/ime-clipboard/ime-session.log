@@ -1,0 +1,60 @@
+[19:50:40] == A: compose+Backspace+Left/Right+Esc in raw cat ==
+[19:50:40] before: 0 bytes
+[19:50:42] after typing nihao (composing): 0 bytes; popups=1
+[19:50:43] after Backspace during composition: 0 bytes; popups=1
+[19:50:44] after retyping o: 0 bytes; popups=1
+[19:50:45] after Left x2: 0 bytes; popups=1
+[19:50:46] after Right x1: 0 bytes; popups=1
+[19:50:47] after Esc: 0 bytes; popups=0
+[19:50:47] raw.txt hex: 
+[19:51:13] == B: Enter during composition ==
+[19:51:13] before: 0
+[19:51:15] composing: 0 bytes; popups=1
+[19:51:16] after Enter: 5 bytes (delta 5); popups=0
+[19:51:16] new bytes hex: 6e6968616f
+[19:51:16] new bytes text: [nihao]
+[19:51:16] == C: Space selects first candidate ==
+[19:51:19] after Space: 11 bytes (delta 6); popups=0
+[19:51:19] new bytes hex: e4bda0e5a5bd
+[19:51:19] raw so far: 6e6968616fe4bda0e5a5bd
+[19:54:15] == D: digit selects candidate (shijie -> 4) ==
+[19:54:15] before: 11
+[19:54:16] after digit 4: 17 bytes (delta 6); popups=0
+[19:54:16] new bytes hex: e5b888e5a790
+[19:54:16] new bytes: [师姐]
+[19:54:16] == E: Esc cancels composition and full composition after retry ==
+[19:54:18] composing ceshi: 17 bytes; popups=1
+[19:54:19] after Esc: 17 bytes (delta 0); popups=0
+[19:54:22] after nihao+space: 23 bytes (delta 6)
+[19:54:22] new bytes hex: e4bda0e5a5bd
+[19:54:22] raw so far: 6e6968616fe4bda0e5a5bde5b888e5a790e4bda0e5a5bd
+[19:54:50] == F: click toolbar button during composition ==
+[19:54:52] composing shijie: 23 bytes; popups=1
+[19:54:54] after clicking 回到底部: 23 bytes (delta 0); popups=0; frontmost=frontmost: proto-terminal pid=61807 bundle=nil
+[19:54:54] -- refocus terminal and continue --
+[19:54:56] composing nihao after refocus: 23 bytes; popups=1
+[19:54:58] after space: 29 bytes (delta 6); popups=0
+[19:54:58] new bytes hex: e4bda0e5a5bd
+[19:54:58] raw so far: 6e6968616fe4bda0e5a5bde5b888e5a790e4bda0e5a5bde4bda0e5a5bd
+[19:55:19] == G: app focus switch during composition ==
+[19:55:20] composing shijie: 29 bytes; popups=1; frontmost: proto-terminal pid=61807 bundle=nil
+[19:55:21] after activating Chrome: 29 bytes (delta 0); popups=0; frontmost: Google Chrome pid=1236 bundle=com.google.Chrome
+[19:55:22] back to proto-terminal: 29 bytes (delta 0); popups=0; frontmost: Google Chrome pid=1236 bundle=com.google.Chrome
+[19:55:25] composing nihao after returning: 29 bytes; popups=0
+[19:55:26] after space: 29 bytes (delta 0); popups=0
+[19:55:26] new bytes hex: 
+[19:55:26] raw so far: 6e6968616fe4bda0e5a5bde5b888e5a790e4bda0e5a5bde4bda0e5a5bd
+[19:55:53] after refocus click: frontmost: proto-terminal pid=61807 bundle=nil; bytes=29
+[19:55:55] composing nihao: 29 bytes; popups=1
+[19:55:56] after space: 41 bytes (delta 12)
+[19:55:56] new bytes hex: e5b888e5a790e4bda0e5a5bd
+[19:55:56] raw so far: 6e6968616fe4bda0e5a5bde5b888e5a790e4bda0e5a5bde4bda0e5a5bde5b888e5a790e4bda0e5a5bd
+[19:56:12] == G2: isolate focus-loss residue (ceshi) ==
+[19:56:14] composing ceshi: 41 bytes; popups=1
+[19:56:15] after Chrome active: 41 bytes (delta 0); popups=0; frontmost: Google Chrome pid=1236 bundle=com.google.Chrome
+[19:56:16] after proto reactivated (no click): 41 bytes (delta 0); popups=0; frontmost: proto-terminal pid=61807 bundle=nil
+[19:56:18] after click terminal: 41 bytes (delta 0); popups=0
+[19:56:19] composing nihao: 41 bytes; popups=1
+[19:56:20] after space: 53 bytes (delta 12)
+[19:56:20] new bytes hex: e6b58be8af95e4bda0e5a5bd
+[19:56:20] raw so far: 6e6968616fe4bda0e5a5bde5b888e5a790e4bda0e5a5bde4bda0e5a5bde5b888e5a790e4bda0e5a5bde6b58be8af95e4bda0e5a5bd

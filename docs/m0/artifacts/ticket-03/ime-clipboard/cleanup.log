@@ -1,0 +1,11 @@
+# cleanup
+date: 2026-12-31 20:07:14 CST
+--- TIS
+current=com.apple.keylayout.ABC
+--- frontmost
+frontmost: Google Chrome pid=1236 bundle=com.google.Chrome
+--- proto-terminal processes/windows
+no proto-terminal process
+--- shell child check
+--- clipboard bytes
+       0
