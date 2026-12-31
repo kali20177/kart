@@ -1,0 +1,153 @@
+?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
+?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
+=== RUN   TestProtoTilingVivaheadRestart
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-01-initial.png: 960x640, 51488 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-02-dragged.png: 960x640, 51460 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-03-waveform-closed.png: 960x640, 42064 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-04-waveform-reopened.png: 960x640, 51322 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-05-restart-restored.png: 960x640, 41987 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-06-restart-reopened.png: 960x640, 51477 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-07-empty-state.png: 960x640, 38146 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-08-modal-open.png: 960x640, 69797 bytes, >=22 distinct colours
+    proto_tiling_test.go:320: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestProtoTilingVivaheadRestart2402328510/002/e2e-09-modal-closed.png: 960x640, 51683 bytes, >=25 distinct colours
+--- PASS: TestProtoTilingVivaheadRestart (2.06s)
+=== RUN   TestVivaheadLineProtocolFullPath
+    vivahead_test.go:249: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestVivaheadLineProtocolFullPath938039582/002/vivahead-light-dark.png: 1440x1120, 101989 bytes, >=25 distinct colours
+    vivahead_test.go:250: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestVivaheadLineProtocolFullPath938039582/002/vivahead-light-cycle.png: 1440x1120, 103043 bytes, >=25 distinct colours
+--- PASS: TestVivaheadLineProtocolFullPath (1.54s)
+=== RUN   TestVivaheadLineProtocolOnCPURasterizer
+    vivahead_test.go:279: screenshot /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/TestVivaheadLineProtocolOnCPURasterizer3720838277/002/vivahead-cpu-raster.png: 720x560, 39577 bytes, >=26 distinct colours
+--- PASS: TestVivaheadLineProtocolOnCPURasterizer (1.23s)
+PASS
+ok  	github.com/kali20177/kart/native/e2e	4.926s
+=== RUN   TestShellShowsAccessibleInputAndControl
+--- PASS: TestShellShowsAccessibleInputAndControl (0.02s)
+=== RUN   TestTypingAndSendingUpdatesAccessibleStateAndTexts
+--- PASS: TestTypingAndSendingUpdatesAccessibleStateAndTexts (0.00s)
+=== RUN   TestThemeButtonCyclesThroughAllFiveBuiltInThemes
+--- PASS: TestThemeButtonCyclesThroughAllFiveBuiltInThemes (0.00s)
+=== RUN   TestFontButtonAppliesEveryOfferedFamilyAndRestoresDefault
+--- PASS: TestFontButtonAppliesEveryOfferedFamilyAndRestoresDefault (0.15s)
+=== RUN   TestImeChineseCompositionCommitReplacesPreedit
+--- PASS: TestImeChineseCompositionCommitReplacesPreedit (0.00s)
+=== RUN   TestImeJapaneseCompositionCommitWithEnterAndType
+--- PASS: TestImeJapaneseCompositionCommitWithEnterAndType (0.00s)
+=== RUN   TestImeDeletingTheCompositionLeavesTheDraftUntouched
+--- PASS: TestImeDeletingTheCompositionLeavesTheDraftUntouched (0.00s)
+=== RUN   TestImeComposeEmptyEndsCompositionAndKeepsTheText
+--- PASS: TestImeComposeEmptyEndsCompositionAndKeepsTheText (0.00s)
+=== RUN   TestImeEscapeIsNotAnImeCancelThroughTheHeadlessDriver
+--- PASS: TestImeEscapeIsNotAnImeCancelThroughTheHeadlessDriver (0.00s)
+=== RUN   TestImeFocusSwitchCommitsToSourceFieldAndNeverLeaks
+--- PASS: TestImeFocusSwitchCommitsToSourceFieldAndNeverLeaks (0.00s)
+=== RUN   TestImeTabDuringCompositionMovesFocusWithoutSending
+--- PASS: TestImeTabDuringCompositionMovesFocusWithoutSending (0.00s)
+=== RUN   TestImeClickingSendWhileComposingSendsVisibleTextOnce
+--- PASS: TestImeClickingSendWhileComposingSendsVisibleTextOnce (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/app	0.347s
+=== RUN   TestBuiltInThemesKeepTheLegacyIDsAndCycleOrder
+--- PASS: TestBuiltInThemesKeepTheLegacyIDsAndCycleOrder (0.00s)
+=== RUN   TestBuiltInThemeTokensAreComplete
+--- PASS: TestBuiltInThemeTokensAreComplete (0.00s)
+=== RUN   TestBuiltInThemeGoldTokens
+--- PASS: TestBuiltInThemeGoldTokens (0.00s)
+=== RUN   TestNextCyclesThroughEveryThemeAndWraps
+--- PASS: TestNextCyclesThroughEveryThemeAndWraps (0.00s)
+=== RUN   TestAllReturnsAnIndependentCopy
+--- PASS: TestAllReturnsAnIndependentCopy (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/theme	0.117s
+=== RUN   TestPanelDataSurvivesClosingAndReopening
+--- PASS: TestPanelDataSurvivesClosingAndReopening (0.00s)
+=== RUN   TestDefaultLayoutIsRecursiveBinarySplitWithThreePanels
+--- PASS: TestDefaultLayoutIsRecursiveBinarySplitWithThreePanels (0.00s)
+=== RUN   TestDraggingDividerUpdatesRatioAndClampsToMinimumSizes
+--- PASS: TestDraggingDividerUpdatesRatioAndClampsToMinimumSizes (0.00s)
+=== RUN   TestSetRatioStoresPreferenceAndGeometryClampsWithoutForgettingIt
+--- PASS: TestSetRatioStoresPreferenceAndGeometryClampsWithoutForgettingIt (0.00s)
+=== RUN   TestClosingHidesAndCollapsesButKeepsTheSlotForReopen
+--- PASS: TestClosingHidesAndCollapsesButKeepsTheSlotForReopen (0.00s)
+=== RUN   TestActiveBlockFollowsVisibilityRules
+--- PASS: TestActiveBlockFollowsVisibilityRules (0.00s)
+=== RUN   TestResetRestoresTheDefaultLayout
+--- PASS: TestResetRestoresTheDefaultLayout (0.00s)
+=== RUN   TestStateRoundTripKeepsRatiosClosedPanelsAndActiveBlock
+--- PASS: TestStateRoundTripKeepsRatiosClosedPanelsAndActiveBlock (0.00s)
+=== RUN   TestStateFileIsWrittenAtomicallyAndLoadsBack
+--- PASS: TestStateFileIsWrittenAtomicallyAndLoadsBack (0.05s)
+=== RUN   TestLoadFileMissingFallsBackToDefaultWithoutError
+--- PASS: TestLoadFileMissingFallsBackToDefaultWithoutError (0.00s)
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/no_split_id
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/bad_kind
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/not_json
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/empty
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/unknown_panel
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/zero_ratio
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/ratio_one
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/missing_second
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/wrong_schema
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/missing_panel
+=== RUN   TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/bad_axis
+--- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports (0.01s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/no_split_id (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/bad_kind (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/not_json (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/empty (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/unknown_panel (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/zero_ratio (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/ratio_one (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/missing_second (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/wrong_schema (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/missing_panel (0.00s)
+    --- PASS: TestLoadFileCorruptOrInvalidFallsBackToDefaultAndReports/bad_axis (0.00s)
+=== RUN   TestDecodeRejectsDuplicatePanelsAndDuplicateSplitIDs
+--- PASS: TestDecodeRejectsDuplicatePanelsAndDuplicateSplitIDs (0.00s)
+=== RUN   TestDecodeNormalisesActiveToAVisiblePanel
+--- PASS: TestDecodeNormalisesActiveToAVisiblePanel (0.00s)
+=== RUN   TestSaveFileReportsUnwritablePath
+--- PASS: TestSaveFileReportsUnwritablePath (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/tiling	0.180s
+=== RUN   TestAppDriverDrivesThePrototypePage
+--- PASS: TestAppDriverDrivesThePrototypePage (0.00s)
+=== RUN   TestMeasureDragMoveCost
+    perf_test.go:76: divider drag, 120 pointer moves (Move+Paint per move, in-process headless driver): mean=51µs p50=31µs p95=153µs max=373µs
+--- PASS: TestMeasureDragMoveCost (0.01s)
+=== RUN   TestClosingHidesViewKeepsItsDataAndReopenRestoresTheSlot
+--- PASS: TestClosingHidesViewKeepsItsDataAndReopenRestoresTheSlot (0.01s)
+=== RUN   TestClosingEveryViewShowsEmptyStateWithThreeReopenButtons
+--- PASS: TestClosingEveryViewShowsEmptyStateWithThreeReopenButtons (0.00s)
+=== RUN   TestResetRestoresDefaultLayoutFromClosedAndResizedState
+--- PASS: TestResetRestoresDefaultLayoutFromClosedAndResizedState (0.00s)
+=== RUN   TestClickingBlockBodyAndTabMoveTheActiveBlock
+--- PASS: TestClickingBlockBodyAndTabMoveTheActiveBlock (0.01s)
+=== RUN   TestModalTrapsFocusAndReturnsItToTheOpenerOnEscapeAndButton
+--- PASS: TestModalTrapsFocusAndReturnsItToTheOpenerOnEscapeAndButton (0.00s)
+=== RUN   TestLayoutTreeClosedStateAndRatioSurviveRestart
+--- PASS: TestLayoutTreeClosedStateAndRatioSurviveRestart (0.02s)
+=== RUN   TestAllClosedEmptyStateSurvivesRestart
+--- PASS: TestAllClosedEmptyStateSurvivesRestart (0.02s)
+=== RUN   TestResetLayoutPersistsAcrossRestart
+--- PASS: TestResetLayoutPersistsAcrossRestart (0.01s)
+=== RUN   TestCorruptStateFallsBackToDefaultWithNoticeAndIsRepairedByNextSave
+--- PASS: TestCorruptStateFallsBackToDefaultWithNoticeAndIsRepairedByNextSave (0.01s)
+=== RUN   TestPrototypeShowsThreeBlocksFromRecursiveSplits
+--- PASS: TestPrototypeShowsThreeBlocksFromRecursiveSplits (0.00s)
+=== RUN   TestDraggingRootDividerResizesBothSidesAndPersistsRatio
+--- PASS: TestDraggingRootDividerResizesBothSidesAndPersistsRatio (0.00s)
+=== RUN   TestDraggingDividerClampsAtMinimumSizes
+--- PASS: TestDraggingDividerClampsAtMinimumSizes (0.00s)
+=== RUN   TestKeyboardMovesFocusedDividerAndKeepsActiveBlock
+--- PASS: TestKeyboardMovesFocusedDividerAndKeepsActiveBlock (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.267s
+=== RUN   TestVivaThemeMapsBuiltInTokens
+--- PASS: TestVivaThemeMapsBuiltInTokens (0.00s)
+=== RUN   TestVivaThemeForegroundsOnAccentsAreReadable
+--- PASS: TestVivaThemeForegroundsOnAccentsAreReadable (0.00s)
+=== RUN   TestVivaThemeKeepsVDarkAndLightBaseMetrics
+--- PASS: TestVivaThemeKeepsVDarkAndLightBaseMetrics (0.00s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/ui	0.346s

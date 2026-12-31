@@ -1,0 +1,102 @@
+ok ready 960x640 scale=1
+ok 960x640 scale=1
+x=12 y=14.5 w=141.00261 h=23 size=16 "KART 平铺容器原型"
+x=161.00261 y=16 w=77.57004 h=20 size=13 "活动块：终端"
+x=695.3074 y=10 w=83.56421 h=32 size=14 "重开波形"
+x=786.8716 y=10 w=83.56421 h=32 size=14 "重置布局"
+x=878.4358 y=10 w=83.56421 h=32 size=14 "关于平铺"
+x=9 y=59.5 w=27.7821 h=21 size=14 "消息"
+x=545.03577 y=54 w=83.56421 h=32 size=14 "关闭消息"
+x=11 y=97 w=601.6 h=20 size=13 "业务数据：0 条"
+x=25.000004 y=123 w=111.3463 h=32 size=14 "写入消息数据"
+x=11 y=161 w=601.6 h=19 size=12 "关闭不丢数据"
+x=640.6 y=59.5 w=27.7821 h=21 size=14 "终端"
+x=881.4358 y=54 w=83.56421 h=32 size=14 "关闭终端"
+x=642.6 y=97 w=306.4 h=20 size=13 "业务数据：0 条"
+x=656.6 y=123 w=111.34631 h=32 size=14 "写入终端数据"
+x=642.6 y=161 w=306.4 h=19 size=12 "关闭不丢数据"
+ok
+role=button id=page/#0/#0/#16777216 label="重开波形" state=focusable x=681.3074 y=10 w=83.5642 h=32
+role=button id=page/#0/#0/#16777217 label="重置布局" state=focusable x=772.8716 y=10 w=83.5642 h=32
+role=button id=page/#0/#0/#16777218 label="关于平铺" state=focusable x=864.4358 y=10 w=83.5642 h=32
+role=button id=page/#0/#1/#0/#16777216 label="关闭消息" state=focusable x=531.03577 y=54 w=83.56421 h=32
+role=group id=page/#0/#1/#234881024 label="消息内容" state=focusable x=1 y=87 w=621.6 h=552
+role=button id=page/#0/#1/#1/#16777216 label="写入消息数据" state=focusable x=11 y=123 w=111.346306 h=32
+role=button id=page/#0/#2/#0/#16777216 label="关闭终端" state=focusable x=867.4358 y=54 w=83.56421 h=32
+role=group id=page/#0/#2/#234881024 label="终端内容" state=focused,focusable x=632.6 y=87 w=326.40002 h=552
+role=button id=page/#0/#2/#1/#16777216 label="写入终端数据" state=focusable x=642.6 y=123 w=111.34631 h=32
+role=separator id=page/#0/#251658240 label="调整消息与右侧分区的大小" state=focusable x=623.6 y=52 w=8 h=588
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t02/native/../docs/m0/artifacts/ticket-02/e2e-05-restart-restored.png
+ok
+ok x=0 y=0 w=960 h=640
+x=12 y=14.5 w=141.00261 h=23 size=16 "KART 平铺容器原型"
+x=161.00261 y=16 w=77.57004 h=20 size=13 "活动块：波形"
+x=786.8716 y=10 w=83.56421 h=32 size=14 "重置布局"
+x=878.4358 y=10 w=83.56421 h=32 size=14 "关于平铺"
+x=9 y=59.5 w=27.7821 h=21 size=14 "消息"
+x=545.03577 y=54 w=83.56421 h=32 size=14 "关闭消息"
+x=11 y=97 w=601.6 h=20 size=13 "业务数据：0 条"
+x=25.000004 y=123 w=111.3463 h=32 size=14 "写入消息数据"
+x=11 y=161 w=601.6 h=19 size=12 "关闭不丢数据"
+x=640.6 y=59.5 w=27.7821 h=21 size=14 "波形"
+x=881.4358 y=54 w=83.56421 h=32 size=14 "关闭波形"
+x=642.6 y=97 w=306.4 h=20 size=13 "业务数据：0 条"
+x=656.6 y=123 w=111.34631 h=32 size=14 "写入波形数据"
+x=642.6 y=161 w=306.4 h=19 size=12 "关闭不丢数据"
+x=640.6 y=357.5 w=27.7821 h=21 size=14 "终端"
+x=881.4358 y=352 w=83.56421 h=32 size=14 "关闭终端"
+x=642.6 y=395 w=306.4 h=20 size=13 "业务数据：0 条"
+x=656.6 y=421 w=111.34631 h=32 size=14 "写入终端数据"
+x=642.6 y=459 w=306.4 h=19 size=12 "关闭不丢数据"
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t02/native/../docs/m0/artifacts/ticket-02/e2e-06-restart-reopened.png
+ok
+ok
+ok
+ok x=0 y=0 w=960 h=640
+x=12 y=14.5 w=141.00261 h=23 size=16 "KART 平铺容器原型"
+x=161.00261 y=16 w=64.6712 h=20 size=13 "活动块：无"
+x=786.8716 y=10 w=83.56421 h=32 size=14 "重置布局"
+x=878.4358 y=10 w=83.56421 h=32 size=14 "关于平铺"
+x=32 y=84 w=896 h=27 size=20 "当前没有打开的视图"
+x=32 y=123 w=896 h=20 size=13 "消息、波形与终端均已关闭；业务数据仍保留在会话运行时。"
+x=46.000004 y=155 w=83.56419 h=32 size=14 "重开消息"
+x=137.56421 y=155 w=83.56418 h=32 size=14 "重开波形"
+x=229.12839 y=155 w=83.56418 h=32 size=14 "重开终端"
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t02/native/../docs/m0/artifacts/ticket-02/e2e-07-empty-state.png
+ok
+ok
+ok
+ok
+ok x=0 y=0 w=960 h=640
+ok id=page/#0/#117440512/#16777216 label="关闭弹窗"
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t02/native/../docs/m0/artifacts/ticket-02/e2e-08-modal-open.png
+ok
+ok
+ok x=0 y=0 w=960 h=640
+ok id=page/#0/#0/#16777217 label="关于平铺"
+ok 0 problems
+x=12 y=14.5 w=141.00261 h=23 size=16 "KART 平铺容器原型"
+x=161.00261 y=16 w=77.57004 h=20 size=13 "活动块：消息"
+x=786.8716 y=10 w=83.56421 h=32 size=14 "重置布局"
+x=878.4358 y=10 w=83.56421 h=32 size=14 "关于平铺"
+x=9 y=59.5 w=27.7821 h=21 size=14 "消息"
+x=445.03577 y=54 w=83.56421 h=32 size=14 "关闭消息"
+x=11 y=97 w=501.59998 h=20 size=13 "业务数据：0 条"
+x=25.000004 y=123 w=111.3463 h=32 size=14 "写入消息数据"
+x=11 y=161 w=501.59998 h=19 size=12 "关闭不丢数据"
+x=540.6 y=59.5 w=27.7821 h=21 size=14 "波形"
+x=881.4358 y=54 w=83.56421 h=32 size=14 "关闭波形"
+x=542.6 y=97 w=406.4 h=20 size=13 "业务数据：0 条"
+x=556.6 y=123 w=111.34631 h=32 size=14 "写入波形数据"
+x=542.6 y=161 w=406.4 h=19 size=12 "关闭不丢数据"
+x=540.6 y=357.5 w=27.7821 h=21 size=14 "终端"
+x=881.4358 y=352 w=83.56421 h=32 size=14 "关闭终端"
+x=542.6 y=395 w=406.4 h=20 size=13 "业务数据：0 条"
+x=556.6 y=421 w=111.34631 h=32 size=14 "写入终端数据"
+x=542.6 y=459 w=406.4 h=19 size=12 "关闭不丢数据"
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t02/native/../docs/m0/artifacts/ticket-02/e2e-09-modal-closed.png
+ok bye
