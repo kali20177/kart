@@ -1,5 +1,5 @@
-$ codesign -dv --verbose=4 $'/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.ZKvUg2/copy root å\206\222ç\203\237/å®\211è£\205 ç\233®å½\225/KART.app'
-Executable=/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.ZKvUg2/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app/Contents/MacOS/kart
+$ codesign -dv --verbose=4 $'/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.MxA5l3/copy root å\206\222ç\203\237/å®\211è£\205 ç\233®å½\225/KART.app'
+Executable=/private/var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-package.MxA5l3/copy root å†’çƒŸ/å®‰è£… ç›®å½•/KART.app/Contents/MacOS/kart
 Identifier=a.out
 Format=app bundle with Mach-O thin (arm64)
 CodeDirectory v=20400 size=60190 flags=0x20002(adhoc,linker-signed) hashes=1878+0 location=embedded
@@ -7,16 +7,16 @@ VersionPlatform=1
 VersionMin=786432
 VersionSDK=1770240
 Hash type=sha256 size=32
-CandidateCDHash sha256=6b78797ee505a6bc57cef0faf9dcd02e06c7d8ed
-CandidateCDHashFull sha256=6b78797ee505a6bc57cef0faf9dcd02e06c7d8eda0f9f7012a06b8a4d09ee9e8
+CandidateCDHash sha256=59a0afe460849937cd36aeeb80e11caf41f9bf64
+CandidateCDHashFull sha256=59a0afe460849937cd36aeeb80e11caf41f9bf6448cdfe8f8da2c6ec68f742c9
 Hash choices=sha256
-CMSDigest=6b78797ee505a6bc57cef0faf9dcd02e06c7d8eda0f9f7012a06b8a4d09ee9e8
+CMSDigest=59a0afe460849937cd36aeeb80e11caf41f9bf6448cdfe8f8da2c6ec68f742c9
 CMSDigestType=2
 Executable Segment base=0
 Executable Segment limit=6209536
 Executable Segment flags=0x1
 Page size=4096
-CDHash=6b78797ee505a6bc57cef0faf9dcd02e06c7d8ed
+CDHash=59a0afe460849937cd36aeeb80e11caf41f9bf64
 Signature=adhoc
 Info.plist=not bound
 TeamIdentifier=not set

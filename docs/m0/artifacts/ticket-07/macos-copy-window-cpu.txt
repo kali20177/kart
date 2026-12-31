@@ -1,2 +1,2 @@
-sandbox_extension_issue_file_to_process failed for /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.ZKvUg2/copy root 冒烟/安装 目录/KART.app: 1 (Operation not permitted)
-owner=KART pid=58017 name=KART layer=0 onscreen=1 width=720 height=592
+sandbox_extension_issue_file_to_process failed for /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T//kart-package.MxA5l3/copy root 冒烟/安装 目录/KART.app: 1 (Operation not permitted)
+owner=KART pid=65339 name=KART layer=0 onscreen=1 width=720 height=592

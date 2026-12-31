@@ -6,12 +6,12 @@
   "appId": "dev.kart.native",
   "deb": {
     "file": "kart_0.1.0_amd64.deb",
-    "bytes": 3805542,
-    "sha256": "be3c12556b7b0ad4152d91e93f207800ff49f010f8285e20fc8a8e67bed78e17"
+    "bytes": 3805544,
+    "sha256": "dae6ca6acbcf83dea18371310d1f6a089a85b167da8a3367f62ed1aba479769e"
   },
   "rawDeb": {
     "file": "kart_0.1.0_amd64.deb",
-    "sha256": "5252019b8d9d9d0c037f83bf406548470df57efc3dcf912ac89bee8d175b3a8d"
+    "sha256": "b9661d22ff42b4c567008427567da726c7a0c487402b4e3c2b3c158cc1565084"
   },
   "builtOn": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
   "go": "go version go1.27.5 darwin/arm64",

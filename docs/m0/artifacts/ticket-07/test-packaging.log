@@ -1,5 +1,5 @@
 == packaging.py self-test ==
-wrote /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-packaging-selftest-g4fhrnlf/output.deb (1340 bytes; Installed-Size 5 KiB, 14 entries)
+wrote /var/folders/0t/dfkt393j0rz0fz74rl8dmdrw0000gn/T/kart-packaging-selftest-xyatmxkk/output.deb (1340 bytes; Installed-Size 5 KiB, 14 entries)
 self-test ok
 == Go release metadata tests ==
 ok  	github.com/kali20177/kart/native/internal/app	0.166s

@@ -1,5 +1,5 @@
 $ xattr -l /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-t07/native/build/packages/kart-0.1.0-darwin-arm64.dmg
 com.apple.FinderInfo: deviddsk
-com.apple.diskimages.recentcksum: i:1280541 on 8DADD01E-4BDD-44FF-BF37-41440887D0CA @ 1798706756 - CRC32:$E9B6FCFC
+com.apple.diskimages.recentcksum: i:1281102 on 8DADD01E-4BDD-44FF-BF37-41440887D0CA @ 1798707287 - CRC32:$77A61358
 com.apple.provenance: 
 [exit 0]

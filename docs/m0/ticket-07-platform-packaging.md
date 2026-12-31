@@ -3,7 +3,7 @@
 - 日期：2026-12-31
 - 环境：macOS 27.3.1（Build 26C91）arm64（Apple M2，Darwin 27.3.0）；Go 1.27.5 darwin/arm64；Viva v0.7.3（`go tool viva` 锁定）。
 - 无 Windows 或 Linux 主机、无已配置的虚拟机或容器镜像（本机有 `qemu-system-x86_64` 可执行文件，但没有客户机镜像，未使用）；未派生额外子代理。
-- 分支：`go-viva-t07`（起点 `go-viva-integration` @ `88d7c17`；完成前已再合并最新集成尖端并重跑测试）。
+- 分支：`go-viva-t07`（起点 `go-viva-integration` @ `88d7c17`；完成前合并了含 ticket 05 的集成尖端 `f9b693e`，合并提交 `32b0fc6` 并重跑测试）。下列产物由合并后的干净工作区构建：`go version -m` 记录 `vcs.revision=32b0fc6c7bcee6369daf1a33274e852d98763778`、`vcs.modified=false`；之后的文档提交不改变应用源码。
 - 产物与证据：安装包本体留在本机 `native/build/packages/`（不入库），manifest、日志、哈希与校验输出复制在 [`docs/m0/artifacts/ticket-07/`](artifacts/ticket-07/)。
 
 **结论先行**：
@@ -137,9 +137,9 @@ keywords = ["串口", "终端", "波形", "Modbus"]
 
 | 产物（本机，不入库） | 大小 | SHA-256 |
 |---|---|---|
-| `native/build/packages/kart-0.1.0-darwin-arm64.dmg` | 3,867,703 B（3.69 MiB） | `9f70493f359363be102996645145ee37a8bef84011c0fb856f9b73b32c013859` |
+| `native/build/packages/kart-0.1.0-darwin-arm64.dmg` | 3,867,722 B（3.69 MiB） | `807f1f27857140436e3e5895ca01875b788e0d878c96a8a3f0d291dab299e7eb` |
 | `KART.app`（bundle 内文件合计） | 7,996,140 B | — |
-| `Contents/MacOS/kart` | 7,750,386 B | `e790720e66d4c23965946d57cff6efec12253185933ccdd8bcdd618c3c2d79ab` |
+| `Contents/MacOS/kart` | 7,750,386 B | `424f34d7a8473388e3bb3f763ffee6a120e055fbddee92fcf61d5b0cd76b1322` |
 | `Contents/Resources/AppIcon.icns` | 177,730 B | 见 `macos-resource-sha256.txt` |
 | `Contents/Resources/LICENSE` | 1,087 B | 与仓库 `LICENSE` 字节一致（verify-app 比对） |
 | `Contents/Resources/THIRD_PARTY_NOTICES.md` | 65,728 B | 见 `macos-resource-sha256.txt` |
@@ -192,8 +192,8 @@ Sealed Resources=none
 
 **隔离属性与首次启动实测**（`verify-macos-gatekeeper.sh`，结果在 `macos-gatekeeper-*.txt`）：
 
-1. 无隔离属性的副本：`xattr -l` 只有 `com.apple.provenance`；`open -n` 后 3 秒内出现进程（pid 58120，命令行指向该副本）→ `launched=yes`。LaunchServices 正常启动，之后脚本结束进程。
-2. 带隔离属性的副本：`xattr -w com.apple.quarantine "0083;<unix 时间>;KART-ticket07;"`，`xattr -l` 显示该值；`spctl --assess --type execute` 仍 exit 1（同上错误）；随后 `open -n` **仍然在 3 秒内启动了进程**（pid 58164，命令行位于 `…/AppTranslocation/<UUID>/d/KART.app/Contents/MacOS/kart`，即系统做了 App Translocation）。**本自动化会话（macOS 27.3.1，无交互 GUI 观察）没有观察到 Gatekeeper 阻止启动**；`spctl --status` 为 enabled。
+1. 无隔离属性的副本：`xattr -l` 只有 `com.apple.provenance`；`open -n` 后 3 秒内出现进程（pid 65542，命令行指向该副本）→ `launched=yes`。LaunchServices 正常启动，之后脚本结束进程。
+2. 带隔离属性的副本：`xattr -w com.apple.quarantine "0083;<unix 时间>;KART-ticket07;"`，`xattr -l` 显示该值；`spctl --assess --type execute` 仍 exit 1（同上错误）；随后 `open -n` **仍然在 3 秒内启动了进程**（pid 65615，命令行位于 `…/AppTranslocation/<UUID>/d/KART.app/Contents/MacOS/kart`，即系统做了 App Translocation）。**本自动化会话（macOS 27.3.1，无交互 GUI 观察）没有观察到 Gatekeeper 阻止启动**；`spctl --status` 为 enabled。
    - 这**不**证明“首次放行流程已验证”：本次设置的是合成隔离属性，系统可能已缓存本机对同一 ad-hoc 二进制的评估结果；也没有看到/点击任何 Gatekeeper 对话框，没有执行“仍要打开”（Open Anyway）或右键“打开”。干净 Mac、macOS 12–26、真实浏览器下载后的隔离属性均未测试 → 交互式首次放行【未认证】。
    - 不放宽结论：Viva 文档与 `spctl` 结果都指向“其他 Mac 上未签名/未公证的包会被 Gatekeeper 拦截，直至用户明确放行”；发布说明必须如实写。
 
@@ -212,8 +212,8 @@ Sealed Resources=none
 
 | 产物（本机，不入库） | 大小 | SHA-256 |
 |---|---|---|
-| 最终 `native/build/packages/kart_0.1.0_amd64.deb` | 3,805,542 B（3.63 MiB） | `be3c12556b7b0ad4152d91e93f207800ff49f010f8285e20fc8a8e67bed78e17` |
-| Viva 原始 `native/build/kart_0.1.0_amd64.deb`（未含声明） | 3,861,932 B（3.68 MiB） | `5252019b8d9d9d0c037f83bf406548470df57efc3dcf912ac89bee8d175b3a8d` |
+| 最终 `native/build/packages/kart_0.1.0_amd64.deb` | 3,805,544 B（3.63 MiB） | `dae6ca6acbcf83dea18371310d1f6a089a85b167da8a3367f62ed1aba479769e` |
+| Viva 原始 `native/build/kart_0.1.0_amd64.deb`（未含声明） | 3,861,938 B（3.68 MiB） | `b9661d22ff42b4c567008427567da726c7a0c487402b4e3c2b3c158cc1565084` |
 | 程序 `usr/bin/kart` | 9,048,291 B | 见 `linux-deb-verify.json` |
 | `THIRD_PARTY_NOTICES.md` | 77,107 B | — |
 | `LICENSE` | 1,087 B | 与仓库一致 |
@@ -311,7 +311,7 @@ go tool viva package --target windows --arch amd64 --format nsis --no-sign \
 
 **本机实际验证到的部分**：
 
-- `go tool viva build --target windows --arch amd64` 成功：`native/build/kart-windows-amd64.exe` 8,059,392 B（7.69 MiB），SHA-256 `cf7999a2160c299a440dc15ca5241a2f2d74b23a03c03bed6267c5b4fd2d4639`（`windows-exe-sha256.txt`）。
+- `go tool viva build --target windows --arch amd64` 成功：`native/build/kart-windows-amd64.exe` 8,059,392 B（7.69 MiB），SHA-256 `f1e5ec9df88b7d1f3ad9853ecf14cad240db37b4ae8abe10a2381c08a282c331`（`windows-exe-sha256.txt`）。
 - PE 头（`windows-pe.txt`）：PE32+、machine 0x8664（x86-64）、GUI 子系统、**subsystem version 10.0**。Viva 的 NSIS 构建器用 `ProgramWindows` 读 PE 子系统版本，10.0 对应 `AtLeastWin10`（拒绝 Windows 10 之前的系统），与 spec 的 Windows 10/11 x64 目标一致。这是交叉编译检查，不是 NSIS 安装包，也不是发布交付物（spec 不发布 zip）。
 - `viva.toml` 的 `windows.publisher = "kali20177"`、`scope = "user"`、`url` 已写入并受测试约束；`--file` 的两份文件语义依据 Viva 源码/文档（`tools/winpkg/extra.go`），未实际打包。
 
@@ -431,26 +431,26 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 
 | 指标 | 冷启动（首次启动新副本） | 热启动（同一副本再次启动） |
 |---|---|---|
-| 启动→窗口在屏，中位数（范围） | **388.76 ms**（378.61–600.55，n=3） | **192.96 ms**（189.67–204.87，n=9） |
-| 首次 Paint 内部中位数（`first-paint`，包初始化起） | 4.302 ms | 2.893 ms |
-| 首次 Paint 外部中位数（Popen→读到 first-paint 行） | 186.74 ms | 11.02 ms |
-| 物理足迹 `footprint` 中位数 | **27.0 MB** | **28.0 MB** |
+| 启动→窗口在屏，中位数（范围） | **364.82 ms**（359.49–423.73，n=3） | **197.32 ms**（187.48–208.26，n=9） |
+| 首次 Paint 内部中位数（`first-paint`，包初始化起） | 3.877 ms | 2.795 ms |
+| 首次 Paint 外部中位数（Popen→读到 first-paint 行） | 164.48 ms | 11.20 ms |
+| 物理足迹 `footprint` 中位数 | **28.0 MB** | **28.0 MB** |
 | `phys_footprint_peak` 中位数 | 31.0 MB | 31.0 MB |
-| `vmmap` 物理足迹 / 峰值中位数 | 27.5 / 31.2 MB | 27.5 / 31.2 MB |
-| `ps` RSS（含共享页，仅对照） | 87.6 MB | 87.5 MB |
+| `vmmap` 物理足迹 / 峰值中位数 | 27.8 / 31.3 MB | 27.7 / 31.2 MB |
+| `ps` RSS（含共享页，仅对照） | 87.7 MB | 87.6 MB |
 | 空闲 CPU（启动后约 3 s） | 0.0% | 0.0% |
 | 窗口 bounds（points，含标题栏；中位数） | 720×592 | 720×592 |
 
-完整逐次样本与定义见 `measure-package.json`、`measure-package.md`、`measure-package.log`。冷启动样本中较慢的一次（600.55 ms）发生在第三次新副本首次启动，另两次 378.61/388.76 ms；这仍在本机测得范围内，不做剔除。
+完整逐次样本与定义见 `measure-package.json`、`measure-package.md`、`measure-package.log`。冷启动三次样本为 423.73、364.82、359.49 ms；热启动 9 次为 187.48–208.26 ms；未剔除任何样本。
 
 ### 8.3 安装包体积
 
 | 产物 | 大小 |
 |---|---|
-| macOS DMG（最终，含声明） | 3,867,703 B（3.69 MiB） |
+| macOS DMG（最终，含声明） | 3,867,722 B（3.69 MiB） |
 | `KART.app` bundle 合计 | 7,996,140 B（7.63 MiB） |
 | macOS 发布可执行文件 | 7,750,386 B（7.39 MiB） |
-| Linux deb 最终 | 3,805,542 B（3.63 MiB） |
+| Linux deb 最终 | 3,805,544 B（3.63 MiB） |
 | Linux deb 内程序 | 9,048,291 B（8.63 MiB） |
 | （Windows 交叉编译 exe，非交付物） | 8,059,392 B（7.69 MiB） |
 
@@ -462,10 +462,10 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 
 ### 8.5 对照 spec 门禁（仅本机、单会话）
 
-- 冷启动 < 1.5 s：本机 388.76 ms 中位（最大样本 600.55 ms）✓（口径为启动→窗口在屏；与 ticket 01 的首次 Paint 口径不同，后者约 3–5 ms）。
-- 热启动 < 1 s：192.96 ms 中位 ✓。
+- 冷启动 < 1.5 s：本机 364.82 ms 中位（最大样本 423.73 ms）✓（口径为启动→窗口在屏；与 ticket 01 的首次 Paint 口径不同，后者约 3–5 ms）。
+- 热启动 < 1 s：197.32 ms 中位 ✓。
 - 空闲 CPU≈0%：0.0% ✓。
-- 单会话空闲内存 ≤ 80 MiB：物理足迹 27–28 MB（峰值 31 MB）✓；`ps` RSS 约 87.5 MB 是共享页口径，不用于该门禁。
+- 单会话空闲内存 ≤ 80 MiB：物理足迹 28 MB（峰值 31 MB）✓；`ps` RSS 约 87.6–87.7 MB 是共享页口径，不用于该门禁。
 - 安装包 < 40 MiB：DMG 3.69 MiB、deb 3.63 MiB ✓；“较旧 Electron 版至少降低 50%”**未评估**——本票没有在本机实测旧 Electron 安装包基线（工作树没有 `release/` 产物）。需要单独测量旧版基线后才能下这个结论。
 - 以上仅为空载启动基线；1 MiB/s 串口、20 万波形点、5000 条消息、5000 行终端、8 小时浸泡等性能/稳定性门禁不在本票范围。Windows 与 Linux 的同等基线【未认证】。
 
@@ -495,15 +495,15 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 
 | 命令 | 结果（2026-12-31 本机） |
 |---|---|
-| `go test ./... -count=1`（`native/`） | 通过：e2e 10.30s；internal/app 0.88s；internal/mcp 2.19s；internal/proto、terminal、theme、tiling、tilingui、ui、waveform、waveformui 全部 ok（`go-test.log`） |
+| `go test ./... -count=1`（`native/`） | 通过：e2e 10.15s；internal/app 0.62s；internal/mcp 1.93s；internal/serial 0.60s（合并 ticket 05 后新增）；internal/proto、terminal、theme、tiling、tilingui、ui、waveform、waveformui 全部 ok（`go-test.log`） |
 | `go test -tags vivahead ./... -count=1` | 通过（额外包含离屏像素/截图测试；`go-test-vivahead.log`） |
 | `go vet ./...` | 通过（无输出；`go-vet.log`） |
 | `go tool viva vet ./...` | 通过（无问题；`viva-vet.log`） |
 | `go tool viva build` | 通过：`build/kart` darwin/arm64，7,750,386 B，stripped；有已知 `ld` 警告（对象为 macOS 13.0 构建、链接目标 12.0；`viva-build.log`） |
 | `./scripts/test-packaging.sh` | 通过（元数据 5 个测试 + `packaging.py self-test` + `bash -n` + `py_compile`；`test-packaging.log`） |
 | `GOOS=linux GOARCH=amd64 go build ./cmd/probe-linux-deps` 与 `go vet` | 通过（`linux-probe-build.txt`） |
-| `./scripts/package-macos.sh` | 执行成功（exit 0）；DMG 3,867,703 B，manifest 见 §2 |
-| `./scripts/package-linux.sh` | 执行成功（exit 0）；deb 3,805,542 B，manifest 见 §3 |
+| `./scripts/package-macos.sh` | 执行成功（exit 0）；DMG 3,867,722 B，manifest 见 §2 |
+| `./scripts/package-linux.sh` | 执行成功（exit 0）；deb 3,805,544 B，manifest 见 §3 |
 | `./scripts/verify-macos-gatekeeper.sh` | 执行成功；结果见 §2.3 |
 | `./scripts/measure-package.sh` | 执行成功；结果见 §8 |
 | `./scripts/package-windows.sh` | 在本机 macOS arm64 按设计拒绝（exit 2，缺 Linux/Windows + `makensis`）；`windows-precheck.txt` |
