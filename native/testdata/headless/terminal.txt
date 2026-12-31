@@ -64,6 +64,17 @@ key left
 type 日本語
 settle 200
 editor
+compose ceshi
+settle 100
+editor
+blur
+settle 150
+editor
+compose nihao
+settle 100
+type 你好
+settle 200
+editor
 texts
 layout
 quit
