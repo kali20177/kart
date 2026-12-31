@@ -1,0 +1,34 @@
+== frame/metrics test (go test ./internal/proto -run TestTerminalFrameTimingAndMemory -count=1 -v) ==
+=== RUN   TestTerminalFrameTimingAndMemory
+    metrics_test.go:118: cell grid: 104x34
+    metrics_test.go:119: paint-only frame (200 samples): p50=258.625µs p95=602.167µs max=905µs mean=316.054µs
+    metrics_test.go:120: feed+frame (80 samples): p50=497.042µs p95=913.042µs max=1.112042ms mean=580.928µs
+    metrics_test.go:121: heap: before=6013240 B after5000=26325112 B delta=20311872 B (19835.8 KiB); TotalAlloc=357439504 B; HeapObjects=6583; GCs=61; goroutines=5
+--- PASS: TestTerminalFrameTimingAndMemory (0.21s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/proto	0.558s
+
+== kernel benchmarks (go test ./internal/terminal -run '^$' -bench BenchmarkKernel -benchmem -count=1) ==
+goos: darwin
+goarch: arm64
+pkg: github.com/kali20177/kart/native/internal/terminal
+cpu: Apple M2
+BenchmarkKernelFeedColored-8          	  442156	      2710 ns/op	  47.23 MB/s	      78 B/op	       1 allocs/op
+BenchmarkKernelFeedChinese-8          	  181531	      6019 ns/op	  30.24 MB/s	     376 B/op	       0 allocs/op
+BenchmarkKernelSnapshot-8             	   10000	    100139 ns/op	  379936 B/op	      42 allocs/op
+BenchmarkKernelScroll5000Snapshot-8   	   14811	     73566 ns/op	  379904 B/op	      41 allocs/op
+PASS
+ok  	github.com/kali20177/kart/native/internal/terminal	4.568s
+
+== real window process footprint (macOS arm64; go build ./cmd/proto-terminal) ==
+binary bytes: 12689810
+-- idle /bin/sh -i PTY --
+ps_rss_kb_cpu:  88320   0.0
+proto-terminal [989]: 64-bit    Footprint: 33 MB (16384 bytes per page)
+    phys_footprint: 33 MB
+    phys_footprint_peak: 36 MB
+-- after 5010 colored/Chinese lines via scripts/terminal-load.sh --
+ps_rss_kb_cpu: 117728   0.0
+proto-terminal [1053]: 64-bit    Footprint: 57 MB (16384 bytes per page)
+    phys_footprint: 57 MB
+    phys_footprint_peak: 66 MB
