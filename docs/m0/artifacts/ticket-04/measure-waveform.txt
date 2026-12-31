@@ -1,0 +1,8 @@
+=== RUN   TestBufferDefaultCapacityAndMemoryBound
+    ring_test.go:144: 200k ring, 3 channels: append 250k in 6ms, memory=6400000 bytes, dropped=50010
+--- PASS: TestBufferDefaultCapacityAndMemoryBound (0.01s)
+=== RUN   TestEnvelopeReusedScratchAllocsAndLatency
+    ring_test.go:381: 200k points x 3 channels, full-window envelope width 1000: 2.288641ms/query
+--- PASS: TestEnvelopeReusedScratchAllocsAndLatency (0.33s)
+PASS
+ok  	github.com/kali20177/kart/native/internal/waveform	0.439s
