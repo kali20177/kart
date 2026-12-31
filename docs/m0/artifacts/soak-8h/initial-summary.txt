@@ -1,0 +1,40 @@
+soak summary: /tmp/kart-m0-soak-8h
+status: in_progress
+complete_8h: false
+observed: 300.0 s (0.08 h) of required 28800 s (8 h)
+samples: 6 (malformed lines skipped: 0)
+started_at: 2026-12-31T23:10:11.471883+08:00
+last_sample_at: 2026-12-31T23:15:11.472388708+08:00
+ended_at: 2026-12-31T23:15:11.472388708+08:00
+planned_end_at: 2027-01-01T07:10:11.471883+08:00
+final.json: absent; process_alive=true
+conservation: ok=true unexpected_lost_bytes=0 fed_bytes=314551828 frames=3931898 evicted_bytes=314151744 overlong_drop_bytes=0 pending_bytes=68
+gc: num_gc=37 total_alloc_bytes=769944304 stw_p50_ms=0.0015 stw_p95_ms=0.0492 stw_max_ms=0.7864 gc_pause_p50_ms=0.0246 gc_pause_p95_ms=0.3277 gc_pause_max_ms=1.0486
+gate indicators (probe-only): duration_8h_met=false complete_8h=false max_window_feed_p95_ms=0.1964 max_window_feed_max_ms=4.2255 max_window_lateness_max_ms=28.6287 windows_feed_max_over_16ms=0 windows_feed_max_over_100ms=0 windows_lateness_max_over_100ms=0 last_4h_covered=false
+metrics:
+  heap_alloc_bytes     first=3.22707e+07 last=3.28591e+07 delta=588384 last_vs_first_pct=1.823 steady(+5m)=3.28591e+07 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=3.22707e+07 last=3.28591e+07 delta=588384 delta_pct=1.823 slope_per_hour=4.86251e+06 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=4/1
+  heap_inuse_bytes     first=3.29646e+07 last=3.42016e+07 delta=1.23699e+06 last_vs_first_pct=3.752 steady(+5m)=3.42016e+07 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=3.29646e+07 last=3.42016e+07 delta=1.23699e+06 delta_pct=3.752 slope_per_hour=1.03781e+07 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=3/2
+  heap_objects         first=6183 last=11664 delta=5481 last_vs_first_pct=88.646 steady(+5m)=11664 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=6183 last=11664 delta=5481 delta_pct=88.646 slope_per_hour=42505.7 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=4/1
+  footprint_bytes      first=3.49805e+07 last=4.1698e+07 delta=6.71749e+06 last_vs_first_pct=19.204 steady(+5m)=4.1698e+07 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=3.49805e+07 last=4.1698e+07 delta=6.71749e+06 delta_pct=19.204 slope_per_hour=-6.97668e+07 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=3/2
+  rss_bytes            first=4.27131e+07 last=6.53885e+07 delta=2.26755e+07 last_vs_first_pct=53.088 steady(+5m)=6.53885e+07 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=4.27131e+07 last=6.53885e+07 delta=2.26755e+07 delta_pct=53.088 slope_per_hour=2.14387e+08 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=4/1
+  goroutines           first=3 last=4 delta=1 last_vs_first_pct=33.333 steady(+5m)=4 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=3 last=4 delta=1 delta_pct=33.333 slope_per_hour=8.57143 monotonic_non_decreasing=true strictly_increasing=false steps(up/down)=1/0
+  open_fds             first=7 last=7 delta=0 last_vs_first_pct=0.000 steady(+5m)=7 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=7 last=7 delta=0 delta_pct=0.000 slope_per_hour=0 monotonic_non_decreasing=true strictly_increasing=false steps(up/down)=0/0
+  retained_bytes       first=0 last=400016 delta=400016 last_vs_first_pct=0.000 steady(+5m)=400016 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=0 last=400016 delta=400016 delta_pct=0.000 slope_per_hour=3.42849e+06 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=2/2
+  store_len            first=0 last=5000 delta=5000 last_vs_first_pct=0.000 steady(+5m)=5000 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=0 last=5000 delta=5000 delta_pct=0.000 slope_per_hour=42857.2 monotonic_non_decreasing=true strictly_increasing=false steps(up/down)=1/0
+  pending_bytes        first=0 last=68 delta=68 last_vs_first_pct=0.000 steady(+5m)=68 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=0 last=68 delta=68 delta_pct=0.000 slope_per_hour=418.286 monotonic_non_decreasing=false strictly_increasing=false steps(up/down)=3/2
+  waveform_points      first=200000 last=200000 delta=0 last_vs_first_pct=0.000 steady(+5m)=200000 (at 300s) last_vs_steady_pct=0.000
+    last4h: covers=false first=200000 last=200000 delta=0 delta_pct=0.000 slope_per_hour=0 monotonic_non_decreasing=true strictly_increasing=false steps(up/down)=0/0
+note: observed span is shorter than 4h; last_4h trends cover the available span only
+note: steady baseline is the first sample at/after 5 minutes
+note: probe-only summary: no Viva window thread, UI heartbeat, real frames, multi-session connect/disconnect/record/send loop or real serial port
+note: G11 is not certified by this summary; see docs/m0/soak-8h.md for scope and remaining evidence
