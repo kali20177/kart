@@ -1,0 +1,187 @@
+proto-mcp raw HTTP smoke (net/http via curl, no SDK client)
+Endpoint: http://127.0.0.1:54581/mcp
+The throwaway token is deliberately absent from this transcript and from all artifacts.
+
+### OPTIONS /mcp without Authorization (expect 401)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Www-Authenticate: Bearer realm="kart-mcp"
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 25
+
+{"error":"unauthorized"}
+
+
+### GET /mcp without Authorization (expect 401)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Www-Authenticate: Bearer realm="kart-mcp"
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 25
+
+{"error":"unauthorized"}
+
+
+### POST /mcp without Authorization (expect 401)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Www-Authenticate: Bearer realm="kart-mcp"
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 25
+
+{"error":"unauthorized"}
+
+
+### DELETE /mcp without Authorization (expect 401)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Www-Authenticate: Bearer realm="kart-mcp"
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 25
+
+{"error":"unauthorized"}
+
+
+### OPTIONS /mcp with Authorization (expect 204 and Allow)
+HTTP/1.1 204 No Content
+Allow: GET, POST, DELETE, OPTIONS
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+
+
+
+### PUT /mcp with Authorization (expect 405 and Allow)
+HTTP/1.1 405 Method Not Allowed
+Allow: GET, POST, DELETE, OPTIONS
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 19
+
+Method Not Allowed
+
+
+### POST /mcp initialize (expect 200, text/event-stream, Mcp-Session-Id)
+HTTP status: 200
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+Mcp-Session-Id: QEJRI5ESGXDAU7XQCVEQF727SR
+X-Accel-Buffering: no
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"tools":{"listChanged":true}},"protocolVersion":"2025-11-25","serverInfo":{"name":"kart-mcp-prototype","version":"0.0.1"}}}
+
+
+
+### POST notifications/initialized (expect 202)
+HTTP status: 202
+HTTP/1.1 202 Accepted
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 0
+
+
+
+### POST tools/list (expect 200)
+HTTP status: 200
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+X-Accel-Buffering: no
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":2,"result":{"ttlMs":0,"cacheScope":"public","tools":[{"description":"Prototype echo tool; returns the text unchanged. Optional delay_ms is test-only. Does not touch any session.","inputSchema":{"type":"object","properties":{"text":{"type":"string","description":"text echoed back unchanged"},"delay_ms":{"type":"integer","description":"optional prototype-only delay in milliseconds (0-10000), used to test timeout and cancellation"}},"required":["text"],"additionalProperties":false},"name":"echo","outputSchema":{"type":"object","properties":{"text":{"type":"string"},"delay_ms":{"type":"integer"}},"required":["text"],"additionalProperties":false}},{"description":"Prototype liveness check; returns pong. Does not touch any session.","inputSchema":{"type":"object","additionalProperties":false},"name":"ping","outputSchema":{"type":"object","properties":{"pong":{"type":"boolean"},"note":{"type":"string"}},"required":["pong"],"additionalProperties":false}}]}}
+
+
+
+### POST tools/call ping (expect 200)
+HTTP status: 200
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+X-Accel-Buffering: no
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"note\":\"kart mcp prototype\",\"pong\":true}"}],"structuredContent":{"note":"kart mcp prototype","pong":true}}}
+
+
+
+### POST tools/call echo (expect 200)
+HTTP status: 200
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+X-Accel-Buffering: no
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"{\"text\":\"hello from curl\"}"}],"structuredContent":{"text":"hello from curl"}}}
+
+
+
+### POST tools/call unknown tool send_bytes (JSON-RPC error) (expect 200)
+HTTP status: 200
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+X-Accel-Buffering: no
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":5,"error":{"code":-32602,"message":"unknown tool \"send_bytes\""}}
+
+
+
+### DELETE /mcp with session (expect 204, empty body)
+HTTP status: 204
+
+
+### POST tools/list with the deleted session (expect 404)
+HTTP status: 404
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Thu, 31 Dec 2026 08:18:38 GMT
+Content-Length: 18
+
+session not found
+
+
+### After SIGTERM: curl the old endpoint (expect connection failure)
+  curl: (7) Failed to connect to 127.0.0.1 port 54581 after 0 ms: Could not connect to server
+
+### Server log (stderr)
+time=2026-12-31T16:18:38.000+08:00 level=INFO msg="mcp prototype server started" addr=127.0.0.1:54581 path=/mcp
+time=2026-12-31T16:18:38.056+08:00 level=WARN msg="mcp auth rejected" method=OPTIONS path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.056+08:00 level=INFO msg="mcp http request" method=OPTIONS path=/mcp status=401 duration=33µs
+time=2026-12-31T16:18:38.064+08:00 level=WARN msg="mcp auth rejected" method=GET path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.064+08:00 level=INFO msg="mcp http request" method=GET path=/mcp status=401 duration=26µs
+time=2026-12-31T16:18:38.071+08:00 level=WARN msg="mcp auth rejected" method=POST path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.071+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=401 duration=28µs
+time=2026-12-31T16:18:38.078+08:00 level=WARN msg="mcp auth rejected" method=DELETE path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.078+08:00 level=INFO msg="mcp http request" method=DELETE path=/mcp status=401 duration=22µs
+time=2026-12-31T16:18:38.085+08:00 level=INFO msg="mcp http request" method=OPTIONS path=/mcp status=204 duration=5µs
+time=2026-12-31T16:18:38.092+08:00 level=INFO msg="mcp http request" method=PUT path=/mcp status=405 duration=20µs
+time=2026-12-31T16:18:38.100+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=476µs
+time=2026-12-31T16:18:38.116+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=202 duration=30µs
+time=2026-12-31T16:18:38.127+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=248µs
+time=2026-12-31T16:18:38.144+08:00 level=INFO msg="mcp tool call" tool=ping duration=2µs result=ok
+time=2026-12-31T16:18:38.144+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=234µs
+time=2026-12-31T16:18:38.157+08:00 level=INFO msg="mcp tool call" tool=echo duration=2µs result=ok
+time=2026-12-31T16:18:38.157+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=176µs
+time=2026-12-31T16:18:38.171+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=114µs
+time=2026-12-31T16:18:38.184+08:00 level=INFO msg="mcp http request" method=DELETE path=/mcp status=204 duration=18µs
+time=2026-12-31T16:18:38.193+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=404 duration=16µs
+time=2026-12-31T16:18:38.200+08:00 level=INFO msg="mcp prototype server stopped" addr=127.0.0.1:54581

@@ -1,0 +1,22 @@
+time=2026-12-31T16:18:38.000+08:00 level=INFO msg="mcp prototype server started" addr=127.0.0.1:54581 path=/mcp
+time=2026-12-31T16:18:38.056+08:00 level=WARN msg="mcp auth rejected" method=OPTIONS path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.056+08:00 level=INFO msg="mcp http request" method=OPTIONS path=/mcp status=401 duration=33µs
+time=2026-12-31T16:18:38.064+08:00 level=WARN msg="mcp auth rejected" method=GET path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.064+08:00 level=INFO msg="mcp http request" method=GET path=/mcp status=401 duration=26µs
+time=2026-12-31T16:18:38.071+08:00 level=WARN msg="mcp auth rejected" method=POST path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.071+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=401 duration=28µs
+time=2026-12-31T16:18:38.078+08:00 level=WARN msg="mcp auth rejected" method=DELETE path=/mcp reason=missing_or_malformed
+time=2026-12-31T16:18:38.078+08:00 level=INFO msg="mcp http request" method=DELETE path=/mcp status=401 duration=22µs
+time=2026-12-31T16:18:38.085+08:00 level=INFO msg="mcp http request" method=OPTIONS path=/mcp status=204 duration=5µs
+time=2026-12-31T16:18:38.092+08:00 level=INFO msg="mcp http request" method=PUT path=/mcp status=405 duration=20µs
+time=2026-12-31T16:18:38.100+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=476µs
+time=2026-12-31T16:18:38.116+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=202 duration=30µs
+time=2026-12-31T16:18:38.127+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=248µs
+time=2026-12-31T16:18:38.144+08:00 level=INFO msg="mcp tool call" tool=ping duration=2µs result=ok
+time=2026-12-31T16:18:38.144+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=234µs
+time=2026-12-31T16:18:38.157+08:00 level=INFO msg="mcp tool call" tool=echo duration=2µs result=ok
+time=2026-12-31T16:18:38.157+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=176µs
+time=2026-12-31T16:18:38.171+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=200 duration=114µs
+time=2026-12-31T16:18:38.184+08:00 level=INFO msg="mcp http request" method=DELETE path=/mcp status=204 duration=18µs
+time=2026-12-31T16:18:38.193+08:00 level=INFO msg="mcp http request" method=POST path=/mcp status=404 duration=16µs
+time=2026-12-31T16:18:38.200+08:00 level=INFO msg="mcp prototype server stopped" addr=127.0.0.1:54581
