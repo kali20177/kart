@@ -204,6 +204,8 @@ Sealed Resources=none
 
 **2026-12-31 真实 GUI 交互式复验**（详见 [real-window-verification.md](real-window-verification.md)，证据 `docs/m0/artifacts/real-window/gatekeeper/`）：用 `package-macos.sh` 重新产出的 DMG（3,867,715 B，SHA-256 `e339c19d5025fd57ddc2d108dafd9eefb66c2138369c29b2a3786c9515643839`）复制 `KART.app` 到临时目录并写入 `com.apple.quarantine "0083;…;KART-realwin;"` 后 `open -n`：进程从 AppTranslocation 启动但 CGWindowList 中无任何在屏窗口，屏幕弹出 `CoreServicesUIAgent` 提示「“KART.app”已损坏，无法打开。你应该将它移到废纸篓。“qi083”于未知日期下载了此文件。」，按钮只有 `取消`/`移到废纸篓`；点 `取消` 后进程消失。打开「系统设置 → 隐私与安全性」滚到「安全性」区域，没有 KART 的阻止条目，也没有「仍要打开」按钮。原因：当前 bundle 的可执行文件只有 linker ad-hoc 签名且 `Info.plist=not bound`（`Identifier=a.out`），被系统判为「已损坏」而非「无法验证开发者」，因此 Open Anyway 路径不存在。要验证/提供「仍要打开」，至少需先给 `.app` 做有效 bundle ad-hoc 重签（使提示变为「无法验证开发者」），或按发布要求做 Developer ID 签名与公证；本次未改包、未改系统安全设置，临时副本已删除。
 
+**2026-12-31 ad-hoc 重签修复与首次放行复验**（详见 [gatekeeper-adhoc-verification.md](gatekeeper-adhoc-verification.md)，证据 `docs/m0/artifacts/ticket-07/gatekeeper-adhoc/`）：`package-macos.sh` 现在在注入 LICENSE/声明**之后**、`hdiutil create` **之前**对最终 `.app` 执行 ad-hoc 重签（`codesign --force --timestamp=none --options runtime --sign -`，随后 `codesign --verify --deep --strict` 校验）。重建 DMG **3,822,711 B**，SHA-256 `783e4c8510e4c04a15416a06350399a21be36fb565606a00368bd646f8fd5106`；manifest `signed=false, signing="ad-hoc", notarized=false`（无开发者证书、不公证）。`codesign -dv`：`Identifier=dev.kart.native`、`flags=0x10002(adhoc,runtime)`、`Signature=adhoc`、`Sealed Resources version=2 rules=13 files=3`；`codesign --verify --deep --strict` **exit 0**（`valid on disk` / `satisfies its Designated Requirement`）；`spctl --assess` 仍 **rejected**，DMG 仍 `source=no usable signature`。真实 GUI 复验：从 DMG 复制并写入 `com.apple.quarantine "0083;…;KART-adhoc;"` 的副本首次 `open -n` 弹出「**未打开“KART.app”——Apple 无法验证“KART.app”是否包含可能危害 Mac 安全或泄漏隐私的恶意软件**」（按钮 完成 / 移到废纸篓），**不再是「已损坏」**；点「完成」后进程消失，系统设置「隐私与安全性 → 安全性」出现「已阻止“KART.app”以保护 Mac」与「**仍要打开**」按钮；点「仍要打开」出现确认框「打开“KART.app”？…」，再点「仍要打开」后，约 2 分钟时再次 `open -n`，两个 AppTranslocation 实例均出现 **720×592 的 KART 在屏窗口**（原实例在确认后约 6 秒内未出窗，时序未进一步归因）。未改系统安全设置、未清隔离属性；macOS 12 真机、干净机器与真实浏览器下载隔离仍未认证；详见新文档 §3–§4。
+
 **macOS 12 兼容性**：`LSMinimumSystemVersion=12.0` 已写入 Info.plist；构建仍有 Go 标准库对象以 13.0 构建、链接目标 12.0 的已知 `ld` 警告。本机是 macOS 27.3.1，没有 macOS 12 机器 → macOS 12 真机启动【未认证】。
 
 ## 3. Ubuntu 22.04 / 24.04 / 26.04 amd64 deb【交叉构建与结构已验证；安装运行未认证】
@@ -515,13 +517,13 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 
 1. **Windows**：NSIS 安装包未构建；Windows 10/11 实机或虚拟机的安装、启动、SmartScreen、CPU 光栅、串口、对话框、卸载均未认证；需要 Windows 或 Linux + `makensis` 构建机与 Windows VM/主机。
 2. **Ubuntu**：22.04/24.04/26.04 三个版本的 apt/dpkg 安装、X11/Wayland 启动、IME、文件对话框、通知、串口、卸载均未认证；需要三台 VM/主机。deb 由 Python 重写，已通过结构与 md5 校验，但尚未经 `dpkg-deb`/`dpkg` 实跑。
-3. **macOS**：macOS 12 真机未测（构建有已知 `ld` 警告）；交互式 Gatekeeper 首次打开已在真实 GUI 复验：带隔离属性的当前产物被系统判为「已损坏」，对话框只有 取消/移到废纸篓，系统设置无「仍要打开」条目（[real-window-verification.md](real-window-verification.md)），因此「仍要打开」/右键打开路径未实测（系统不提供）；要获得该路径需先修复 bundle 签名（有效 ad-hoc 重签使提示为「无法验证开发者」，或 Developer ID 签名+公证）。干净机器、真实浏览器下载隔离、macOS 13–26 的行为未测；此前无交互会话中合成隔离副本在 `spctl` 拒绝下仍被 `open` 启动（AppTranslocation）与本次 GUI 拦截相反，不能推广为“不会拦截”。
+3. **macOS**：macOS 12 真机未测（构建有已知 `ld` 警告）。交互式 Gatekeeper 首次打开已完成两轮真实 GUI 复验：未签产物被报「已损坏」、无「仍要打开」（[real-window-verification.md](real-window-verification.md)）；ad-hoc 重签后走标准「未打开 / Apple 无法验证 → 完成 → 系统设置 → 仍要打开 → 确认 → 仍要打开」路径，放行后再次 `open -n` 可见 720×592 在屏窗口（[gatekeeper-adhoc-verification.md](gatekeeper-adhoc-verification.md)）。确认框点「仍要打开」后原实例未在 6 秒内出窗，时序未归因；右键「打开」路径未单独测试。干净机器、真实浏览器下载隔离、macOS 13–26 的行为未测；此前无交互会话中合成隔离副本在 `spctl` 拒绝下仍被 `open` 启动（AppTranslocation）与 GUI 拦截相反，不能推广为“不会拦截”。
 4. **最小窗口尺寸**：只有配置与单测（520×420），OS 层强制未验证。
 5. **旧 Electron 基线**：本票未测，“较旧版降低 50%”未评估；DMG/deb 体积与启动/内存数据只能证明本实现自身的基线。
 6. **CI 草案**：未在 GitHub Actions 运行；`ubuntu-26.04` runner 标签可用性待确认；CI 不能替代 Windows/macOS/Linux 人工验收。
 7. **KART 功能与 Linux 依赖**：M0 的界面尚无文件对话框/通知调用点；接入后需按 §6 的矩阵复测。`libnotify-bin` 未列硬依赖，等有通知功能再决定。
 8. **Linux 原生文本输入**：v0.7.3 已有修复（上游 X11/KDE 验证），但目标 Ubuntu 的 Wayland/GTK shell、IME、中键 PRIMARY 粘贴未验证；失败时的自绘替代方案与验收见 §5.3，尚未实现。
-9. **签名**：Viva 未签名 `KART.app` 的 `codesign --verify` 在注入前后都失败（linker ad-hoc、Info.plist 未绑定）；本票未做 ad-hoc bundle 重签，也没有 Developer ID/公证（按 spec 不做）。这属于未签名产物的已知状态；2026-12-31 真实 GUI 首次打开因此显示「已损坏」且没有「仍要打开」（[real-window-verification.md](real-window-verification.md)），P0 若要允许用户手动放行需先评估 bundle ad-hoc 重签。
+9. **签名**：已改为对注入声明后的 `.app` 做 bundle ad-hoc 重签（`codesign --sign -`，见 §2.3 与 [gatekeeper-adhoc-verification.md](gatekeeper-adhoc-verification.md)）；`codesign --verify --deep --strict` exit 0，隔离首次打开因此获得「仍要打开」路径。仍无 Developer ID 证书、未公证（按 spec 不做），`spctl --assess` 仍拒绝；ad-hoc 只在本机有效，不能替代发布签名。
 10. **DMG 不逐字节可重现**（HFS+ 时间戳）；deb 的最终字节由 Python gzip 决定，跨 Python 版本可能不同；都需要记录每次构建的 SHA-256。
 
 **对 M0 判断的建议**：macOS 侧已有可复核的 DMG、启动冒烟与性能基线；Linux 侧只有可复核的 deb 试样与结构校验；Windows 侧没有安装包。三平台 M0 门禁（尤其 Windows 10/11 实测与 Ubuntu X11/Wayland 实测）需在拿到对应主机/虚拟机后按本票的脚本与步骤补齐，本票不代填“已通过”。

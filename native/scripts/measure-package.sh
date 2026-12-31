@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Measure the packaged macOS app as shipped: mount the unsigned DMG, copy
+# Measure the packaged macOS app as shipped: mount the ad-hoc signed DMG, copy
 # KART.app out, then record launch-to-on-screen-window, idle physical footprint,
 # idle CPU and the default window size for cold and hot launches.
 #

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Build the unsigned KART macOS arm64 DMG.
+# Build the KART macOS arm64 DMG, ad-hoc signed for local first launch.
 #
 # `viva package --format app --no-sign` builds the bundle; this script then
 # injects LICENSE and THIRD_PARTY_NOTICES.md into Contents/Resources (viva
-# package has no extra-file option for macOS), builds the read-only DMG with
+# package has no extra-file option for macOS), re-signs the final bundle ad hoc
+# so the signature seals the injected resources, builds the read-only DMG with
 # hdiutil, mounts it, verifies the contents and launches a copy from a path
 # containing spaces and Chinese characters to confirm an on-screen window.
-# Signing and notarisation are deliberately not performed.
+# Ad hoc means no developer certificate and no notarisation: Gatekeeper still
+# makes the user approve the first launch of a downloaded copy.
 #
 # Usage: native/scripts/package-macos.sh
 # Host:  macOS arm64 with the Go toolchain and Xcode Command Line Tools.
@@ -49,6 +51,13 @@ mkdir -p "$STAGE"
   --app "$APP" --expect-version "$VERSION" --expect-id "$ID" --expect-min-system "12.0" \
   --license "$PACKAGE_REPO/LICENSE" > "$EVIDENCE/macos-app-verify.json"
 
+# Ad-hoc sign the bundle *after* the notices are injected so the signature
+# seals them, and before the DMG is built so the DMG ships the signed bundle.
+# Without this the executable only has the linker's ad-hoc stub (Identifier
+# a.out, Info.plist not bound) and macOS reports a quarantined copy as damaged.
+echo "== ad-hoc sign and verify KART.app =="
+package_sign_adhoc_app "$APP" 2>&1 | tee -a "$EVIDENCE/macos-build.log"
+
 # The DMG holds the bundle and the conventional /Applications shortcut.
 DMG_STAGE="$PACKAGE_WORK/dmg"
 mkdir -p "$DMG_STAGE"
@@ -81,9 +90,10 @@ ditto "$MOUNT/KART.app" "$COPY_ROOT/安装 目录/KART.app"
 VIVA_SOFTWARE_RENDERING=1 "$PACKAGE_ROOT/scripts/check-window.sh" \
   "$COPY_ROOT/安装 目录/KART.app/Contents/MacOS/kart" > "$EVIDENCE/macos-copy-window-cpu.txt" 2>&1
 
-# Gatekeeper and signature facts: an unsigned bundle is expected to be rejected
-# by spctl and to carry only the linker's ad-hoc signature on its executable.
-# These commands are read-only assessments; the launch override is not faked.
+# Gatekeeper and signature facts: the bundle carries a valid ad-hoc signature
+# but no Developer ID, so spctl still rejects it on a machine other than the
+# one that built it. These commands are read-only assessments; the first-launch
+# approval is a user action and is not faked here.
 package_record "$EVIDENCE/macos-codesign-app.txt" codesign -dv --verbose=4 "$COPY_ROOT/安装 目录/KART.app"
 package_record "$EVIDENCE/macos-codesign-verify.txt" codesign --verify --deep --strict --verbose=2 "$COPY_ROOT/安装 目录/KART.app"
 package_record "$EVIDENCE/macos-spctl-app.txt" spctl --assess --type execute --verbose=4 "$COPY_ROOT/安装 目录/KART.app"
@@ -132,7 +142,11 @@ def command(*args):
 manifest = {
     "target": "darwin/arm64",
     "platform": "macOS 12+ (LSMinimumSystemVersion 12.0)",
+    # signed=false: no Developer ID certificate and no notarisation. The final
+    # bundle does carry an ad-hoc signature, recorded as signing=ad-hoc, so
+    # Gatekeeper's first-launch dialog offers the user an approval path.
     "signed": False,
+    "signing": "ad-hoc",
     "notarized": False,
     "version": version,
     "appId": app_id,
@@ -148,7 +162,7 @@ manifest = {
         "system": platform.platform(),
         "go": command("go", "version"),
     },
-    "instructions": "Build: native/scripts/package-macos.sh. The DMG is produced by hdiutil from the bundle viva package built; LICENSE and THIRD_PARTY_NOTICES.md are injected into Contents/Resources first.",
+    "instructions": "Build: native/scripts/package-macos.sh. The DMG is produced by hdiutil from the bundle viva package built; LICENSE and THIRD_PARTY_NOTICES.md are injected into Contents/Resources first and the bundle is then re-signed ad hoc (codesign --sign -). Ad hoc is local only: Gatekeeper still requires the user to approve the first launch of a downloaded copy.",
 }
 Path(out).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(manifest, ensure_ascii=False, indent=2))

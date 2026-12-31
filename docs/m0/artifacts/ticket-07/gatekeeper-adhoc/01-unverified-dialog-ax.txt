@@ -1,0 +1,9 @@
+process=CoreServicesUIAgent pid=10502
+window role=AXWindow
+AXImage | desc=警告 | value=missing value | title=missing value | position=849253
+AXStaticText | desc=文本 | value=未打开“KART.app” | title=missing value | position=851333
+AXStaticText | desc=文本 | value=Apple无法验证“KART.app”是否包含可能危害Mac安全或泄漏隐私的恶意软件。 | title=missing value | position=851359
+AXButton | desc=帮助 | value=missing value | title=missing value | position=1049245
+AXButton | desc=按钮 | value=missing value | title=完成 | position=845424
+AXButton | desc=按钮 | value=missing value | title=移到废纸篓 | position=963424
+
