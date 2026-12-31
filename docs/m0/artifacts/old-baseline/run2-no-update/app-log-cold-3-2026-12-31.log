@@ -1,0 +1,27 @@
+[2026-12-31T14:05:50.799Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T14:05:50.800Z] [INFO] [updater] feed override: http://127.0.0.1:9/
+[2026-12-31T14:05:51.361Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run2-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:05:51.566Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run2-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:05:55.976Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T14:05:55.976Z] [INFO] [updater] Checking for update
+[2026-12-31T14:05:55.978Z] [INFO] [updater] Generated new staging user ID: 0fbfe86f-1129-5b81-aea9-551bc0414612
+[2026-12-31T14:05:55.988Z] [ERROR] [updater] Error: Error: net::ERR_UNSAFE_PORT
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T14:05:55.988Z] [ERROR] [updater] autoUpdater error: net::ERR_UNSAFE_PORT
+[2026-12-31T14:05:55.988Z] [ERROR] [updater] check failed: net::ERR_UNSAFE_PORT
+[2026-12-31T14:06:11.999Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T14:06:12.470Z] [INFO] [main] 应用退出
+[2026-12-31T14:06:21.214Z] [INFO] [main] 应用启动: v0.1.0 electron=31.7.7 chrome=126.0.6478.234 node=20.18.0 platform=darwin/arm64
+[2026-12-31T14:06:21.218Z] [INFO] [updater] feed override: http://127.0.0.1:9/
+[2026-12-31T14:06:21.769Z] [INFO] [serial] driver resolved: serialport (file:///private/tmp/kart-old-baseline/run2-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:06:21.973Z] [INFO] [app] boot: KART v0.1.0 (b363139) driver=serialport (file:///private/tmp/kart-old-baseline/run2-work/cold-3/KART.app/Contents/Resources/app.asar/dist/assets/index-BLjW4vVB.js:59)
+[2026-12-31T14:06:26.367Z] [INFO] [updater] checking for updates (current v0.1.0)
+[2026-12-31T14:06:26.367Z] [INFO] [updater] Checking for update
+[2026-12-31T14:06:26.378Z] [ERROR] [updater] Error: Error: net::ERR_UNSAFE_PORT
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:2:114978)
+    at SimpleURLLoaderWrapper.emit (node:events:519:28)
+[2026-12-31T14:06:26.378Z] [ERROR] [updater] autoUpdater error: net::ERR_UNSAFE_PORT
+[2026-12-31T14:06:26.378Z] [ERROR] [updater] check failed: net::ERR_UNSAFE_PORT
+[2026-12-31T14:06:41.999Z] [ERROR] [main] Renderer process gone: reason=killed exitCode=15
+[2026-12-31T14:06:42.498Z] [INFO] [main] 应用退出

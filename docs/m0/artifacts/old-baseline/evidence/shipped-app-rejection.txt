@@ -1,0 +1,49 @@
+== date
+Thu Dec 31 21:54:10 CST 2026
+== sw_vers
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+Darwin kali-mufasadeMac-mini.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8112 arm64
+cores=8 mem_bytes=8589934592
+== session shell env
+ELECTRON_RUN_AS_NODE=1
+
+== shipped bundle (unmodified extraction of release/KART-0.1.0-arm64.zip)
+-- plist
+com.kart.app
+0.1.0
+KART
+-- codesign -dv
+Executable=/private/tmp/kart-old-baseline/app/KART.app/Contents/MacOS/KART
+Identifier=Electron
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=513 flags=0x20002(adhoc,linker-signed) hashes=13+0 location=embedded
+VersionPlatform=1
+VersionMin=720896
+VersionSDK=917504
+Hash type=sha256 size=32
+CandidateCDHash sha256=5195eea81093e7c5d09a8729e1d258d6e633733b
+CandidateCDHashFull sha256=5195eea81093e7c5d09a8729e1d258d6e633733b00347df2b33dcaaeec7cc479
+Hash choices=sha256
+CMSDigest=5195eea81093e7c5d09a8729e1d258d6e633733b00347df2b33dcaaeec7cc479
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=16384
+Executable Segment flags=0x1
+Page size=4096
+CDHash=5195eea81093e7c5d09a8729e1d258d6e633733b
+Signature=adhoc
+Info.plist=not bound
+-- codesign --verify
+app/KART.app: code has no resources but signature indicates they must be present
+verify_rc=0
+-- spctl
+app/KART.app: notarization indicates this code has been revoked
+spctl_rc=0
+-- xattr
+com.apple.provenance: 
+-- executable
+app/KART.app/Contents/MacOS/KART: Mach-O 64-bit executable arm64
+ad7527eeeef19f3f1526ff5d9580b7a1635d16b014098021567ede866b7908e5  app/KART.app/Contents/MacOS/KART
+8e2fc08dadc268293dbb52f06d102a018b6459a9dbad2eb3b087be11990fbd14  app/KART.app/Contents/Resources/app.asar

@@ -1,0 +1,4 @@
+main-run screenshots at window+2s (OCR via Vision, scripts/ocr.swift):
+cold-1: ••● KART 串口调试助手 
+hot-1:  (empty = no recognisable text)
+UI-loaded evidence: settled/*/idle-*.ocr.txt at 15 s and 30 s targets.

@@ -1,0 +1,49 @@
+======================================================================
+KART [53604]: 64-bit    Footprint: 52 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  23 MB        0 B          0 B        828    App-Specific Tag 14
+  12 MB        0 B          0 B       8935    App-Specific Tag 16
+6224 KB      16 KB          0 B       1100    __DATA_CONST
+2228 KB        0 B          0 B       1054    __DATA
+1500 KB        0 B          0 B       1022    __DATA_DIRTY
+1136 KB        0 B          0 B          4    Malloc Small
+1106 KB        0 B          0 B          1    page table
+ 992 KB        0 B          0 B         76    Stack
+ 976 KB        0 B          0 B         41    Untagged
+ 768 KB        0 B          0 B         12    Malloc Metadata
+ 624 KB        0 B          0 B         39    CoreAnimation
+ 496 KB        0 B          0 B          7    CoreUI Image Data
+ 398 KB        0 B          0 B        566    __AUTH
+ 224 KB        0 B          0 B          1    Dispatch Continuations
+ 189 KB        0 B          0 B       2778    unused dyld shared cache area
+ 128 KB        0 B          0 B          1    Accelerate Framework
+  96 KB        0 B          0 B          4    Mach Message
+  80 KB        0 B          0 B          1    Malloc Tiny
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  64 KB        0 B          0 B          2    IOAccelerator
+  48 KB        0 B          0 B          3    IOKit
+  37 KB        0 B          0 B          1    __OBJC_RW
+  32 KB        0 B          0 B          1    Activity Tracing
+  32 KB        0 B          0 B          2    OS Alloc Once
+  32 KB        0 B          0 B          2    CoreGraphics
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    IOAccelerator (graphics)
+  16 KB        0 B          0 B          2    Foundation
+  16 KB        0 B          0 B          1    ColorSync
+    0 B      39 MB          0 B       1187    __TEXT
+    0 B      17 MB          0 B         54    mapped file
+    0 B     608 KB          0 B         11    __LINKEDIT
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1084    __AUTH_CONST
+    ---        ---          ---        ---    ---
+  52 MB      57 MB          0 B      18831    TOTAL
+
+Auxiliary data:
+    phys_footprint: 52 MB
+    phys_footprint_peak: 54 MB
+

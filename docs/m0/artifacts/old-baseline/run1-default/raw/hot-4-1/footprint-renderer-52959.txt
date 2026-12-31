@@ -1,0 +1,43 @@
+======================================================================
+KART Helper (Renderer) [52959]: 64-bit    Footprint: 124 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  60 MB        0 B          0 B       1462    App-Specific Tag 14
+  53 MB        0 B          0 B       9202    App-Specific Tag 16
+6176 KB      64 KB          0 B       1081    __DATA_CONST
+1577 KB        0 B          0 B       1035    __DATA
+ 929 KB        0 B          0 B          1    page table
+ 626 KB        0 B          0 B       1008    __DATA_DIRTY
+ 528 KB        0 B          0 B         30    Stack
+ 528 KB        0 B          0 B         10    Malloc Metadata
+ 432 KB        0 B          0 B         20    Untagged
+ 288 KB        0 B          0 B          5    Malloc Small
+ 134 KB        0 B          0 B       2767    unused dyld shared cache area
+  96 KB        0 B          0 B          1    Malloc Tiny
+  96 KB        0 B          0 B          1    Dispatch Continuations
+  80 KB        0 B          0 B          4    __TPRO_CONST
+  64 KB        0 B          0 B          2    Mach Message
+  57 KB        0 B          0 B        552    __AUTH
+  37 KB        0 B          0 B          1    __OBJC_RW
+  16 KB        0 B          0 B          1    ColorSync
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          1    Activity Tracing
+    0 B        0 B        32 KB          4    Image IO
+    0 B      48 MB          0 B       1167    __TEXT
+    0 B    8224 KB          0 B         16    mapped file
+    0 B     576 KB          0 B          7    __LINKEDIT
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B       1068    __AUTH_CONST
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          2    App-Specific Tag 1
+    0 B        0 B          0 B          1    __OBJC_RO
+    ---        ---          ---        ---    ---
+ 124 MB      57 MB        32 KB      19455    TOTAL
+
+Auxiliary data:
+    phys_footprint: 124 MB
+    phys_footprint_peak: 124 MB
+

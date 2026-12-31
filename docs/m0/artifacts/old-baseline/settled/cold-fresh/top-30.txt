@@ -1,0 +1,32 @@
+Processes: 614 total, 2 running, 612 sleeping, 4241 threads 
+2026/12/31 22:02:29
+Load Avg: 7.32, 5.73, 5.62 
+CPU usage: 11.3% user, 16.30% sys, 72.66% idle 
+SharedLibs: 249M resident, 38M data, 36M linkedit.
+MemRegions: 607026 total, 1434M resident, 80M private, 767M shared.
+PhysMem: 7572M used (1719M wired, 3211M compressor), 120M unused.
+VM: 326T vsize, 57G framework vsize, 2479328(0) swapins, 3125461(0) swapouts.
+Networks: packets: 36683752/31G in, 35197219/27G out.
+Disks: 90704946/1640G read, 13602960/234G written.
+
+PID    %CPU COMMAND         
+55502  0.0  KART Helper (Ren
+55500  0.0  KART Helper     
+55499  0.0  KART Helper (GPU
+55477  0.0  KART            
+Processes: 614 total, 5 running, 609 sleeping, 4242 threads 
+2026/12/31 22:02:30
+Load Avg: 7.32, 5.73, 5.62 
+CPU usage: 21.62% user, 16.13% sys, 62.24% idle 
+SharedLibs: 249M resident, 38M data, 36M linkedit.
+MemRegions: 0 total, 0B resident, 80M private, 767M shared.
+PhysMem: 7583M used (1703M wired, 3072M compressor), 108M unused.
+VM: 326T vsize, 57G framework vsize, 2479348(20) swapins, 3125461(0) swapouts.
+Networks: packets: 36683839/31G in, 35197308/27G out.
+Disks: 90706434/1640G read, 13602962/234G written.
+
+PID    %CPU COMMAND         
+55502  0.0  KART Helper (Ren
+55499  0.0  KART Helper (GPU
+55500  0.0  KART Helper     
+55477  0.0  KART            

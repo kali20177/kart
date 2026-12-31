@@ -1,0 +1,6 @@
+DMG mounted read-only at /tmp/kart-old-baseline/dmgmnt
+DMG KART.app files: 271, ZIP KART.app files: 271, differing files: 0
+identical to unzip extraction: True
+app.asar: (24048439, '8e2fc08dadc268293dbb52f06d102a018b6459a9dbad2eb3b087be11990fbd14')
+executable: (50472, 'ad7527eeeef19f3f1526ff5d9580b7a1635d16b014098021567ede866b7908e5')
+logical bytes: 265450968
