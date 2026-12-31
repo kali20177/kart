@@ -1,0 +1,188 @@
+ok ready 900x640 scale=1
+ok 900x640 scale=1
+role=button id=page/#0/#1/#16777216 label="复制选中" state=focusable x=8 y=36 w=83.5642 h=32
+role=button id=page/#0/#1/#16777217 label="复制全部" state=focusable x=99.5642 y=36 w=83.5642 h=32
+role=button id=page/#0/#1/#16777218 label="粘贴" state=focusable x=191.1284 y=36 w=55.7821 h=32
+role=button id=page/#0/#1/#16777219 label="回到底部" state=focusable x=254.9105 y=36 w=83.5642 h=32
+role=terminal id=page/#0/#251658240 label="终端" state=focused,focusable x=8 y=74 w=884 h=558
+ok
+ok 0 problems
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-color.png
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+x=8 y=8 w=102.71638 h=22 size=15 "KART 终端原型"
+x=120.71638 y=9.5 w=215.22957 h=19 size=12 "alt-screen · 98×34 · 标题：KART 标题"
+x=22 y=36 w=83.5642 h=32 size=14 "复制选中"
+x=113.56419 y=36 w=83.56419 h=32 size=14 "复制全部"
+x=205.1284 y=36 w=55.782104 h=32 size=14 "粘贴"
+x=268.91052 y=36 w=83.56415 h=32 size=14 "回到底部"
+x=346.4747 y=42.5 w=23.836576 h=19 size=12 "就绪"
+x=8 y=90 w=882 h=16 size=14 "~"
+x=8 y=106 w=882 h=16 size=14 "~"
+x=8 y=122 w=882 h=16 size=14 "~"
+x=8 y=138 w=882 h=16 size=14 "~"
+x=8 y=154 w=882 h=16 size=14 "~"
+x=8 y=170 w=882 h=16 size=14 "~"
+x=8 y=186 w=882 h=16 size=14 "~"
+x=8 y=202 w=882 h=16 size=14 "~"
+x=8 y=218 w=882 h=16 size=14 "~"
+x=8 y=234 w=882 h=16 size=14 "~"
+x=8 y=250 w=882 h=16 size=14 "~"
+x=8 y=266 w=882 h=16 size=14 "~"
+x=8 y=282 w=882 h=16 size=14 "~"
+x=8 y=298 w=882 h=16 size=14 "~"
+x=8 y=314 w=882 h=16 size=14 "~"
+x=8 y=330 w=882 h=16 size=14 "~"
+x=8 y=346 w=882 h=16 size=14 "~"
+x=8 y=362 w=882 h=16 size=14 "~"
+x=8 y=378 w=882 h=16 size=14 "~"
+x=8 y=394 w=882 h=16 size=14 "~"
+x=8 y=410 w=882 h=16 size=14 "~"
+x=8 y=426 w=882 h=16 size=14 "~"
+x=8 y=442 w=882 h=16 size=14 "~"
+x=8 y=458 w=882 h=16 size=14 "~"
+x=8 y=474 w=882 h=16 size=14 "~"
+x=8 y=490 w=882 h=16 size=14 "~"
+x=8 y=506 w=882 h=16 size=14 "~"
+x=8 y=522 w=882 h=16 size=14 "~"
+x=8 y=538 w=882 h=16 size=14 "~"
+x=8 y=554 w=882 h=16 size=14 "~"
+x=8 y=570 w=882 h=16 size=14 "~"
+x=8 y=586 w=882 h=16 size=14 "~"
+x=8 y=602 w=882 h=16 size=14 "<go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vim-e2e.txt\" [New]"
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-vim.png
+ok
+ok
+ok
+ok
+x=8 y=8 w=102.71638 h=22 size=15 "KART 终端原型"
+x=120.71638 y=9.5 w=215.22957 h=19 size=12 "alt-screen · 98×34 · 标题：KART 标题"
+x=22 y=36 w=83.5642 h=32 size=14 "复制选中"
+x=113.56419 y=36 w=83.56419 h=32 size=14 "复制全部"
+x=205.1284 y=36 w=55.782104 h=32 size=14 "粘贴"
+x=268.91052 y=36 w=83.56415 h=32 size=14 "回到底部"
+x=346.4747 y=42.5 w=23.836576 h=19 size=12 "就绪"
+x=8 y=74 w=882 h=16 size=14 "KART-VIM-中文"
+x=8 y=90 w=882 h=16 size=14 "~"
+x=8 y=106 w=882 h=16 size=14 "~"
+x=8 y=122 w=882 h=16 size=14 "~"
+x=8 y=138 w=882 h=16 size=14 "~"
+x=8 y=154 w=882 h=16 size=14 "~"
+x=8 y=170 w=882 h=16 size=14 "~"
+x=8 y=186 w=882 h=16 size=14 "~"
+x=8 y=202 w=882 h=16 size=14 "~"
+x=8 y=218 w=882 h=16 size=14 "~"
+x=8 y=234 w=882 h=16 size=14 "~"
+x=8 y=250 w=882 h=16 size=14 "~"
+x=8 y=266 w=882 h=16 size=14 "~"
+x=8 y=282 w=882 h=16 size=14 "~"
+x=8 y=298 w=882 h=16 size=14 "~"
+x=8 y=314 w=882 h=16 size=14 "~"
+x=8 y=330 w=882 h=16 size=14 "~"
+x=8 y=346 w=882 h=16 size=14 "~"
+x=8 y=362 w=882 h=16 size=14 "~"
+x=8 y=378 w=882 h=16 size=14 "~"
+x=8 y=394 w=882 h=16 size=14 "~"
+x=8 y=410 w=882 h=16 size=14 "~"
+x=8 y=426 w=882 h=16 size=14 "~"
+x=8 y=442 w=882 h=16 size=14 "~"
+x=8 y=458 w=882 h=16 size=14 "~"
+x=8 y=474 w=882 h=16 size=14 "~"
+x=8 y=490 w=882 h=16 size=14 "~"
+x=8 y=506 w=882 h=16 size=14 "~"
+x=8 y=522 w=882 h=16 size=14 "~"
+x=8 y=538 w=882 h=16 size=14 "~"
+x=8 y=554 w=882 h=16 size=14 "~"
+x=8 y=570 w=882 h=16 size=14 "~"
+x=8 y=586 w=882 h=16 size=14 "~"
+x=8 y=602 w=882 h=16 size=14 "-- INSERT --"
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-vim-insert.png
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-after-vim.png
+ok
+ok
+ok
+ok
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-nano.png
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok value="nihao" selection=5,5 secure=false
+ok /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vivahead-terminal-ime-compose.png
+ok
+ok
+ok
+ok
+ok value="nihao" selection=5,5 secure=false
+ok
+ok
+ok
+ok
+ok value="にほん" selection=3,3 secure=false
+ok
+ok
+ok
+ok value="" selection=0,0 secure=false
+ok
+ok
+ok value="ceshi" selection=5,5 secure=false
+ok
+ok
+ok value="" selection=0,0 secure=false
+ok
+ok
+ok
+ok
+ok value="" selection=0,0 secure=false
+x=8 y=8 w=102.71638 h=22 size=15 "KART 终端原型"
+x=120.71638 y=9.5 w=181.52122 h=19 size=12 "主屏 · 98×34 · 标题：KART 标题"
+x=22 y=36 w=83.5642 h=32 size=14 "复制选中"
+x=113.56419 y=36 w=83.56419 h=32 size=14 "复制全部"
+x=205.1284 y=36 w=55.782104 h=32 size=14 "粘贴"
+x=268.91052 y=36 w=83.56415 h=32 size=14 "回到底部"
+x=346.4747 y=42.5 w=23.836576 h=19 size=12 "就绪"
+x=8 y=74 w=882 h=16 size=14 "sh-3.2$ printf '\\033[1;31mRED-BOLD\\033[0m \\033[38;5;46mGREEN256\\033[0m \\033[38;2;250;100;20mTRUECO"
+x=8 y=90 w=882 h=16 size=14 "LOR\\033[0m 中文全角测试\\n'"
+x=8 y=106 w=882 h=16 size=14 "RED-BOLD GREEN256 TRUECOLOR 中文全角测试"
+x=8 y=122 w=882 h=16 size=14 "sh-3.2$ printf '\\033]2;KART 标题\\007'"
+x=8 y=138 w=882 h=16 size=14 "sh-3.2$ vim -u NONE -N -n -i NONE /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agen"
+x=8 y=154 w=882 h=16 size=14 "ts/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/vim-e2e.txt"
+x=8 y=170 w=882 h=16 size=14 "sh-3.2$ echo AFTER-VIM-E2E"
+x=8 y=186 w=882 h=16 size=14 "AFTER-VIM-E2E"
+x=8 y=202 w=882 h=16 size=14 "sh-3.2$ nano /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-"
+x=8 y=218 w=882 h=16 size=14 "imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/nano-e2e.txt"
+x=8 y=234 w=882 h=16 size=14 "sh-3.2$ stty raw -echo; echo KART-RAW-42; cat > /Volumes/hiksemi/zcode-work/kart/.agents/worktrees"
+x=8 y=250 w=882 h=16 size=14 "/go-viva/.agents/worktrees/go-viva-imefix/native/../docs/m0/artifacts/ime-fix/terminal-replay/ime-"
+x=8 y=266 w=882 h=16 size=14 "raw.txt"
+x=8 y=282 w=882 h=16 size=14 "KART-RAW-42"
+ok
+ok 0 problems
+ok bye

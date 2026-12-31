@@ -85,6 +85,10 @@ func TestVivaheadTerminalPrototype(t *testing.T) {
 	// that belong to the input method, then empty after commits.
 	findLine(t, lines, `ok value="nihao"`)
 	findLine(t, lines, `ok value="にほん"`)
+	// A composition dropped by losing keyboard focus is gone from the editor
+	// state, and the next composition commits only its own text.
+	findLine(t, lines, `ok value="ceshi" selection=5,5`)
+	findLine(t, lines, `ok value="" selection=0,0`)
 	findLine(t, lines, `"alt-screen · `)
 	findLine(t, lines, `"主屏 · `)
 	findLine(t, lines, `标题：KART 标题`)
@@ -98,8 +102,8 @@ func TestVivaheadTerminalPrototype(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read %s: %v", rawPath, err)
 	}
-	if string(raw) != "你好日本語" {
-		t.Fatalf("PTY received %q, want only committed 你好日本語", string(raw))
+	if string(raw) != "你好日本語你好" {
+		t.Fatalf("PTY received %q, want only committed 你好日本語你好", string(raw))
 	}
 
 	// Screenshots are real PNGs at scale 1 (900x640): colored output, vim,

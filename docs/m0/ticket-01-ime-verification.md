@@ -2,6 +2,8 @@
 
 状态（2026-12-31 19:35 CST 更新）：**macOS 简体拼音（`com.apple.inputmethod.SCIM.ITABC`）真实系统 IME 已解锁复验**，组合、空格/数字选词确认、发送、Esc 取消、焦点切换、候选窗与下划线、Backspace/Enter/方向键均实测记录，见文末“解锁后复验”。**仍未认证**：日语罗马字、Windows 10/11、Linux IBus/Fcitx5、真实剪贴板/编辑菜单的复制粘贴。下面 12:48–13:00 的锁屏记录保留为历史。
 
+> 2026-12-31 23:20 CST 更新：本页发现的 P0 缺陷「组合中点击发送会发送未确认的原始拼音」已在代码修复（组合中点击发送被忽略并保留组合；窗口级失焦取消组合；已确认文本才发送），headless/vivahead 回归通过；**真实系统 IME 真机复测待解锁**，修复与复测步骤见 [ime-defects-fix.md](ime-defects-fix.md)。下面 19:24–19:35 的实测记录保留为修复前行为证据。
+
 > 以下“尝试时间 / 结论 / 环境事实 / 尝试过的路径与结果 / 逐项判定”为 2026-12-31 12:48–13:00 CST 锁屏时段的原始记录（当时状态：【未认证】，验收项 2 真实 IME 被环境阻塞）；解锁后的最新结论以文末“解锁后复验”为准。
 
 尝试时间：2026-12-31 12:48–13:00 CST（控制台会话自 12:24:22 CST 起处于锁屏）。
@@ -137,7 +139,7 @@ ticket-01 已记录的 headless / vivahead 通路（`compose/type/keys`、可访
 | 7 | 点回 `输入消息` 右端，输入 `ceshi`，空格确认 | 组合中 AX `输入消息 value="你好shi jie ce shi"`（截图 11）；确认后 `value="你好shi jie测试"`，焦点回输入消息，状态仍 1 次 | `11-compose-back-in-message.png`、`12-confirm-back-message.png` |
 | 8 | 输入 `nihao` 后按 Tab（组合中） | 焦点未离开：`focused AXTextField 输入消息 value="你好shi jie测试nī hao"`；IME 消费 Tab，preedit 变带声调 `nī hao`，候选变为“妮/呢/…”；按 Esc 后回到 `你好shi jie测试`，状态不变 | `13-compose-before-tab.png`、`14-after-tab.png`、`15-after-esc-following-tab.png` |
 | 9 | 非组合状态按 Tab | 焦点移到 `AXButton 发送`（截图 16 可见发送按钮焦点环），未触发发送，状态仍“已发送 1 次：你好” | `16-tab-without-composition.png` |
-| 10 | 输入 `nihao` 组合中点击 `发送` | **首次点击不被 IME 吞掉**：一次点击即提交 preedit 并触发按钮。AX `输入消息 value="你好shi jie测试ni hao" focused=false`，焦点 `AXButton 发送`；状态“已发送 2 次：你好shi jie测试ni hao”（发送的是原始拼音，保留空格 `ni hao`） | `17-compose-before-send-click.png`、`18-after-send-click-1.png` |
+| 10 | 输入 `nihao` 组合中点击 `发送` | **首次点击不被 IME 吞掉**：一次点击即提交 preedit 并触发按钮。AX `输入消息 value="你好shi jie测试ni hao" focused=false`，焦点 `AXButton 发送`；状态“已发送 2 次：你好shi jie测试ni hao”（发送的是原始拼音，保留空格 `ni hao`）。**修复后**：组合中点击发送被忽略、保留组合、不发送原始拼音；已确认文本才发送（无头回归通过，真机复测待解锁；见 [ime-defects-fix.md](ime-defects-fix.md)） | `17-compose-before-send-click.png`、`18-after-send-click-1.png` |
 | 11 | 在 `备注`（已有“你好”）输入 `nihao` 后按数字 `3` | 备注 `value="你好你好吗"`（第 3 候选“你好吗”）；状态仍“已发送 2 次：…” | `19-note-compose-before-number.png`、`20-note-number-selected.png` |
 | 12 | 在 `输入消息` 输入 `nihao` 后 Backspace 一次 | 组合中 AX `…ni haoni hao` → Backspace 后 `…ni haoni ha`（只删组合末尾字母，不删已提交文本）；Esc 恢复为 `…ni hao` | `21-before-backspace.png`、`22-after-backspace.png` |
 | 13 | 输入 `nihao` 后按 Enter（组合中） | AX `输入消息 value="…ni haonihao"`（把原始拼音 `nihao` 无空格提交进字段）；未发送、状态仍“已发送 2 次：…” | `23-after-enter-during-composition.png` |
@@ -156,14 +158,14 @@ ticket-01 已记录的 headless / vivahead 通路（`compose/type/keys`、可访
 | 组合中焦点切换（点“备注”/“发送”/Tab，无残留误提交） | ✓ 已验证（行为已记录） | 07→08 切换：输入消息保留原始拼音 `你好shi jie`，备注为空、焦点在备注、无误发；09/10 在备注继续输入；11/12 切回输入消息继续输入；Tab 在组合中被 IME 消费（不切焦点），非组合时 Tab 移到发送但不触发；点“发送”同手势提交原始拼音并发送（行为见下） |
 | 候选窗位置/跟随光标、组合下划线渲染 | ✓ 已验证 | 候选窗 owner=kart layer=20 bounds (790,422,397,28)；输入消息与备注间切换时跟随；`crop-02-compose-preedit-and-candidates.png`、`crop-24-arrows-preedit-zoom.png` 可见下划线 |
 | 组合中 Backspace/方向键/Enter 被 IME 消费、不触发按钮 | ✓ 已验证 | Backspace 只删组合字母（21/22）；方向键 preedit 不变（24）；Enter 提交原始拼音 `nihao` 而不发送（23）；状态均未增加 |
-| 组合中首次点击“发送”是否被 IME 消费、组合文本是否随点击发送 | ✓ 已验证（行为记录） | 首次点击未被吞：一次点击提交 `你好shi jie测试ni hao` 并发送，状态变“已发送 2 次：…”（17/18） |
+| 组合中首次点击“发送”是否被 IME 消费、组合文本是否随点击发送 | ✓ 已验证（修复前行为记录）；修复后待真机复测 | 首次点击未被吞：一次点击提交 `你好shi jie测试ni hao` 并发送，状态变“已发送 2 次：…”（17/18）。**修复后**：组合中点击发送不发送、保留组合，确认候选后才发送；无头/vivahead 回归通过，真机复测待解锁（见 [ime-defects-fix.md](ime-defects-fix.md)） |
 | 真实剪贴板/编辑菜单交互 | ✗ 未认证 | 仅验证 Cmd+A 全选（27）；复制/粘贴/系统编辑菜单未测 |
 | 日语罗马字 IME | ✗ 未认证 | 未执行（本次只切换/测试简体拼音 ITABC；未改输入源配置） |
 | Windows 10/11 微软拼音、Linux IBus/Fcitx5 | ✗ 未认证 | 不在本机范围，未执行 |
 
 ### 已知限制与观察
 
-- **真实 IME 下的提交/发送语义**：组合中点击“发送”时，macOS 不会吞掉这次点击；Viva 文本字段将当前 preedit 以原始拼音 `ni hao` 作为普通文本提交，并立即触发按钮发送（状态“已发送 2 次：你好shi jie测试ni hao”）。焦点从 `输入消息` 切到 `备注` 时，源字段同样保留原始拼音 `shi jie` 为普通文本（不转中文）。这与无头测试记录的 `settleTextInput` 行为一致，但真实 IME 表明**未确认的组合内容可能在点击发送时以原始拼音被发出**；若 P0 要求“未确认组合绝不发送”，需改用 `ui.Field` 或自绘控件（见 [ticket-01-viva-shell.md](ticket-01-viva-shell.md) 已知限制）。
+- **真实 IME 下的提交/发送语义（修复前记录）**：组合中点击“发送”时，macOS 不会吞掉这次点击；Viva 文本字段将当前 preedit 以原始拼音 `ni hao` 作为普通文本提交，并立即触发按钮发送（状态“已发送 2 次：你好shi jie测试ni hao”）。焦点从 `输入消息` 切到 `备注` 时，源字段同样保留原始拼音 `shi jie` 为普通文本（不转中文）。这与无头测试记录的 `settleTextInput` 行为一致，但真实 IME 表明**未确认的组合内容可能在点击发送时以原始拼音被发出**。**已修复**：外壳改用 `ui.Field` + `text.Editor` 区分组合与已提交文本，组合中点击发送被忽略并保留组合，窗口级失焦取消组合；切到备注仍按上述既有行为保留可见 preedit 为普通文本。headless/vivahead 回归通过，真机复测待解锁，详见 [ime-defects-fix.md](ime-defects-fix.md)。
 - **Tab**：组合中 Tab 被系统拼音 IME 消费（用于换候选/加声调，preedit 变 `nī hao`），不会移动应用焦点；非组合时 Tab 将焦点移到 `发送` 按钮但不触发。无头测试的 Tab 切焦点行为与真实 IME 在组合态下不同。
 - **Enter**：组合中 Enter 提交原始拼音（`nihao`，无空格）而不发送；与“Enter 提交当前候选”的预期不同（本次系统拼音未把 Enter 当空格选首候选）。
 - **候选窗**：由 `kart` 进程（pid 46462）拥有、layer=20；随光标/输入框移动，空字段时会遮住“发送”按钮上部；本次未认证“候选窗遮住按钮时点击是否被候选窗拦截”。
@@ -185,4 +187,4 @@ ticket-01 已记录的 headless / vivahead 通路（`compose/type/keys`、可访
 
 ### 复验结论
 
-macOS 简体拼音（SCIM ITABC）真实系统 IME 下：组合输入（preedit + 下划线 + 候选窗）✓、空格/数字选词确认 ✓、点击发送（含次数状态）✓、Esc 取消 ✓、组合中切到备注/切回并继续输入 ✓、Tab/Backspace/Enter/方向键与 Shift/Ctrl/Cmd 行为已记录 ✓。第 2 条验收项在 macOS 简体拼音范围内的真实 IME 部分由“未认证（锁屏阻塞）”更新为**已实测通过**，并保留两项真实行为限制（点发送/失焦时原始拼音被提交；候选窗遮挡按钮未测）。日语、Windows、Linux 与剪贴板/编辑菜单仍为未认证。
+macOS 简体拼音（SCIM ITABC）真实系统 IME 下：组合输入（preedit + 下划线 + 候选窗）✓、空格/数字选词确认 ✓、点击发送（含次数状态）✓、Esc 取消 ✓、组合中切到备注/切回并继续输入 ✓、Tab/Backspace/Enter/方向键与 Shift/Ctrl/Cmd 行为已记录 ✓。第 2 条验收项在 macOS 简体拼音范围内的真实 IME 部分由“未认证（锁屏阻塞）”更新为**已实测通过**，并保留两项真实行为限制（点发送/失焦时原始拼音被提交；候选窗遮挡按钮未测）。**上述“组合中点击发送提交原始拼音”已在代码修复（组合中点击发送被忽略并保留组合，窗口级失焦取消组合），headless/vivahead 回归通过；真机复测待解锁**，见 [ime-defects-fix.md](ime-defects-fix.md)。日语、Windows、Linux 与剪贴板/编辑菜单仍为未认证。

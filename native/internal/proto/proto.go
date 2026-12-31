@@ -115,6 +115,19 @@ func NewConfig(m *Model) vivaapp.Config {
 	})
 	config.Invalidator = &m.invalidator
 	config.OnClosed = func() { _ = m.Close() }
+	// An input-method composition is unconfirmed text. When the window loses
+	// the keyboard or stops being active, drop it instead of letting it
+	// survive until the next confirmation. Clearing the terminal's text state
+	// also makes the repaint below resend the native editor state without
+	// keeping the composition, which discards the input method's marked text.
+	dropComposition := func() gfx.EventResult {
+		if m.view.CancelComposition() {
+			return gfx.EventResult{Handled: true, Repaint: true}
+		}
+		return gfx.EventResult{}
+	}
+	config.OnFocusLost = dropComposition
+	config.OnDeactivate = dropComposition
 	return config
 }
 

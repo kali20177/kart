@@ -25,4 +25,19 @@ click "切换字体"
 settle 100
 texts
 layout
+click "输入消息"
+compose nihao
+click "发送"
+waitfor "已发送 1 次：你好世界にほん日本語" 2000
+access focus "输入消息"
+type 你好
+click "发送"
+waitfor "已发送 2 次：你好世界にほん日本語你好" 3000
+texts
+click "输入消息"
+compose nihao
+settle 100
+blur
+settle 100
+editor
 quit
