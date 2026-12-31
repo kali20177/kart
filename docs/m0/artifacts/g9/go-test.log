@@ -1,24 +1,24 @@
 ?   	github.com/kali20177/kart/native/cmd/kart	[no test files]
-ok  	github.com/kali20177/kart/native/cmd/probe-load	1.689s
+ok  	github.com/kali20177/kart/native/cmd/probe-load	1.525s
 ?   	github.com/kali20177/kart/native/cmd/probe-window-load	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-mcp	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-serial	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-terminal	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-tiling	[no test files]
 ?   	github.com/kali20177/kart/native/cmd/proto-waveform	[no test files]
-ok  	github.com/kali20177/kart/native/e2e	11.249s
-ok  	github.com/kali20177/kart/native/internal/app	1.136s
-ok  	github.com/kali20177/kart/native/internal/m0probe	0.466s
-ok  	github.com/kali20177/kart/native/internal/m0probeui	0.754s
-ok  	github.com/kali20177/kart/native/internal/m0soak	0.438s
-ok  	github.com/kali20177/kart/native/internal/m0window	0.823s
-ok  	github.com/kali20177/kart/native/internal/mcp	2.040s
-ok  	github.com/kali20177/kart/native/internal/proto	1.120s
-ok  	github.com/kali20177/kart/native/internal/serial	0.436s
-ok  	github.com/kali20177/kart/native/internal/terminal	0.645s
-ok  	github.com/kali20177/kart/native/internal/theme	0.107s
-ok  	github.com/kali20177/kart/native/internal/tiling	0.146s
-ok  	github.com/kali20177/kart/native/internal/tilingui	0.216s
-ok  	github.com/kali20177/kart/native/internal/ui	0.317s
-ok  	github.com/kali20177/kart/native/internal/waveform	0.554s
-ok  	github.com/kali20177/kart/native/internal/waveformui	1.748s
+ok  	github.com/kali20177/kart/native/e2e	11.548s
+ok  	github.com/kali20177/kart/native/internal/app	1.073s
+ok  	github.com/kali20177/kart/native/internal/m0probe	0.173s
+ok  	github.com/kali20177/kart/native/internal/m0probeui	0.648s
+ok  	github.com/kali20177/kart/native/internal/m0soak	0.146s
+ok  	github.com/kali20177/kart/native/internal/m0window	0.706s
+ok  	github.com/kali20177/kart/native/internal/mcp	1.992s
+ok  	github.com/kali20177/kart/native/internal/proto	1.399s
+ok  	github.com/kali20177/kart/native/internal/serial	0.408s
+ok  	github.com/kali20177/kart/native/internal/terminal	0.637s
+ok  	github.com/kali20177/kart/native/internal/theme	0.099s
+ok  	github.com/kali20177/kart/native/internal/tiling	0.136s
+ok  	github.com/kali20177/kart/native/internal/tilingui	0.430s
+ok  	github.com/kali20177/kart/native/internal/ui	0.326s
+ok  	github.com/kali20177/kart/native/internal/waveform	0.529s
+ok  	github.com/kali20177/kart/native/internal/waveformui	1.893s

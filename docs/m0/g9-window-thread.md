@@ -13,7 +13,7 @@
 | 真实窗口线程探针 harness | **已实现**【已验证（编译/无头）】 | `internal/m0window` + `cmd/probe-window-load` + `scripts/g9-window-probe.sh`；真实 Viva 窗口下 60 Hz 自调度心跳、后台 1 MiB/s 喂入、自动退出写结果 |
 | 真实窗口 10 分钟运行 | **未运行（待解锁）** | 2026-12-31 23:30、23:48、23:49 三次查询 `CGSSessionScreenIsLocked=Yes`；按任务约定不启动真实窗口、不填造数据；`locked-refusal.txt` 记录脚本拒绝（exit 3，未开窗） |
 | 1 MiB/s × 20 秒无头验证 | **已运行**【无头】 | 实际 20.000 s、喂入 20,971,520 B（20.00 MiB）、0.99998 MiB/s、262,145 帧；策略外丢失 **0 B**、守恒 true；**不是 G9 认证** |
-| 无头窗口线程心跳/页绘制 | **已运行**【无头】 | 1200 个心跳样本；页内 paint p95 0.035 ms、max 0.147 ms；VIVA_TRACE `paint+publish` p95 2.804 ms、max 6.441 ms；无头 `window_thread_block.max_ms=6.441`（**不可认证**，因无真实窗口/呈现） |
+| 无头窗口线程心跳/页绘制 | **已运行**【无头】 | 1200 个心跳样本；页内 paint p95 0.036 ms、max 0.391 ms；VIVA_TRACE `paint+publish` p95 2.718 ms、max 7.494 ms；无头 `window_thread_block.max_ms=7.494`（**不可认证**，因无真实窗口/呈现） |
 | 真实窗口线程“单次阻塞 <16 ms” | **未认证** | 需要在已解锁桌面运行 `./scripts/g9-window-probe.sh`；结果写入 `assessment.g9_pass` |
 | 无策略外字节丢失（真实 10 分钟） | **未测** | 无头 20 s 已验证守恒与策略计数；真实 10 分钟待解锁运行 |
 | 内存/CPU（真实窗口） | **未测** | 无头 20 s 记录见下；真实窗口含 Metal/呈现，数值将与无头不同 |
@@ -119,46 +119,46 @@ G9_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/g9" G9_DURATION=20s ./scripts/g9-wind
 | 模式 | `headless_cpu`（`app.Driver`，无真实窗口/无 GPU 呈现；`VIVA_TRACE=1`） |
 | 请求 / 计划 / 实际时长 | 20 s / 20 s / **20.000431 s** |
 | 计划 / 实喂字节 | 20,971,520 B / **20,971,520 B（20.00 MiB）** |
-| 实际吞吐 | **0.999978 MiB/s**（1,048,553.39 B/s） |
+| 实际吞吐 | **0.999978 MiB/s**（1,048,553.36 B/s） |
 | 完整帧 / 帧率 | 262,145 帧 / 13,106.97 帧/s |
 | 分帧字节 / pending / overlong | 20,971,520 B / 0 B / 0 B |
 | 保留（5000 帧环） | 5000 帧 / 399,920 B |
 | 环满逐出（声明的策略丢弃） | 257,145 帧 / 20,571,600 B |
 | **策略外丢失 / 守恒** | **0 B / `conservation_ok=true`** |
-| 无头窗口线程 `window_thread_block.max_ms` | **6.441 ms**（`heartbeat_lateness=5.622`, `page=0.147`, `trace frame_work=6.441`；`certifiable=true` 仅指 trace 存在，最终 `g9_pass=false` 因 `headless_cpu` 且时长不足） |
+| 无头窗口线程 `window_thread_block.max_ms` | **7.494 ms**（`heartbeat_lateness=2.319`, `page=0.391`, `trace frame_work=7.494`；`certifiable=true` 仅指 trace 存在，最终 `g9_pass=false` 因 `headless_cpu` 且时长不足） |
 
 心跳与页内时间（20 s 窗口，窗口线程为无头驱动调用线程）：
 
 | 指标（ms） | trials | p50 | p95 | p99 | max |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 心跳间隔 `interval` | 1199 | 16.663 | 18.132 | 18.595 | 22.289 |
-| 心跳迟到 `lateness` | 1199 | 0 | 1.466 | 1.929 | **5.622** |
-| 页内 `page_ms` | 1200 | 0.0127 | 0.035 | 0.072 | **0.147** |
-| 锁等待 `lock_wait_ms` | 1200 | 0.0012 | 0.0028 | 0.0044 | 0.106 |
-| `VIVA_TRACE paint` | 1272 | 0.273 | 1.512 | 2.132 | 3.896 |
-| `VIVA_TRACE publish` | 1272 | 0.130 | 1.476 | 1.830 | 3.772 |
-| `VIVA_TRACE frame_work`（paint+publish） | 1272 | 0.399 | 2.804 | 3.378 | **6.441** |
+| 心跳间隔 `interval` | 1199 | 16.671 | 17.931 | 18.606 | 18.986 |
+| 心跳迟到 `lateness` | 1199 | 0.004 | 1.264 | 1.939 | **2.319** |
+| 页内 `page_ms` | 1200 | 0.0124 | 0.036 | 0.068 | **0.391** |
+| 锁等待 `lock_wait_ms` | 1200 | 0.0012 | 0.0028 | 0.0179 | 0.098 |
+| `VIVA_TRACE paint` | 1270 | 0.268 | 1.476 | 1.995 | 2.624 |
+| `VIVA_TRACE publish` | 1270 | 0.133 | 1.410 | 1.859 | 5.477 |
+| `VIVA_TRACE frame_work`（paint+publish） | 1270 | 0.395 | 2.718 | 3.375 | **7.494** |
 
-- 超限计数：`lateness_over_4ms=1`（即最大 5.622 ms 那次）；`page_over_4ms=0`；无 >16 ms 的 lateness/page/frame work（无头）。`interval_over_16ms=594` 只是 60 Hz 调度/睡眠的正常相位，不作为阻塞；这正是为什么不用 `interval` 原值而用超出目标的 `lateness` 与 trace 工作。
-- VIVA_TRACE `present` 在无头驱动不报告（`missing_present=1272`、`present` trials=0），因为 `app.Driver` 没有真实呈现路径；真实窗口的 trace 应含 `present`（用于显示节奏上下文，不进入阻塞判定）。
+- 超限计数：`lateness_over_4ms=0`；`page_over_4ms=0`；无 >16 ms 的 lateness/page/frame work（无头）。`interval_over_16ms=608` 只是 60 Hz 调度/睡眠的正常相位，不作为阻塞；这正是为什么不用 `interval` 原值而用超出目标的 `lateness` 与 trace 工作。
+- VIVA_TRACE `present` 在无头驱动不报告（`missing_present=1270`、`present` trials=0），因为 `app.Driver` 没有真实呈现路径；真实窗口的 trace 应含 `present`（用于显示节奏上下文，不进入阻塞判定）。
 
 喂入侧诊断（后台 goroutine，不是窗口线程）：
 
 | 指标（ms） | trials | p50 | p95 | p99 | max |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `Feed` 处理耗时（InputPath+波形+终端更新） | 1000 | 0.133 | 0.285 | 0.440 | **1.328** |
-| 相对计划时刻迟到 | 1000 | 1.389 | 2.071 | 2.155 | 3.783 |
+| `Feed` 处理耗时（InputPath+波形+终端更新） | 1000 | 0.129 | 0.244 | 0.360 | **2.127** |
+| 相对计划时刻迟到 | 1000 | 1.268 | 2.103 | 2.158 | 3.241 |
 
 内存/CPU（无头 20 s；**不是真实窗口数值**）：
 
 | 项目 | 实测 |
 | --- | ---: |
-| 基线 `footprint` / peak | 63,931,112 B（60.97 MiB）/ 同值 |
-| 运行结束 `footprint` / peak | 73,302,760 B（69.91 MiB）/ 84,230,888 B（80.33 MiB） |
-| 基线 / 最大 / 末次 `ps` RSS | 72,089,600 B / 88,768,512 B / 86,589,440 B |
-| 平均进程 CPU（`ps cputime` 差 / 实际时长） | **7.10%**（0.21 s → 1.63 s / 20.000 s） |
-| GC 后 `HeapAlloc`（结束强制 GC） | 33,192,424 B（31.65 MiB）；`TotalAlloc` 507,914,504 B；`NumGC` 22 |
-| 周期样本（5 s 间隔，4 个） | `HeapAlloc` 最小 47,778,080 / 最大 61,403,512 B；goroutine 最大 5 |
+| 基线 `footprint` / peak | 71,172,816 B（67.88 MiB）/ 同值 |
+| 运行结束 `footprint` / peak | 74,466,000 B（71.02 MiB）/ 82,084,560 B（78.28 MiB） |
+| 基线 / 最大 / 末次 `ps` RSS | 79,233,024 B / 91,127,808 B / 85,196,800 B |
+| 平均进程 CPU（`ps cputime` 差 / 实际时长） | **7.00%**（0.21 s → 1.61 s / 20.000 s） |
+| GC 后 `HeapAlloc`（结束强制 GC） | 33,197,144 B（31.66 MiB）；`TotalAlloc` 507,002,952 B；`NumGC` 22 |
+| 周期样本（5 s 间隔，4 个） | `HeapAlloc` 最小 38,827,136 / 最大 67,887,696 B；goroutine 最大 5 |
 
 无头验证还覆盖了单测：`go test ./internal/m0window`（含 `-race`）通过；`go test ./...` 全部包通过（见下“验证命令”）。
 
