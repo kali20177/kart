@@ -1,0 +1,14 @@
+OPEN ok
+DTR set=true ok
+RTS set=false ok
+DESIRED dtr=true rts=false
+MODEM cts=false dsr=false dcd=false ri=false
+CLOSE ok
+exit=0
+OPEN ok
+DTR set=false ok
+RTS set=true ok
+DESIRED dtr=false rts=true
+MODEM cts=false dsr=false dcd=false ri=false
+CLOSE ok
+exit=0

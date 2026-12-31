@@ -75,3 +75,20 @@ scripts/             验证、测量、窗口检查脚本
 - 已知限制（真实系统 IME 未认证、Linux 原生文本框 issue #75 等）与人工验证步骤见
   [`docs/m0/ticket-01-viva-shell.md`](../docs/m0/ticket-01-viva-shell.md)，不要在后续实现中把它们
   当作已通过。
+
+## 串口原型（ticket 05）
+
+`internal/serial` 是串口传输边界：带 `context` 的 `Read`/`Write`、`io` 泵与可取消写、`go.bug.st/serial` v1.7.1
+后端（枚举/占用快照、参数、流控、DTR/RTS、250 ms Break）、结构化错误分类、进程内重复打开拒绝与可注入
+时钟/连接器的自动重连状态机。结果、实测数据与未认证项见
+[`docs/m0/ticket-05-serial-reconnect.md`](../docs/m0/ticket-05-serial-reconnect.md)。
+
+```sh
+go test ./internal/serial -count=1
+go test -race ./internal/serial -count=1
+go build -o build/proto-serial ./cmd/proto-serial
+./build/proto-serial list
+./build/proto-serial vpty                          # 自包含虚拟 PTY 往返/断开/重连测量
+./build/proto-serial matrix /dev/cu.usbserial-2430 # 真实硬件参数矩阵（有设备时）
+./scripts/verify-serial.sh                         # 全量验证并归档到 build/verification/ticket-05
+```
