@@ -600,6 +600,13 @@ func Summarize(outDir, processAlive string) (*Summary, error) {
 	} else {
 		s.Notes = append(s.Notes, "observed span is shorter than 4h; last_4h trends cover the available span only")
 	}
+	if len(samples) > 0 {
+		if last := samples[len(samples)-1]; last.ElapsedSeconds >= SteadyBaselineSeconds {
+			s.Notes = append(s.Notes, "steady baseline is the first sample at/after 5 minutes")
+		} else {
+			s.Notes = append(s.Notes, "no sample at/after 5 minutes yet; steady baseline falls back to the first sample and is not a settled baseline")
+		}
+	}
 	s.Notes = append(s.Notes,
 		"probe-only summary: no Viva window thread, UI heartbeat, real frames, multi-session connect/disconnect/record/send loop or real serial port",
 		"G11 is not certified by this summary; see docs/m0/soak-8h.md for scope and remaining evidence",
@@ -731,8 +738,8 @@ func (s *Summary) Text() string {
 		s.Gate.WindowsWithFeedMaxOver16Ms, s.Gate.WindowsWithFeedMaxOver100Ms, s.Gate.WindowsWithLatenessOver100Ms, s.Gate.Last4HoursCovered)
 	fmt.Fprintf(&b, "metrics:\n")
 	for _, m := range s.Metrics {
-		fmt.Fprintf(&b, "  %-20s first=%.6g last=%.6g delta=%.6g last_vs_first_pct=%.3f steady(+5m)=%.6g last_vs_steady_pct=%.3f\n",
-			m.Name, m.First, m.Last, m.Delta, m.DeltaPct, m.SteadyBaseline, m.LastVsSteadyPct)
+		fmt.Fprintf(&b, "  %-20s first=%.6g last=%.6g delta=%.6g last_vs_first_pct=%.3f steady(+5m)=%.6g (at %.0fs) last_vs_steady_pct=%.3f\n",
+			m.Name, m.First, m.Last, m.Delta, m.DeltaPct, m.SteadyBaseline, m.SteadyBaselineAtSeconds, m.LastVsSteadyPct)
 		if t := m.Last4Hours; t != nil {
 			fmt.Fprintf(&b, "    last4h: covers=%v first=%.6g last=%.6g delta=%.6g delta_pct=%.3f slope_per_hour=%.6g monotonic_non_decreasing=%v strictly_increasing=%v steps(up/down)=%d/%d\n",
 				t.Covers4Hours, t.First, t.Last, t.Delta, t.DeltaPct, t.SlopePerHour, t.MonotonicNonDecreasing, t.StrictlyIncreasing, t.IncreasingSteps, t.DecreasingSteps)
