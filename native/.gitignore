@@ -1,2 +1,4 @@
 # viva build/package output and local verification artifacts
 build/
+__pycache__/
+*.pyc

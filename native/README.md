@@ -52,16 +52,45 @@ sed "s|@OUT@|$OUT|g" testdata/headless/cpu-raster.txt \
 1440×1120 PNG）。`-tags vivahead` 构建才导入 `headless/auto`，**不要**把 `vivahead` 写进
 `viva.toml [build] tags`，否则发布产物也带行协议入口。
 
+## 未签名打包（ticket 07）
+
+```sh
+./scripts/package-macos.sh            # macOS arm64 DMG（需 macOS arm64 + Xcode CLT）
+./scripts/package-linux.sh            # Ubuntu amd64 deb（macOS/Linux 均可交叉构建）
+./scripts/package-windows.sh          # Windows x64 NSIS（需 Linux/Windows + makensis；Apple Silicon 上会拒绝）
+./scripts/verify-macos-gatekeeper.sh  # 记录 spctl 结果与隔离副本的 open 行为（不伪造首次放行）
+./scripts/measure-package.sh          # 从 DMG 复制 KART.app 后测冷/热启动→窗口在屏、空闲足迹、CPU、窗口尺寸
+./scripts/test-packaging.sh           # 元数据断言 + 打包助手自测（快速，不构建包）
+```
+
+- 产物默认写到 `build/packages/`，manifest/日志/哈希写到 `build/packages/evidence/`；
+  `KART_PACKAGE_OUT`、`KART_PACKAGE_EVIDENCE` 可改位置。安装包本体不入库，构建命令、体积与
+  SHA-256 存证见 [`docs/m0/ticket-07-platform-packaging.md`](../docs/m0/ticket-07-platform-packaging.md)。
+- `viva.toml` 含三平台共享的应用标识、版本、图标（根目录 `build/icon.png`）、macOS 最低版本
+  `12.0`、Windows 发布者与 per-user 安装范围、Linux 维护者/分类/依赖（含 `zenity | kdialog`），
+  由 `internal/app/packaging_test.go` 固定。
+- `viva package` 不把许可证放进 macOS/Linux 包（`--file` 只支持 Windows）。脚本先用
+  `packaging.py collect-notices` 从实际二进制（`go version -m`）生成 `THIRD_PARTY_NOTICES.md`，
+  再把 `LICENSE` 与声明注入 `.app/Contents/Resources` 或 `.deb` 的 `/usr/share/doc/kart/`（含
+  `copyright`）；DMG 用 `hdiutil` 从注入后的 bundle 生成，`.deb` 用 `packaging.py inject-deb`
+  重写 ar 归档并更新 `Installed-Size` 与 `md5sums`。
+- 全部产物**未签名、不公证**：macOS `spctl` 会拒绝，Windows 会显示 SmartScreen 警告。不要把
+  `vivahead` 放进 `viva.toml`；也不要在 Apple Silicon 上用 Homebrew `makensis` 出 Windows 包。
+- `cmd/probe-linux-deps`（仅 `linux` build tag，不进入发布二进制）用于在 Ubuntu 上手工核对
+  portal / zenity / kdialog / notify-send 的有无：`go run ./cmd/probe-linux-deps -what open`、
+  `-what save`、`-what dir`、`-what notify`。预期行为与测试矩阵见 ticket 07 文档（本机未认证）。
+
 ## 目录与后续约定
 
 ```
 cmd/kart/            入口（main.go）与仅 vivahead 构建的 vivahead.go
+cmd/probe-linux-deps/ Linux 文件对话框/通知依赖手工探针（//go:build linux）
 internal/app/        唯一窗口配置入口 NewConfig(shell)；测试共用同一配置
 internal/ui/         Shell 页面（可访问名、发送、切换主题/字体）与 gfx.Theme 适配
 internal/theme/      5 套 KART 主题 token 与终端 16 色（纯数据，不导入 Viva）
 e2e/                 构建并驱动 vivahead 二进制，校验协议回复与 PNG
 testdata/headless/   可重放的协议脚本（@OUT@ 为截图目录占位符）
-scripts/             验证、测量、窗口检查脚本
+scripts/             验证、测量、窗口检查、打包（package-*.sh、packaging.py、measure-package.*）脚本
 ```
 
 - 新页面/控件的无头测试放在 `internal/app`（或使用该页面的包）的 `*_test.go`，通过
@@ -72,6 +101,7 @@ scripts/             验证、测量、窗口检查脚本
 - 界面字体是 Viva 的进程级设置：测试或嵌入运行结束时要恢复系统默认（`Shell.Close()` 已做）。
 - 事件驱动输出目录为 `native/build/`；不要提交构建产物与本地截图缓存，长期保留的验证记录放
   `docs/m0/`。
-- 已知限制（真实系统 IME 未认证、Linux 原生文本框 issue #75 等）与人工验证步骤见
+- 已知限制（真实系统 IME 未认证等）与人工验证步骤见
   [`docs/m0/ticket-01-viva-shell.md`](../docs/m0/ticket-01-viva-shell.md)，不要在后续实现中把它们
-  当作已通过。
+  当作已通过。Linux 原生文本框 issue #75 已由上游在 v0.2.2 修复（v0.7.3 含拖动选择、剪贴板
+  快捷键与裁剪）；上游只验证过 X11/KDE，Wayland 与 GTK shell 仍未认证，见 ticket 07 文档。

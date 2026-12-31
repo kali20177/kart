@@ -1,9 +1,22 @@
+# Release metadata read by `go tool viva build|package` for all three targets.
+# The unsigned package scripts in scripts/package-*.sh verify these values and
+# inject the licence/third-party notices that viva package does not add itself.
+# Metadata is pinned by internal/app/packaging_test.go.
+
 [app]
 name = "KART"
+# The new app's own identifier, deliberately different from the old Electron
+# app id (com.kart.app): the two apps never share data directories.
 id = "dev.kart.native"
 version = "0.1.0"
 executable = "kart"
 package = "./cmd/kart"
+# Single square PNG for every target: viva compiles it into the macOS .icns,
+# the Windows .ico and the Linux hicolor sizes. 1024x1024, shared with the
+# repository's existing icon asset.
+icon = "../build/icon.png"
+# Apple localisation names; the first is the development language.
+languages = ["zh-Hans", "en"]
 
 [build]
 out = "build"
@@ -11,3 +24,27 @@ out = "build"
 [mac]
 min_system = "12.0"
 category = "public.app-category.developer-tools"
+copyright = "Copyright © 2026 kali20177"
+
+[windows]
+publisher = "kali20177"
+# Per-user install: no elevation prompt, which suits an unsigned NSIS package.
+scope = "user"
+url = "https://github.com/kali20177/kart"
+
+[linux]
+category = "Development"
+comment = "Native serial port debugging workbench"
+maintainer = "kali20177 <2862606190@qq.com>"
+homepage = "https://github.com/kali20177/kart"
+keywords = ["serial", "uart", "modbus", "terminal", "waveform"]
+# Viva tries the XDG desktop portal's file chooser first and falls back to
+# zenity then kdialog; declaring the alternative keeps file dialogs working on
+# sessions without a portal. (Notifications use the notification service or
+# notify-send only if the app sends one; KART does not in M0.)
+depends = ["zenity | kdialog"]
+
+[linux.locales.zh_CN]
+name = "KART"
+comment = "原生串口调试工作台"
+keywords = ["串口", "终端", "波形", "Modbus"]
