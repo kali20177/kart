@@ -1,0 +1,13 @@
+start lines=      10
+echo lines=      16
+color cmd frames=7
+wide cmd lines=      30
+vim start frames=8
+vim quit lines=      55
+nano start lines=      63
+nano exit lines=      67
+load5k frames=4 lines=      71
+load5k frames=15 lines=      86
+scroll-up60 frames=122
+scroll-up120 frames=241
+back-to-bottom lines=     455

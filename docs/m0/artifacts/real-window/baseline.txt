@@ -1,0 +1,12 @@
+2026-12-31 20:21:37 CST
+ProductName:		macOS
+ProductVersion:		27.3.1
+BuildVersion:		26C91
+Darwin kali-mufasadeMac-mini.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8112 arm64
+go version go1.27.5 darwin/arm64
+      Chipset Model: Apple M2
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+Google Chrome
+ disksleep            10
+ sleep                0 (sleep prevented by Google Chrome, Google Chrome, powerd, coreaudiod, coreaudiod, coreaudiod, coreaudiod)
+ displaysleep         10 (display sleep prevented by Google Chrome)

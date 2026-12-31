@@ -11,7 +11,7 @@
 1. 批内步长、批间空档、半行跨批字节归属、单调 epoch 毫秒：**【已验证】**（纯函数与解析器表驱动测试；真实串口硬件突发与约 1 秒空档未复跑，见“未认证”）。
 2. 串口/模拟串口合成、TCP/RTT/PTY 到达、域切换单调、波特率下一批生效、空批不推进锚点：**【已验证】**（`ResolveClockDomain` + wire/arrival 解析器测试）；真实 TCP/RTT/PTY 传输接线属于后续会话运行时票，本票未做端到端传输认证。
 3. 每通道 200000 点环形缓冲有界；min/max 包络与暴力参考一致且保留尖峰；60 Hz 重绘不出现每帧大分配：**【已验证】**（随机/边界/尖峰用例、内存与分配测量）。
-4. 空数据、解析错误与通道自动检测的显示通过原型测试；记录内存、查询延迟与绘制耗时：**【已验证】**（headless/app.Driver 状态不变量与 `-tags vivahead` 像素快照）。“真实窗口 60 Hz 的 GPU 呈现节奏”【未认证】。
+4. 空数据、解析错误与通道自动检测的显示通过原型测试；记录内存、查询延迟与绘制耗时：**【已验证】**（headless/app.Driver 状态不变量与 `-tags vivahead` 像素快照）。“真实窗口 60 Hz 的 GPU 呈现节奏”已在 2026-12-31 用真实 Metal 窗口 + VIVA_TRACE 补充复验（见 [real-window-verification.md](real-window-verification.md)：缩放/拖拽重建 ~9k 实例时 paint p50 0.81–1.03 ms、present p50 0.90–1.21 ms、present-interval p50 14.0–17.9 ms；载入 200k 首帧 paint 167 ms 的一次性卡顿已记录）。
 
 本票不代替 M0 全局判定（终端、真实串口、打包等由其他票负责）。
 
@@ -178,7 +178,7 @@ go build -o build/proto-waveform ./cmd/proto-waveform
 | 整页 `app.Driver.Paint` 最坏情况（整环 200000 点可见，30 帧） | mean **4.53 ms**，p50 4.50 ms，**p95 4.92 ms**，max 5.01 ms；96 B/帧，11 allocs/帧 |
 
 - 60 Hz 预算为 16.6 ms/帧；默认窗口 p95 1.63 ms（约占 10%），最坏全环 p95 4.92 ms（约 30%），且每帧 96 B/11 次分配，与 5000 点基线完全持平，说明重绘没有随 200k 历史做拷贝或大分配（包络桶/路径/图例/游标值全部复用或小对象）。
-- 口径限制：以上是进程内 `app.Driver` CPU 侧（含页面声明、布局与 Canvas 录制）与 `drawChart` 单测，不含 GPU/Metal 光栅、窗口合成、vsync 与真实显示器呈现；**真实窗口 60 Hz 帧节奏与 GPU 呈现耗时【未认证】**。也未做 8 小时长稳/内存泄漏浸泡（属于 M0/P0 长稳项）。
+- 口径限制：以上是进程内 `app.Driver` CPU 侧（含页面声明、布局与 Canvas 录制）与 `drawChart` 单测，不含 GPU/Metal 光栅、窗口合成、vsync 与真实显示器呈现；**真实窗口 60 Hz 帧节奏与 GPU 呈现耗时已在 2026-12-31 补充复验**（[real-window-verification.md](real-window-verification.md)），口径为 Viva `VIVA_TRACE` 应用侧帧追踪，仍非屏幕光学测量。也未做 8 小时长稳/内存泄漏浸泡（属于 M0/P0 长稳项）。
 
 ### UI 与交互验证（headless / app.Driver / vivahead）
 
@@ -188,9 +188,19 @@ go build -o build/proto-waveform ./cmd/proto-waveform
 - `render_test.go`（`-tags vivahead`）真实页面离屏像素快照（scale 1，960×640，PNG 最短 4KB 且 ≥8 种颜色），断言状态间像素变化、`HasText` 可访问文本、`CheckStrict` 与 `CheckLayout`：`01-empty.png` 空态；`02-parse-error.png` 解析错误空态（与空态像素差 ≥1000）；`03-channels.png` 三通道标签折线；`04-cursor.png` 单游标（与 03 差 ≥100 px）；`05-zoomed.png` 滚轮放大（与 04 差 ≥500 px）；`06-hidden-channel.png` 隐藏 `Cos`（与 05 差 ≥100 px）；`07-paused-pan.png` 暂停拖拽回看（与 06 差 ≥500 px）；`08-resumed-break.png` 恢复后新数据与“恢复断点”虚线/文字（与 07 差 ≥500 px，`HasText("恢复断点")`）；`09-dense-200k.png` 演示 200000 点满环（与空态差 ≥20000 px，与测试数据差 ≥2000 px）。
 - vivahead 行协议实跑（真实二进制 `build/proto-waveform-vivahead`，`VIVA_HEADLESS=1 VIVA_HEADLESS_SCALE=1`）：`size`、`tree`、`click "载入演示数据"`、`shot 10-vivahead-demo.png`、`scroll 480 350 0 -300`、`shot 11-vivahead-zoom.png`、`click "暂停回看"`、`click "恢复实时"`、`shot 12-vivahead-resume.png`、`quit` 全部 `ok`，退出码 0，无 `error` 行，日志见 `vivahead-demo.log`，三张 PNG 均为 960×640。该流程为手工重放（记录在日志），未做成自动化 Go e2e 测试（本票自动化覆盖已由 headless/app.Driver 测试承担）。
 
+### 真实窗口复验（2026-12-31 补充，详见 [real-window-verification.md](real-window-verification.md)）
+
+`go build -o build/proto-waveform ./cmd/proto-waveform` + `VIVA_TRACE=1 ./build/proto-waveform`，960×640 真实 Metal 窗口，CGEvent 鼠标/滚轮：
+
+- 点 `载入演示数据` → 200000/200000、丢弃 0、窗口 5000 点、三通道 Sin/Cos/Pressure 与孤立尖峰可见。**首帧代价**：`paint=167.276 ms / publish=4.369 ms / present=22.272 ms / input-to-present=194.155 ms`，实例 13→21,116（一次性的实例建立/上传；headless `Driver.Paint` 约 1.5 ms 不含该成本，P0 需评估分帧载入）。
+- 60 Hz 指针移动重绘 238 帧：paint p50 1.662 / p95 2.009 ms、publish p50 0.637 ms、present p50 0.340 / p95 0.500 ms、input-to-present p50 2.848 / p95 3.493 ms、present-interval p50 18.532 / p95 24.596 ms（每帧仍执行 drawChart；图表路径被 Viva 保留，仅游标/读值变化）。
+- 滚轮放大 20 次（每帧重建 ~9k 实例）19 个变化帧：paint p50 1.026 ms、publish p50 1.468 ms、present p50 1.211 ms、input-to-present p50 3.981 ms、present-interval p50 17.906 ms。
+- 暂停回看 + 向右拖拽平移 60 步（回看 386 点，59 帧）：paint p50 0.812 ms、publish p50 0.964 ms、present p50 0.901 ms、input-to-present p50 2.842 ms、present-interval p50 13.982 ms；恢复实时后 `恢复断点` 虚线显示。
+- CPU/内存：240 步约 4.58 s 指针重绘期间 cputime 0.85→1.74 s ≈ 19.4%（单进程单核口径，含追踪）；footprint 69–83 MB（peak 90 MB），空闲 RSS 12,880 KB、`%CPU=0.0`。均远低于 60 Hz 预算，未见可感知卡顿；仅一次短时采样，非长稳结论。
+
 ## 未认证项与边界（诚实标注）
 
-- **真实窗口 GPU/呈现 60 Hz**：【未认证】。没有用 computer-use 在真实窗口中实际拖动/滚轮/观察帧节奏，也没有测 Metal 光栅耗时；测量为 CPU 侧 headless/app.Driver + `drawChart`。真实窗口的原型二进制已编译（`go build ./cmd/proto-waveform`），vivahead 行协议二进制真实进程实跑通过。
+- **真实窗口 GPU/呈现 60 Hz（2026-12-31 已复验）**：真实 Metal 窗口的滚轮缩放、暂停拖拽平移、60 Hz 指针重绘与 200k 演示数据已实测，数值见上；口径为 `VIVA_TRACE` 应用侧逐帧追踪（paint/publish/present/present-interval），不是屏幕光学测量。发现载入 200k 首帧 paint 167 ms / input-to-present 194 ms 的一次性卡顿（后续帧 1 ms 级），列为本票遗留性能项。
 - **真机串口时钟**：【未认证】。没有连接 CH340/CP210x/FTDI 真机复跑“串口突发与约 1 秒空档”12 项；本票仅用表驱动单测验证批内步长/批间空档/半行归属/域切换/波特率热更新/空批锚点规则。真实 `serialport`、`webserial`、TCP、RTT、PTY 与会话运行时的接线属于后续票，本票用 `ResolveClockDomain` 与 wire/arrival 解析器测试验证规则。
 - **Windows/Linux**：【未认证】。只在 macOS arm64 实测；Viva 的 CPU 回退/线程要求等沿用 ticket 01 结论。
 - **长稳与内存泄漏浸泡**：未做 8 小时录制/运行；本票只证明 200k 环形缓冲有界、每帧小分配且结果稳定。

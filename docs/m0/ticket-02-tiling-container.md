@@ -6,7 +6,7 @@
 
 新增独立原型入口 `cmd/proto-tiling` 与两个新包：`internal/tiling`（纯布局树/几何/最小尺寸/关闭重开/持久化/业务数据，不导入 Viva）与 `internal/tilingui`（Viva 页面、分割线拖动、焦点/活动块、模态框）。默认布局由两次递归二分产生三块：根节点左右二分（消息 | 右侧列），右侧列上下二分（波形 / 终端）。拖动分割线、最小尺寸钳制、每块标题栏关闭、关闭后数据保留、重开回到保留的树槽位、全部关闭空态与三个重开按钮、全局重置、布局树（含关闭状态、比例与活动块）跨进程重启恢复、Tab/活动块联动、模态框焦点陷阱与关闭后的焦点归还，均在 headless 与 vivahead 真实页面通路上验证。原型没有使用 Viva Dock/嵌套停靠，只使用 `ui.Control` 自绘分割线、绝对定位面板、`ui.Button`、`ui.FocusBind`、`ui.Modal` 与离屏/无头驱动。
 
-对票面 4 条验收项：第 1 条【已验证】（无头/离屏 CPU 侧拖动性能与截图；**真实 GPU 帧节奏与真实鼠标拖动手感未认证**）；第 2、3、4 条【已验证】。真实窗口用 `scripts/check-window.sh` 确认在屏 layer 0 窗口存在，但未用 computer-use 在真实窗口中逐项点按。详见下文“未认证项与边界”。
+对票面 4 条验收项：第 1 条【已验证】（无头/离屏 CPU 侧拖动性能与截图；**真实窗口 GPU 帧节奏、鼠标拖动与关闭/重开/焦点/Modal 已由 [real-window-verification.md](real-window-verification.md) 补充复验**）；第 2、3、4 条【已验证】。真实窗口在 2026-12-31 用 CGEvent 鼠标/键盘逐项操作，默认 Metal 路径下 5 次拖动共 227 个变化帧：paint p50 0.072 ms、present p50 0.561 ms、present-interval p50 16.918 ms，比例/钳制/关闭重开/重启恢复实测通过；键盘 Tab 时活动块高亮滞后一帧的细微问题见该文。详见下文“未认证项与边界”。
 
 ## 环境
 
@@ -183,15 +183,15 @@ sed "s|@OUT@|$OUT|g" testdata/proto-tiling/session2.txt \
 
 | # | 票面验收项 | 结论 | 证据与边界 |
 | --- | --- | --- | --- |
-| 1 | 至少三块平铺区域由递归左右/上下二分产生，可拖动分割线调整大小，绘制更新无明显卡顿 | ✓【已验证】（无头/离屏 CPU 侧）；真实窗口帧节奏【未认证】 | 默认 root 横向 + right 纵向二分产生 messages/waveform/terminal 三块（`layout_test.go` 几何断言、可访问树与截图）；拖动根分割线 +100px 使左右内容宽度同步 ±100px、比例按 `100/952` 更新；拖到两端在最小宽度 180/最小高度 140 处停止；Home/End 同样到边界；无头每移动 Move+Paint 平均 34–44 µs、纯几何 ~0.21 µs；`CheckLayout` 0 问题。真实 GPU 帧节奏/丢帧与真实鼠标手感未认证（见上） |
+| 1 | 至少三块平铺区域由递归左右/上下二分产生，可拖动分割线调整大小，绘制更新无明显卡顿 | ✓【已验证】（无头/离屏 CPU 侧；真实窗口帧节奏【已验证（应用侧 VIVA_TRACE，2026-12-31）】） | 默认 root 横向 + right 纵向二分产生 messages/waveform/terminal 三块（`layout_test.go` 几何断言、可访问树与截图）；拖动根分割线 +100px 使左右内容宽度同步 ±100px、比例按 `100/952` 更新；拖到两端在最小宽度 180/最小高度 140 处停止；Home/End 同样到边界；无头每移动 Move+Paint 平均 34–44 µs、纯几何 ~0.21 µs；`CheckLayout` 0 问题。真实窗口金属路径拖动 227 个变化帧 present-interval p50 16.918 ms / p95 23.839 ms（见 [real-window-verification.md](real-window-verification.md)）；屏幕光学口径未测 |
 | 2 | 每块标题栏有关闭按钮；关闭不销毁业务数据，重开后恢复显示并回到约定位置 | ✓【已验证】 | `关闭消息`/`关闭波形`/`关闭终端` 均为标题栏内可聚焦按钮；关闭波形后其内容与关闭按钮从可访问树消失、终端占满右列；`业务数据：1 条` 在关闭后不可见、重开后恢复（headless 与 vivahead 两进程日志）；重开波形后其矩形与初始右上槽位一致（±1px）、终端回到其下方，活动块与焦点到波形；全部关闭显示空态文本与三个重开按钮（`CheckStrict` 通过、无重复标签）；`重置布局` 恢复默认三块 |
 | 3 | 布局树在原型重启后恢复；焦点、活动块与模态框关闭后的焦点归还行为正确 | ✓【已验证】（遮罩点击路径【未认证】） | 单一全局状态文件含完整树（closed）、比例与活动块，原子写；两进程 vivahead 验证新进程恢复终端活动/焦点、根分割线 x=623.6、波形隐藏且折叠其分割线、重开波形回到右上；全关状态跨重启仍为空态并聚焦 `重开消息`；损坏/非法状态回退默认并显示提示、下次保存修复；点击块内容与 Tab 均移动活动块，分割线/工具栏不改变活动块；模态框打开时焦点在 `关闭弹窗` 且 Tab 不出框，Esc 与 `关闭弹窗` 后焦点回到 `关于平铺`，活动块保持为波形；`CheckLayout` 0 问题 |
 | 4 | 记录最小尺寸、拖动性能与实现成本；不依赖 Viva Dock 的嵌套能力 | ✓【已验证】 | 本文档“最小尺寸与钳制”“拖动性能与布局成本”“实现成本与结论”与归档 `bench-layout.txt`、`drag-move.txt`；代码无 `ui.Dock` 调用，布局由纯 `internal/tiling` 递归二分 + 自绘 `RoleSeparator` 控件 + 绝对定位面板完成 |
 
 ## 未认证项、边界与未做
 
-1. **真实交互未认证**：真实窗口只验证了启动、在屏 layer 0 窗口出现（`scripts/check-window.sh`），没有用 computer-use/真鼠标完成拖动、点关闭、Tab 与 Modal 操作；headless 与 vivahead 驱动的是同一个 `tilingui.NewConfig` 页面与 `app.Driver`，但真实 WindowServer 指针捕获/光标形状（`PointerCursorResizeHorizontal/Vertical`）与真实键盘焦点行为尚未逐步认证。
-2. **真实 GPU 拖动性能未认证**：只测了无头驱动的 CPU 侧每步 34–44 µs 与纯布局 ~0.21 µs；没有在真实 Metal/CPU 光栅窗口里采集帧时间或丢帧。`VIVA_SOFTWARE_RENDERING=1` 的 CPU 离屏在本票的新页面未单独复跑（ticket 01 已验证其可用性）。
+1. **真实交互（2026-12-31 已复验）**：真实 Metal 窗口用 CGEvent 鼠标/键盘完成了 5 次分割线拖动（含两端钳制）、点关闭/重开、全部关闭空态、重置、Tab 焦点、Modal 开合与重启恢复，状态 JSON 与截图逐项吻合；详见 [real-window-verification.md](real-window-verification.md)。Windows/Linux 的 WindowServer/指针捕获与键盘焦点仍未认证。
+2. **真实 GPU 拖动性能（2026-12-31 已复验）**：`VIVA_TRACE=1` 在同一默认 Metal 窗口采集到 227 个拖动变化帧：paint p50 0.072 ms / p95 0.159 ms、present p50 0.561 ms / p95 0.952 ms、input-to-present p50 0.800 ms / p95 7.673 ms、present-interval p50 16.918 ms / p95 23.839 ms，无掉帧积压。口径为应用侧帧追踪（非屏幕光学测量）；`VIVA_SOFTWARE_RENDERING=1` 的 CPU 离屏在本票的新页面仍未单独复跑（ticket 01 已验证其可用性）。
 3. **平台**：全部结果来自 macOS arm64；Windows 10/11、Linux（X11/Wayland）未构建或运行；高 DPI/多显示器/缩放变化未测（PNG 均为 scale 1）。
 4. **Modal 背景点击**与**真实输入法**：遮罩点击关闭后的焦点归还、真实系统 IME 不在本原型范围（页面没有文本输入）；Viva 自带 Modal 关闭按钮的可访问名为英文 `Close dialog`，自定义控件为中文，P0 若要全中文需本地化该名称。
 5. **持久化边界**：未做 `kill -9` 中途写入的半文件注入；`SaveFile` 依赖同目录 `Rename` 的原子性（POSIX）；Windows 上的替换语义、隐藏文件/权限与目录只读组合未在 Windows 实测。不同 `schemaVersion` 只拒绝并回退默认，没有迁移；不测试旧版 JS `kart:view-layout` 数据。
