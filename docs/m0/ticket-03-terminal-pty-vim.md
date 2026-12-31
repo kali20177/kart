@@ -11,7 +11,7 @@
 - cvt 解析基准覆盖光标、滚动区、IL/DL、SGR、256/真彩、反显、粗体、下划线、OSC 标题、宽字符/中文/emoji/组合字符、alt-screen、5000 行 scrollback、回滚与新输出跟随、跨行/宽字符选区；Canvas 无头像素快照覆盖彩色输出、全角中文/emoji、块/下划线光标、选区与 alt-screen【已验证】。
 - 中文/日文 IME 在终端聚焦时的组合→提交路径用 headless `compose/type/keys` 与 vivahead 行协议验证：headless 路径下组合中 Backspace/Left/Right/Enter/Esc 不进入 PTY，提交文本进入 PTY【已验证，仅无头】。**macOS 真实窗口 + 简体拼音（SCIM ITABC）已复验【已验证（macOS 实机）】**：候选窗、空格/数字选词、Esc 取消、组合中 Backspace/方向键不泄漏、点击应用内控件不残留均通过；真实 IME 下 Enter 不发送回车而提交原始拼音字母（5 B `nihao`），属于系统 IME 语义。仍存限制：终端内嵌 preedit 只显示首字符（Viva v0.7.3 按单格 `Bounds` 裁剪，候选窗正常）；组合中切到其它应用再返回会残留旧组合，下一次确认时把旧候选一并提交（未改代码）。Windows/Linux 真实 IME 与日文真实输入法仍未认证。
 - 选区拖选、Cmd+C 复制、Cmd+V/右键/工具条粘贴、复制全部在 macOS 真实窗口复验通过：真实鼠标拖选高亮、系统 `pbpaste` 与选区字节一致（中文不裂字、无多余换行）、Cmd+V/右键/工具条粘贴到 PTY 的字节与剪贴板精确一致【已验证（macOS 实机）】；Windows/Linux 真实系统剪贴板、系统菜单复制粘贴与其它应用/输入法仍未认证。
-- **发现并报告 cvt v1.1.0 一个真实缺陷**：滚动区顶边不为 1 时，CSI L/M（插入/删除行）会把光标向下移动“顶边行数”；行内容操作正确。详见“缺失 API、适配与已知缺陷”。没有删掉 vim/alt-screen 或滚动区要求。
+- **cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷已修复**：滚动区顶边不为 1 时，CSI L/M（插入/删除行）原先把光标向下移动“顶边行数”（行内容正确）；2026-12-31 以 `native/third_party/cvt` 的本地最小补丁修复并补回归，详见 [cvt-il-dl-fix.md](cvt-il-dl-fix.md) 与“缺失 API、适配与已知缺陷”。没有删掉 vim/alt-screen 或滚动区要求。
 
 ## 环境与依赖
 
@@ -92,7 +92,7 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 | 光标定位/移动/CUP/保存恢复 | `kernel_test.go: TestCursorMovementVisibilityAndStyle`；cvt `CursorPosition`；Snapshot 光标换算到滚动视图 | 【已验证】 |
 | 光标隐藏/显示与样式 | CSI ?25l/h、DECSCUSR（block/underline/bar）→ Snapshot；Canvas 绘制块/下划线/竖线光标并截图像素断言 | 【已验证】；闪烁为静态（见缺陷/限制） |
 | 滚动区（DECSTBM）与滚动 | 设置 2..5 行区域、底部换行只滚区域；整屏滚动进入 scrollback | 【已验证】 |
-| 插入/删除行（IL/DL） | 区域内容正确移位；**光标 Y 缺陷已报告** | 行内容【已验证】；光标缺陷见下 |
+| 插入/删除行（IL/DL） | 区域内容正确移位；`TestILDLInOffsetScrollRegionCursorPosition`、`TestILDLInScrollRegionClearsPendingWrap`、`TestScrollRegionInsertAndDeleteLines` 覆盖偏移滚动区、左右滚动区与 pending-wrap；本地 vendored 补丁见 [cvt-il-dl-fix.md](cvt-il-dl-fix.md) | 【已验证】（本地补丁后） |
 | SGR 粗体/斜体/下划线/反显 | Snapshot 标记与解析颜色（反显交换 fg/bg）；渲染 TextRun 权重/斜体/下划线；像素快照验证红色/绿色/橙色与反显文字存在 | 【已验证】；删除线/隐藏/淡显走同一解析与渲染路径并做了单元样式断言（删除线未单独像素断言） |
 | 16 色 / 256 色 / 真彩 | 16 色走 KART 主题调色板；`38;5;n`/`48;5;n` ≥16 走 cvt `IndexedColor`（支持 OSC 4 覆盖）；`38;2` RGB 直通；内核测试断言具体 RGB，Canvas 像素断言红/绿/橙与真彩背景 | 【已验证】 |
 | 宽字符/中文/emoji/组合字符 | 中文占 2 列 + 0 宽占位；emoji 2 列；`e`+组合重音合为一格；宽字符贴右边自动换行；Canvas 用 `LabelRuns` 按列与 `Cells` 绘制；中文/emoji 行像素断言 | 【已验证】 |
@@ -283,14 +283,15 @@ PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -e
 7. **go-pty 退出与输出排空**：`waitLoop` 等子进程退出后先等读协程把 PTY 最后字节排空（最多 250 ms），再关闭 PTY、上报 exit code，避免丢失最后输出；`WaitExit` 对非零退出码返回 code + nil error（信号终止为 -1）。
 8. **颜色/字体**：Canvas 使用 `MonoSystem` + `LabelRuns` 固定格；中文/emoji 依赖 Viva 的系统 CJK 回退（本机像素验证可显示），未嵌入字体；字体族/字号可配置项留 P0。
 
-### cvt v1.1.0 已知缺陷（已报告，未悄悄删除要求）
+### cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷（已修复：本地 vendored 补丁 + 回归）
 
 **IL/DL 在滚动区顶边不为 1 时移动光标**：
 
-- 复现（内核测试 `TestKnownCvtILDLMarginCursorDefect`）：6 行屏、`CSI 2;5r` 设滚动区（顶边 1-based 第 2 行）、`CSI 2;1H` 光标在行索引 1；执行 `CSI L`（IL）后行内容正确（第 2 行空、原第 2 行下移），但 `CursorPosition().Y` 从 1 变成 2（下移了顶边行数 1）；`CSI M` 同理再下移。
-- 原因（cvt 源码核对）：`handlers.go` 的 IL/DL 处理调用 `e.scr.setCursorX(0, true)`，而 `Screen.setCursorX` 把当前绝对 `cur.Y` 传给 `setCursor(x,y,margins=true)`；`setCursor` 在 margins 为真时按 `s.scroll.Min.Y + y` 计算，导致顶边偏移。顶边为 0 时无影响，所以常规全屏 vim/nano 路径未受影响（真实 vim/nano 基准通过）。
+- 现象（修复前记录）：6 行屏、`CSI 2;5r` 设滚动区（顶边 1-based 第 2 行）、`CSI 2;1H` 光标在行索引 1；执行 `CSI L`（IL）后行内容正确（第 2 行空、原第 2 行下移），但 `CursorPosition().Y` 从 1 变成 2（下移了顶边行数 1）；`CSI M` 同理再下移。原测试 `TestKnownCvtILDLMarginCursorDefect` 只 `t.Logf` 记录该缺陷。
+- 原因（cvt 源码核对）：`handlers.go` 的 IL/DL 处理调用 `e.scr.setCursorX(0, true)`，而 `Screen.setCursorX` 把当前绝对 `cur.Y` 传给 `setCursor(x,y,margins=true)`；`setCursor` 在 margins 为真时按 `s.scroll.Min.Y + y` 计算，导致顶边偏移。顶边为 0 时无影响，所以常规全屏 vim/nano 路径未受影响（真实 vim/nano 基准通过）。同一调用也没有清除 `atPhantom`（pending wrap），右边界状态下 IL/DL 后下一字符会先换行。
 - 影响：依赖偏移滚动区 + IL/DL 的程序（某些分屏/状态栏 TUI）可能把后续输出写错行；光标位置不准。
-- 处理：本票未改 cvt 源码，也没换 `x/vt`；`TestScrollRegionInsertAndDeleteLines` 在 DL 前显式重定位光标以单独验证行内容基准。建议二选一：向上游提交修复/等待 cvt 修复版本并重锁版本；或在 `internal/terminal` 输入层做局部适配补丁（需完整解析/拦截 CSI L/M 或改用 cvt 提供修复 API）。在修复前，P0 不应声称任意偏移滚动区 IL/DL 光标完全正确。
+- 处理（2026-12-31）：检查时上游只有 `v1.1.0`（`main` HEAD 与 tag 同为 `47f8fe9`），无修复版本可升级；因此把 v1.1.0 源码 vendored 到 `native/third_party/cvt`，仅修改 `handlers.go` 两处 IL/DL 分支，用 `e.setCursor(e.scr.scroll.Min.X, y)` 移到同一行左边界并清除 pending wrap；`native/go.mod` 通过 `replace charm.land/cvt => ./third_party/cvt` 使用该源码。未换 `x/vt`。Apache-2.0 署名、来源版本/commit、修改点与退出计划见 `native/third_party/cvt/PATCHES.md`；完整前后输出、diff 与验证命令见 [cvt-il-dl-fix.md](cvt-il-dl-fix.md)。
+- 回归：`TestKnownCvtILDLMarginCursorDefect` 替换为严格断言 `TestILDLInOffsetScrollRegionCursorPosition`（顶边 2/4、IL/DL/计数、区域外 no-op、左右滚动区；断言行内容与光标 `(x,y)`，列回到左边界、行保持）；新增 `TestILDLInScrollRegionClearsPendingWrap`；`TestScrollRegionInsertAndDeleteLines` 删除为绕过缺陷而做的 DL 前重定位并断言 IL/DL 后光标。修复前红（Y 下移、pending-wrap 下字符覆盖下一行），本地补丁后绿。
 
 ### 能力缺项/未接线（本原型范围外，需在 P0 评估）
 
@@ -307,14 +308,14 @@ PTY 字节录制：通过剪贴板粘贴命令 `rm -f /tmp/.../raw2.txt; stty -e
 | # | 票面验收项 | 结论 | 证据与边界 |
 | --- | --- | --- | --- |
 | 1 | PTY 可启动 Unix shell，Windows 可验证 PowerShell 与 ConPTY，输出进入 cvt 并显示在 Viva Canvas 网格 | Unix macOS arm64 ✓【已验证】；Windows PowerShell/ConPTY【未认证】 | `/bin/sh -i` 真实 PTY 输入输出/退出码 7、resize `stty size` 6 20→11 37；PTY 输出经 `Kernel.Feed` 进入 cvt，Canvas `LabelRuns` 绘制并经像素快照/`vivahead` 截图验证；Windows 仅 `GOOS=windows` 交叉编译通过，未运行 PowerShell/ConPTY |
-| 2 | vim 与 nano 可进入和退出 alt-screen，画面恢复；颜色与 SGR、宽字符与中文显示正确，滚动区、插入删除行与光标行为通过基准 | vim/nano/颜色/宽字符/中文/光标基准 ✓【已验证】；cvt 偏移滚动区 IL/DL 光标缺陷已报告；GNU nano 未安装 | 真实 vim 9.1 与 `/usr/bin/nano`（UW PICO 5.09）PTY 进出 alt-screen、主屏标记恢复、退出后 shell 可继续；内核解析基准覆盖光标/滚动区/IL-DL/SGR/256/真彩/反显/粗体/下划线/OSC 标题/宽字符中文/emoji/组合字符；像素快照覆盖彩色/中文/光标/选区/alt-screen；**cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷**有可复现测试与说明，未修复/未换内核。GNU nano 未安装；真实 GUI 窗口内 vim/nano 已补充复验（[real-window-verification.md](real-window-verification.md)） |
+| 2 | vim 与 nano 可进入和退出 alt-screen，画面恢复；颜色与 SGR、宽字符与中文显示正确，滚动区、插入删除行与光标行为通过基准 | vim/nano/颜色/宽字符/中文/光标基准 ✓【已验证】；cvt 偏移滚动区 IL/DL 光标缺陷已修复（本地 vendored 补丁）；GNU nano 未安装 | 真实 vim 9.1 与 `/usr/bin/nano`（UW PICO 5.09）PTY 进出 alt-screen、主屏标记恢复、退出后 shell 可继续；内核解析基准覆盖光标/滚动区/IL-DL/SGR/256/真彩/反显/粗体/下划线/OSC 标题/宽字符中文/emoji/组合字符；像素快照覆盖彩色/中文/光标/选区/alt-screen；**cvt v1.1.0 偏移滚动区 IL/DL 光标缺陷**已用 `native/third_party/cvt` 补丁修复并转为回归（修复前红、修复后绿，见 [cvt-il-dl-fix.md](cvt-il-dl-fix.md)），未换内核。GNU nano 未安装；真实 GUI 窗口内 vim/nano 已补充复验（[real-window-verification.md](real-window-verification.md)） |
 | 3 | 中文和日文 IME 组合输入可以在终端聚焦时完成，组合按键不误发到 shell；选区与复制粘贴可用 | 无头/行协议路径 ✓【已验证】；macOS 真实简体拼音 IME 与真实系统剪贴板/鼠标选区 ✓【已验证（macOS 实机），附限制】；Windows/Linux 与日文真实 IME【未认证】 | headless 测试与 vivahead：中文/日文 preedit 经 `editor` 可见，组合中 backspace/left/right/enter/esc 不进入 PTY（raw 文件为空），提交后 raw 文件精确 `日本語你好`/`你好日本語`；拖选中文不裂、Cmd+C/Cmd+V/右键/复制全部/粘贴按钮通过 headless 私有剪贴板验证。真实窗口（macOS 27.3.1，SCIM ITABC）：候选窗、空格/数字选词、Esc 取消、Backspace/方向键不泄漏、点击工具条取消无残留、Enter 提交原始拼音（无 CR/LF）；真实鼠标拖选 `KART复制测试 ABC 123` 高亮，Cmd+C/复制选中/复制全部/Cmd+V/右键/粘贴按钮经 `pbpaste` 与落盘文件字节校验一致。限制：终端内嵌 preedit 只显示首字符；切到其它应用再返回会残留旧组合并在下次确认时一并提交（见“解锁后真机复验”）。Windows/Linux、日文真实 IME、系统菜单复制粘贴未认证 |
-| 4 | 测试包含解析基准与可选的无头像素快照；记录帧耗时、内存与缺失 API 的适配或替代方案 | ✓【已验证】 | 解析基准/内核测试、benchmark（table）、`-tags vivahead` 像素快照与断言（4+6 张 PNG）、e2e 行协议脚本；帧耗时（headless paint p95 约 0.55–1.0 ms，feed+frame p95 约 0.91–1.25 ms）、heap（5000 行 delta 约 19.8 MiB）、真实窗口 footprint（空闲 33 MB、5000 行后 57 MB，peak 36/66 MB）；缺失 API 见上一节（标题 getter、滚动视图 cell、主题调色板、IME 守卫、TERM、go-pty 竞态、cvt IL/DL 缺陷、OSC52/鼠标/Kitty/同步输出/闪烁/图形/无障碍缺项） |
-| 5 | 任何关键能力缺失都被报告，不悄悄删掉 vim 或 alt-screen 要求 | ✓【已验证】 | 本页“已知缺陷/能力缺项”逐项列出；vim/nano/alt-screen 真实 PTY 与 vivahead 像素均保留；cvt IL/DL 光标缺陷、macOS 真实 IME/剪贴板的两项限制与跨平台未认证均明确标注；未用删除能力的方式通过测试 |
+| 4 | 测试包含解析基准与可选的无头像素快照；记录帧耗时、内存与缺失 API 的适配或替代方案 | ✓【已验证】 | 解析基准/内核测试、benchmark（table）、`-tags vivahead` 像素快照与断言（4+6 张 PNG）、e2e 行协议脚本；帧耗时（headless paint p95 约 0.55–1.0 ms，feed+frame p95 约 0.91–1.25 ms）、heap（5000 行 delta 约 19.8 MiB）、真实窗口 footprint（空闲 33 MB、5000 行后 57 MB，peak 36/66 MB）；缺失 API 见上一节（标题 getter、滚动视图 cell、主题调色板、IME 守卫、TERM、go-pty 竞态、cvt IL/DL 缺陷及本地修复、OSC52/鼠标/Kitty/同步输出/闪烁/图形/无障碍缺项） |
+| 5 | 任何关键能力缺失都被报告，不悄悄删掉 vim 或 alt-screen 要求 | ✓【已验证】 | 本页“已知缺陷/能力缺项”逐项列出；vim/nano/alt-screen 真实 PTY 与 vivahead 像素均保留；cvt IL/DL 光标缺陷（已修复，vendored 补丁与回归）、macOS 真实 IME/剪贴板的两项限制与跨平台未认证均明确标注；未用删除能力的方式通过测试 |
 
 ## 风险、未决与对 M0 判定的建议输入
 
-1. **cvt v1.1.0 IL/DL 偏移滚动区光标缺陷**是当前唯一发现会影响正确性的内核缺陷，需要 lead/上游决定修复路径（等 cvt 修复或适配层补丁）；建议在 M0 判定文档中单列，别让它隐没在“基准通过”里。
+1. **cvt v1.1.0 IL/DL 偏移滚动区光标缺陷已修复**（本地 vendored 最小补丁 + 回归，见 [cvt-il-dl-fix.md](cvt-il-dl-fix.md)）；上游当时无新版本/修复提交，退出计划见 `native/third_party/cvt/PATCHES.md`。建议在 M0 复判时复核该修复与回归，并注意该补丁属于本地维护，上游发布修复后应删 vendored 目录并重锁版本。
 2. **真实系统 IME 与真实系统剪贴板**：macOS 简体拼音与真实剪贴板/鼠标选区已在真实窗口复验（见“解锁后真机复验”），第 3 条在 macOS 上不再只是 headless 证据；仍须在 Windows 10/11、Ubuntu X11/Wayland 复验 IME/剪贴板，并处理本次发现的两项 macOS 限制（终端内嵌 preedit 单格裁剪、失焦残留旧组合）；Linux 原生文本框 issue #75 仍需按 M0 要求解决/替换（本票未处理）。
 3. **Windows/Linux 未运行**：仅交叉编译通过；PowerShell + ConPTY 的 UTF-8/TERM/resize/vim/nano 未认证，Linux 运行与剪贴板/IME 未认证（Windows/Linux 真实 IME/剪贴板同样未认证）。
 4. **GNU nano 未安装**：本机 `/usr/bin/nano` 是 macOS 的 UW PICO 5.09 符号链接；如果验收特指 GNU nano，需要另装后重跑 `TestPTYNanoEntersLeavesAltScreenAndRestoresMain` 与 `testdata/headless/terminal.txt` 的 nano 段（协议同为 CSI ?1049h/l，预期成立但未实测）。
