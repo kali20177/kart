@@ -43,7 +43,12 @@ echo "== go tool viva build --target windows --arch amd64 =="
   cd "$PACKAGE_ROOT"
   go tool viva build --target windows --arch amd64
 ) 2>&1 | tee "$EVIDENCE/windows-build.log"
-[[ -f "$EXE" ]] || package_die "expected $EXE was not produced"
+# viva names the program with the target suffix only for a cross build; on a
+# Windows host the same command writes build/kart.exe.
+if [[ ! -f "$EXE" ]]; then
+  EXE="$PACKAGE_ROOT/build/kart.exe"
+fi
+[[ -f "$EXE" ]] || package_die "expected $PACKAGE_ROOT/build/kart-windows-amd64.exe or build/kart.exe was not produced"
 
 "$PACKAGE_PYTHON" "$PACKAGE_ROOT/scripts/packaging.py" collect-notices --binary "$EXE" \
   --license "$PACKAGE_REPO/LICENSE" --output "$TMP/THIRD_PARTY_NOTICES.md" 2>&1 | tee -a "$EVIDENCE/windows-build.log"
