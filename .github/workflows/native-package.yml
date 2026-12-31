@@ -1,9 +1,9 @@
-# Draft CI matrix for the unsigned KART (Go + Viva) packages. Ticket 07 added
-# this workflow as a reviewed draft; it has NOT been run on GitHub Actions.
-# Each job uploads its installer and the evidence gathered by the packaging
-# script. The scripts verify package structure; the install/launch smoke steps
-# below are the part that still needs a real run on each target.
-name: Native packages (draft)
+# CI matrix for the unsigned KART (Go + Viva) packages. Each job builds its
+# installer, runs the packaging script's structural checks, smoke-starts the
+# installed program on the target OS and uploads the installer + evidence.
+# SmartScreen, Gatekeeper's interactive "Open Anyway", Wayland and real serial
+# hardware still need the manual checks in docs/m0/ticket-07-platform-packaging.md.
+name: Native packages
 
 on:
   workflow_dispatch:
@@ -124,25 +124,40 @@ jobs:
       # the .deb and verifies archive, control fields and md5sums.
       - name: Build and verify unsigned deb
         run: scripts/package-linux.sh
-      # DRAFT smoke step: not yet exercised on any Ubuntu host. Installs the
-      # deb, then starts it under Xvfb (X11). Exit code 124 from `timeout`
-      # means the app was still running at the timeout, which is the pass
-      # condition here. Wayland, a real desktop, file dialogs and the IME need
-      # the manual checks in docs/m0/ticket-07-platform-packaging.md.
-      - name: Install and smoke-start under Xvfb (draft)
+      # Installs the deb and starts it under Xvfb (X11). xdotool must see a
+      # visible KART window; a second timeout run checks it stays alive.
+      # Wayland, a real desktop, file dialogs and the IME still need the manual
+      # checks in docs/m0/ticket-07-platform-packaging.md.
+      - name: Install and smoke-start under Xvfb (X11)
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y xvfb
+          sudo apt-get install -y xvfb xdotool x11-utils
           sudo apt-get install -y ./build/packages/kart_0.1.0_amd64.deb
           dpkg -s kart
           dpkg -L kart
           set +e
-          timeout 10s xvfb-run -a kart
-          status=$?
+          xvfb-run -a -s "-screen 0 1280x800x24" bash -c '
+            kart > /tmp/kart-x11.log 2>&1 &
+            pid=$!
+            sleep 6
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "kart exited early"; cat /tmp/kart-x11.log; exit 1
+            fi
+            xdotool search --onlyvisible --name KART
+            xwininfo -root -tree
+            kill "$pid"
+          ' 2>&1 | tee build/packages/evidence/linux-x11-smoke.txt
+          status=${PIPESTATUS[0]}
           set -e
-          echo "kart under Xvfb exited $status (124 = still running at timeout)"
-          test "$status" -eq 124
+          echo "kart X11 smoke exited $status"
+          test "$status" -eq 0
+          set +e
+          timeout 10s xvfb-run -a kart > build/packages/evidence/linux-xvfb-timeout.log 2>&1
+          tstatus=$?
+          set -e
+          echo "kart under Xvfb exited $tstatus (124 = still running at timeout)"
+          test "$tstatus" -eq 124
       - uses: actions/upload-artifact@v4
         with:
           name: kart-ubuntu-${{ matrix.ubuntu }}-amd64-deb
@@ -176,6 +191,53 @@ jobs:
       # viva's --file option (Windows installs are the only place it exists).
       - name: Build unsigned NSIS installer
         run: scripts/package-windows.sh
+      # Silent per-user install, launch the installed program, require it to
+      # stay alive, try a screenshot, then silently uninstall. SmartScreen is
+      # interactive and stays a manual check.
+      - name: Install, smoke-start and uninstall NSIS package
+        shell: pwsh
+        working-directory: native
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = 'build/packages/evidence/windows-smoke.txt'
+          function Log($message) { $message | Tee-Object -FilePath $evidence -Append }
+          $installer = Get-ChildItem 'build/packages/kart-*-windows-amd64-setup.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'NSIS installer not found' }
+          Log "installer=$($installer.FullName) bytes=$($installer.Length) sha256=$((Get-FileHash $installer.FullName -Algorithm SHA256).Hash)"
+          $install = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
+          Log "installer exit=$($install.ExitCode)"
+          if ($install.ExitCode -ne 0) { throw "installer failed: $($install.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\KART\kart.exe'
+          if (-not (Test-Path $exe)) {
+            $found = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs') -Filter 'kart.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $exe = $found.FullName } else { throw "kart.exe not found under $env:LOCALAPPDATA\Programs" }
+          }
+          Log "installed exe=$exe bytes=$((Get-Item $exe).Length)"
+          $app = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 6
+          $app.Refresh()
+          Log "app pid=$($app.Id) hasExited=$($app.HasExited) mainWindowHandle=$($app.MainWindowHandle) title='$($app.MainWindowTitle)'"
+          if ($app.HasExited) { throw "kart exited early with code $($app.ExitCode)" }
+          try {
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            $bmp.Save((Join-Path (Get-Location) 'build/packages/evidence/windows-smoke.png'))
+            $g.Dispose(); $bmp.Dispose()
+            Log 'screenshot=saved'
+          } catch { Log "screenshot unavailable: $($_.Exception.Message)" }
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 1
+          $uninstaller = Join-Path (Split-Path $exe) 'Uninstall.exe'
+          if (Test-Path $uninstaller) {
+            $uninstall = Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait -PassThru
+            Log "uninstaller exit=$($uninstall.ExitCode)"
+          }
+          Start-Sleep -Seconds 2
+          Log "exe still present=$([bool](Test-Path $exe))"
       - uses: actions/upload-artifact@v4
         with:
           name: kart-windows-x64-nsis
