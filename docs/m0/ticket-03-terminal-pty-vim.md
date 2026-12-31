@@ -58,7 +58,7 @@ docs/m0/ticket-03-terminal-pty-vim.md
 docs/m0/artifacts/ticket-03/（PNG、日志、指标、PTY 原始字节）
 ```
 
-未修改旧 JS/Vue、`.scratch/`、ticket 文件、`cmd/kart` 或 `internal/app` 的现有测试。
+未修改旧 JS/Vue、`.scratch/`、ticket 文件、`cmd/kart` 或 `internal/app` 的现有测试。完成前已 `git merge go-viva-integration`（带入 ticket 02 的 tiling 原型，无冲突）并重跑全部测试、`go vet`、`go tool viva vet` 与 `scripts/verify-terminal.sh`，均通过。
 
 ## 复现命令与结果
 
@@ -72,7 +72,7 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 
 | 命令 | 结果 |
 | --- | --- |
-| `go test ./... -count=1` | PASS（44 个用例，含 ticket 01 原有测试） |
+| `go test ./... -count=1` | PASS（合并 `go-viva-integration` 后 74 个用例，含 ticket 01 原有用例与合并进来的 ticket 02 用例） |
 | `go test -race ./internal/terminal ./internal/proto -count=1` | PASS（修复 go-pty 并发 Close 竞态后无 race 报告） |
 | `go vet ./...` | 退出码 0，无输出 |
 | `go tool viva vet ./...` | 退出码 0，无输出 |
@@ -81,7 +81,7 @@ KART_ARTIFACT_DIR="$PWD/../docs/m0/artifacts/ticket-03" ./scripts/verify-termina
 | `go tool viva build` | 成功（`cmd/kart` 仍可构建；本票没有改 viva.toml，原型用 `go build ./cmd/proto-terminal`） |
 | `GOOS=windows GOARCH=amd64 go build ./internal/terminal ./internal/proto` | 编译通过（未运行，PowerShell/ConPTY 未认证） |
 | `GOOS=linux GOARCH=amd64 go build ./internal/terminal` | 编译通过（未运行，未认证） |
-| `./scripts/verify-terminal.sh` | PASS（完整输出归档在 `docs/m0/artifacts/ticket-03/verify-terminal.log`） |
+| `./scripts/verify-terminal.sh` | PASS（完整输出归档在 `docs/m0/artifacts/ticket-03/verify-terminal.log`；合并后重跑仍 PASS） |
 
 注：`-race` 查出了一个真实竞态——go-pty 的 `unixPty.Close` 用普通 `bool` 标记 closed，`Session.Close` 与退出等待协程可能同时调用它。`pty.go` 的 `closePty` 用 `sync.Once` 把 PTY 关闭串行化后竞态消失。其余 UI 状态都在窗口线程访问。
 
