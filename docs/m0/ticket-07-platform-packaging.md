@@ -527,3 +527,12 @@ KART M0 的界面还没有调用文件对话框/通知的地方（录制目录�
 10. **DMG 不逐字节可重现**（HFS+ 时间戳）；deb 的最终字节由 Python gzip 决定，跨 Python 版本可能不同；都需要记录每次构建的 SHA-256。
 
 **对 M0 判断的建议**：macOS 侧已有可复核的 DMG、启动冒烟与性能基线；Linux 侧只有可复核的 deb 试样与结构校验；Windows 侧没有安装包。三平台 M0 门禁（尤其 Windows 10/11 实测与 Ubuntu X11/Wayland 实测）需在拿到对应主机/虚拟机后按本票的脚本与步骤补齐，本票不代填“已通过”。
+
+## 12. CI 实跑（2026-12-31 夜，GitHub Actions）
+
+GitHub Actions `Native packages` run **53007679509**（PR #1，提交 `9965fa8`）全部 6 个 job 成功，证据与日志摘录见 [ci-package-run.md](ci-package-run.md)。
+
+- Windows x64 NSIS 在 `windows-2022` runner 构建成功（安装器 2,808,700 B），`/S` 安装退出 0，安装后的 `kart.exe` 启动 6 秒仍存活且主窗口标题 `KART`（handle 131466），保存截图，`/S` 卸载后 exe 消失。仍非 Windows 10/11 实机，SmartScreen/CPU 光栅 VM/串口未认证。
+- Ubuntu 22.04 / 24.04 / 26.04 均完成 deb 构建与结构校验、apt 安装、Xvfb（X11）启动；`xdotool` 看到可见 `KART` 窗口 720x560，另一次 10s 超时运行保持存活。Wayland、真实桌面、IME、文件对话框、通知、串口与卸载残留未认证。
+- macOS DMG 在 `macos-15` arm64 runner 构建成功并通过 `package-macos.sh` 的复制启动/窗口检查（默认与 CPU 光栅）；macOS 12 真机、干净机器与真实浏览器下载隔离仍未认证。
+- 本轮修复了 vendored cvt 通知收集（`7a6f97e`）与 Windows 本机构建产物命名（`9965fa8`）两个 CI 问题；工作流补强见 `ecd10ff`。
