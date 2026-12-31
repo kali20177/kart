@@ -177,3 +177,7 @@
 | 旧版基线核查 | 取得旧 DMG 体积并计算降幅；旧版启动/内存因锁屏无窗口未取得 | [old-baseline.json](artifacts/ticket-08/old-baseline.json) |
 
 **复现**：`cd native && go test ./... -count=1 && go test -race ./... -count=1 && go vet ./... && go tool viva vet ./...`。本次未改应用代码、未改旧 JS/Vue 或旧数据、未推送、未删除工作树、未改 `.scratch/` 与 ticket 文件。
+
+## 2026-12-31 补记：macOS ad-hoc 签名与首次放行
+
+后续 `native/scripts/package-macos.sh` 在注入 LICENSE/声明后对最终 `.app` 做 ad-hoc 重签（`codesign --sign -`，**不是** Developer ID，不公证）。重建 DMG **3,822,711 B**（SHA-256 `783e4c8510e4c04a15416a06350399a21be36fb565606a00368bd646f8fd5106`）；`codesign --verify --deep --strict` 现为 exit 0（`Identifier=dev.kart.native`、`flags=0x10002(adhoc,runtime)`），`spctl --assess` 仍拒绝。隔离后的首次打开已用真实 GUI 复验：弹窗从「已损坏」变为「未打开 KART.app——Apple 无法验证…」→ 完成 → 系统设置「隐私与安全性 → 安全性」的「仍要打开」→ 确认框「仍要打开」；约 2 分钟后再次 `open -n`，两个 AppTranslocation 实例均出现 720×592 在屏窗口（确认后原实例 6 秒内未出窗，时序未归因）。详见 [gatekeeper-adhoc-verification.md](gatekeeper-adhoc-verification.md)。macOS 12 真机、干净机器、真实浏览器下载隔离仍未认证；**本文档的 No-Go 判定与其余阻断项不变**。

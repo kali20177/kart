@@ -81,7 +81,7 @@ package_cleanup() {
 
 # package_record FILE CMD...: run CMD, append its stdout/stderr and exit status
 # to FILE, and never fail the caller. Used for facts like `spctl --assess` that
-# are expected to reject an unsigned package.
+# are expected to reject an unsigned or ad-hoc-signed package.
 package_record() {
   local out="$1"
   shift
@@ -95,6 +95,24 @@ package_record() {
   local status=$?
   set -e
   printf '[exit %d]\n' "$status" >> "$out"
+}
+
+# package_sign_adhoc_app APP re-signs a macOS .app bundle in place with an
+# ad-hoc signature: no developer certificate, no notarisation, valid only
+# locally. Viva's own `--sign-identity -` cannot be used at build time because
+# LICENSE and THIRD_PARTY_NOTICES.md are injected into Contents/Resources
+# afterwards, which invalidates a signature taken before the injection; this
+# helper therefore signs the final bundle. The flags match what Viva uses for
+# an ad-hoc identity (hardened runtime, no timestamp). A quarantined copy then
+# carries a valid bundle signature and macOS offers the standard "unidentified
+# developer / Open Anyway" path instead of reporting it as damaged. Gatekeeper
+# still blocks other Macs until the user approves that first launch.
+package_sign_adhoc_app() {
+  local app="$1"
+  [[ -d "$app/Contents" ]] || package_die "not a macOS .app bundle: $app"
+  package_require_tools codesign
+  codesign --force --timestamp=none --options runtime --sign - "$app"
+  codesign --verify --deep --strict "$app"
 }
 
 package_sha256() {

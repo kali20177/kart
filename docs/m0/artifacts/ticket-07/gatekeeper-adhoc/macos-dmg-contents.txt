@@ -1,0 +1,13 @@
+.
+./Applications
+./KART.app
+./KART.app/Contents
+./KART.app/Contents/Info.plist
+./KART.app/Contents/MacOS
+./KART.app/Contents/MacOS/kart
+./KART.app/Contents/Resources
+./KART.app/Contents/Resources/AppIcon.icns
+./KART.app/Contents/Resources/LICENSE
+./KART.app/Contents/Resources/THIRD_PARTY_NOTICES.md
+./KART.app/Contents/_CodeSignature
+./KART.app/Contents/_CodeSignature/CodeResources

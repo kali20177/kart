@@ -1,0 +1,4 @@
+$ spctl --assess --type open --context context:primary-signature --verbose=4 /Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-sign/native/build/packages/kart-0.1.0-darwin-arm64.dmg
+/Volumes/hiksemi/zcode-work/kart/.agents/worktrees/go-viva/.agents/worktrees/go-viva-sign/native/build/packages/kart-0.1.0-darwin-arm64.dmg: rejected
+source=no usable signature
+[exit 3]

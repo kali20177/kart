@@ -196,3 +196,50 @@ func TestWindowSizeBaseline(t *testing.T) {
 		t.Errorf("minimum window size = %vx%v, want 520x420", config.MinWidth, config.MinHeight)
 	}
 }
+
+// TestMacOSPackageAdHocSignsFinalBundle pins the order that makes the
+// quarantine dialog actionable on a Mac without a developer certificate.
+// `viva package --format app --no-sign` leaves a linker-signed executable
+// whose bundle signature macOS reports as damaged once LICENSE and the
+// notices are injected. The package script must therefore re-sign the final
+// bundle ad hoc (not with a developer certificate) after injecting the
+// notices and before hdiutil builds the DMG from it. The signature is local
+// only: Gatekeeper still asks the user to approve the first launch.
+func TestMacOSPackageAdHocSignsFinalBundle(t *testing.T) {
+	read := func(name string) string {
+		t.Helper()
+		data, err := os.ReadFile(filepath.Join("..", "..", "scripts", name))
+		if err != nil {
+			t.Fatalf("read scripts/%s: %v", name, err)
+		}
+		return string(data)
+	}
+
+	lib := read("package-lib.sh")
+	for _, want := range []string{
+		"package_sign_adhoc_app()",
+		`codesign --force --timestamp=none --options runtime --sign - "$app"`,
+		`codesign --verify --deep --strict "$app"`,
+	} {
+		if !strings.Contains(lib, want) {
+			t.Errorf("package-lib.sh does not contain %q; ad-hoc signing must use the same flags Viva uses for --sign-identity -", want)
+		}
+	}
+
+	macos := read("package-macos.sh")
+	inject := strings.Index(macos, "inject-app")
+	sign := strings.Index(macos, `package_sign_adhoc_app "$APP"`)
+	dmg := strings.Index(macos, "hdiutil create")
+	if sign < 0 {
+		t.Fatal("package-macos.sh never calls package_sign_adhoc_app: the DMG would hold a bundle macOS reports as damaged")
+	}
+	if inject < 0 || sign < inject {
+		t.Errorf("ad-hoc signing (offset %d) must come after notice injection (offset %d), otherwise the signature does not seal the injected resources", sign, inject)
+	}
+	if dmg < 0 || sign > dmg {
+		t.Errorf("ad-hoc signing (offset %d) must come before hdiutil create (offset %d) so the DMG contains the signed bundle", sign, dmg)
+	}
+	if !strings.Contains(macos, `"signing": "ad-hoc"`) {
+		t.Error(`package-macos.sh manifest does not record "signing": "ad-hoc"; "signed" stays false because no developer certificate is used`)
+	}
+}
