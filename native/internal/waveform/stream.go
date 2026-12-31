@@ -42,6 +42,33 @@ func (s *Stream) Ingest(bytes []byte, now float64) IngestResult {
 	return result
 }
 
+// AppendSamples records already-decoded samples without a text parse, for
+// binary protocols and synthetic data (the prototype demo loader). xs are the
+// epoch-ms timestamps; perChannel[c] holds channel c's values, aligned at the
+// end of the batch like Ingest results; labels names the channels. It keeps
+// the buffer labels and the parser's label map and monotonic X anchor in sync,
+// so a later Ingest continues after the appended samples.
+func (s *Stream) AppendSamples(xs []float64, perChannel [][]float64, labels []string) {
+	if len(xs) == 0 {
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	channels := len(perChannel)
+	if len(labels) > channels {
+		channels = len(labels)
+	}
+	if channels > len(perChannel) {
+		padded := make([][]float64, channels)
+		copy(padded, perChannel)
+		perChannel = padded
+	}
+	s.buf.Append(xs, perChannel)
+	s.buf.SetLabels(labels)
+	s.labels = append([]string(nil), labels...)
+	s.parser.adoptSamples(labels, xs[len(xs)-1])
+}
+
 // Issues returns the parser's health counters.
 func (s *Stream) Issues() Issues {
 	s.mu.Lock()

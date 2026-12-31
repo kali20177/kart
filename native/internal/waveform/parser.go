@@ -130,6 +130,22 @@ func (p *TextLineParser) makeXs(byteCount int, remainder string, n int, now floa
 	return WireBatchXs(now, n, step, p.lastSampleX).Xs
 }
 
+// adoptSamples records the channel labels and the X anchor of samples appended
+// without a text parse, so later text batches keep the same label mapping and
+// monotonic timestamps.
+func (p *TextLineParser) adoptSamples(labels []string, lastX float64) {
+	p.labelIndex = make(map[string]int, len(labels))
+	for i, name := range labels {
+		if name != "" {
+			p.labelIndex[name] = i
+		}
+	}
+	p.labels = append([]string(nil), labels...)
+	if !math.IsNaN(lastX) {
+		p.lastSampleX = lastX
+	}
+}
+
 // Labels returns a copy of the current channel labels.
 func (p *TextLineParser) Labels() []string {
 	return append([]string(nil), p.labels...)
